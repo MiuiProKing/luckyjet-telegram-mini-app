@@ -1,9 +1,11 @@
+import {mountFire} from './fire.mjs';
 import {mountScene} from './scene.mjs';
 import {DisplayClient,LABELS,escapeHtml as esc,coefficient as coef,clock,date,color,identity} from './display.mjs';
 const $=id=>document.getElementById(id),client=new DisplayClient(),signals=new Map(),rounds=new Map();
 let snapshot=null,offset=0,lastPoll=0,error='',busy=false,historyBusy=false,newest=null,pulseUntil=0;
 const now=()=>Date.now()+offset,ordered=()=>[...signals.values()].sort((a,b)=>b.createdAt-a.createdAt||b.id.localeCompare(a.id));
 const scene=mountScene($('vortex'),$('spider'),()=>({spider:true,economy:false,vivid:true,brightness:100}),()=>Date.now()<pulseUntil?1:0);
+const fire=mountFire($('flames'),$('recent'));
 const dots=(rows,limit=8)=>rows.slice(0,limit).reverse().map(s=>`<span class="result-dot ${s.status}" role="img" aria-label="${LABELS[s.status]}" title="${LABELS[s.status]} · ${clock(s.startAt)}"></span>`).join('');
 function renderSignal(){
  const s=ordered()[0];
@@ -20,5 +22,5 @@ function openChecks(){$('checksDialog').showModal();}
 $('openChecks').onclick=openChecks;$('openResults').onclick=openChecks;
 $('openHistory').onclick=async()=>{$('historyDialog').showModal();renderHistory();if(historyBusy)return;historyBusy=true;$('historyState').textContent='Загрузка…';try{for(const r of await client.history())rounds.set(r.id,r);renderHistory();$('historyState').textContent='';}catch(e){$('historyState').textContent=e.message;}finally{historyBusy=false;}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
-window.addEventListener('resize',()=>scene.resize());document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});window.addEventListener('online',poll);window.addEventListener('pagehide',()=>{client.stop();scene.stop();});
+window.addEventListener('resize',()=>{scene.resize();fire.resize();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});window.addEventListener('online',poll);window.addEventListener('pagehide',()=>{client.stop();scene.stop();fire.stop();});
 setInterval(poll,5000);setInterval(tick,1000);await poll();
