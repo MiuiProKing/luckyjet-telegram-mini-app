@@ -10,7 +10,7 @@ const finite=value=>typeof value!=='boolean'&&value!=null&&Number.isFinite(Numbe
 export function normalizeSignal(raw){
  if(!raw||typeof raw!=='object'||!(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i).test(String(raw.id??''))||!Object.hasOwn(LABELS,raw.status)||!finite(raw.target)||Number(raw.target)!==2)return null;
  const issued=stamp(raw.created_at),start=stamp(raw.start_at),end=stamp(raw.end_at);
- if(!Number.isFinite(issued)||!Number.isFinite(start)||!Number.isFinite(end)||start<=issued||end-start!==40000)return null;
+ if(!Number.isFinite(issued)||!Number.isFinite(start)||!Number.isFinite(end)||start<=issued||![40000,60000].includes(end-start))return null;
  return {id:String(raw.id),target:2,createdAt:issued,startAt:start,endAt:end,status:raw.status,actual:finite(raw.actual)?Number(raw.actual):null,observedCount:Number.isInteger(Number(raw.observed_count))?Number(raw.observed_count):0};
 }
 export const identity=signal=>JSON.stringify([signal.id,signal.target,signal.createdAt,signal.startAt,signal.endAt]);
