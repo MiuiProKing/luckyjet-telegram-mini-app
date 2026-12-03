@@ -1,18 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><script>
-(function(){
-  if(!location.hash.startsWith('#rqLaunch='))return;
-  const input=location.hash.slice(10);
-  // Remove the fragment before loading remote resources or running the app.
-  try{history.replaceState(null,'',location.pathname+location.search);}catch{}
-  try{
-    const data=JSON.parse(decodeURIComponent(input));
-    const valid=(v,min,max)=>typeof v==='string'&&v.length>=min&&v.length<=max&&!/[\r\n]/.test(v);
-    if(valid(data.customer,8,128)&&valid(data.session,20,8192)){
-      sessionStorage.setItem('rq-cobra-api-session-v1',JSON.stringify({customer:data.customer,session:data.session}));
-    }
-  }catch{}
-})();
-</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ROCKET QUEEN | GOD PREDITOR | API</title><style>
+if (location.hash.startsWith('#rqLaunch=')) {
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch {}
+}
+try { sessionStorage.removeItem('rq-cobra-api-session-v1'); } catch {}
+try { localStorage.removeItem('rq-cobra-api-history-v1'); } catch {}
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ROCKET QUEEN | GOD PREDITOR</title><style>
         *,
         *::before,
         *::after {
@@ -520,12 +512,6 @@ html,body{background-color:#100600}#appWrap{padding:20px 12px}.card{padding:22px
 #rqSourceStatus{color:#cdb29c;font:600 10px/1.3 'Rajdhani',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:2px;margin:-5px 0 -3px}
 #rqSourceStatus.online{color:#6ce4a8}
 #rqSourceStatus.error{color:#ffad77}
-#rqConfig{width:min(92vw,420px);margin:auto;background:#170b07;color:#fff2e5;border:1px solid #bd662c;border-radius:12px;padding:16px;max-height:85vh;overflow:auto;font:600 14px/1.45 'Rajdhani',sans-serif}
-#rqConfig::backdrop{background:#000b}
-#rqConfig textarea{width:100%;min-height:128px;margin:8px 0;background:#080504;border:1px solid #8b5738;border-radius:6px;color:white;padding:8px;font:12px monospace;resize:vertical}
-#rqConfig .rq-actions{display:flex;gap:8px}
-#rqConfig button{flex:1;min-height:44px;border:1px solid #9e5428;background:#382013;color:white;border-radius:7px;font:700 14px sans-serif}
-#rqConfigError{color:#ffad77;margin:6px 0;min-height:1.3em}
 </style></head><body>
 
     <div id="particles"></div>
@@ -537,9 +523,9 @@ html,body{background-color:#100600}#appWrap{padding:20px 12px}.card{padding:22px
                 <div class="logo-sub">GOD PREDITOR • API</div>
             </div>
             <div class="header-line"></div>
-<div class="recent-caption">Последние 5 · Rocket Queen</div><div class="recent-coefficients" id="recentCoefficients" aria-label="Последние пять коэффициентов API, новый слева"><span class="coef-tile">—</span><span class="coef-tile">—</span><span class="coef-tile">—</span><span class="coef-tile">—</span><span class="coef-tile">—</span></div>
+<div class="recent-caption">Последние 5 · Rocket Queen</div><div class="recent-coefficients" id="recentCoefficients" aria-label="Последние пять коэффициентов Rocket Queen, новый слева"><span class="coef-tile">—</span><span class="coef-tile">—</span><span class="coef-tile">—</span><span class="coef-tile">—</span><span class="coef-tile">—</span></div>
 
-            <span id="rqSourceStatus" role="button" tabindex="0" aria-label="Настройка источника">ИСТОЧНИК: НЕ ПОДКЛЮЧЁН</span><div class="circle-wrap">
+            <span id="rqSourceStatus" role="button" tabindex="0" aria-label="Обновить данные Rocket Queen">ПОДКЛЮЧЕНИЕ К SUPABASE</span><div class="circle-wrap">
                 <canvas id="waveCanvas" width="220" height="220"></canvas>
                 <div id="circleInner">
                     <span id="multiplierText" class="wait-mode">SCANNING</span>
@@ -581,15 +567,18 @@ html,body{background-color:#100600}#appWrap{padding:20px 12px}.card{padding:22px
 
             
 
-            <div id="modelInfo" class="model-info" aria-live="polite"><div id="windowInfo">—</div><div id="patternInfo">—</div><div id="basisInfo"></div><div id="bigInfo"></div><div id="historyInfo"></div><div id="lastResult"></div></div><p class="demo-note">История получена из API, если источник подключён. Индекс модели не является вероятностью выигрыша. Случайные результаты нельзя надёжно предсказывать по истории.</p><div class="bottom-strip">
+            <div id="modelInfo" class="model-info" aria-live="polite"><div id="windowInfo">—</div><div id="patternInfo">—</div><div id="basisInfo"></div><div id="bigInfo"></div><div id="historyInfo"></div><div id="lastResult"></div></div><p class="demo-note">История завершённых раундов Rocket Queen поступает из Supabase. Индекс модели не является вероятностью выигрыша. Случайные результаты нельзя надёжно предсказывать по истории.</p><div class="bottom-strip">
                 <span class="strip-item">AI Predictor</span>
                 <div class="strip-dot"></div>
-                <span class="strip-item">API DATA</span>
+                <span class="strip-item">SUPABASE</span>
             </div>
         </div>
     </div>
 
-    <dialog id="rqConfig" aria-labelledby="rqConfigTitle"><h3 id="rqConfigTitle">Подключение Rocket Queen</h3><p>Вставьте содержимое TXT из архива подключения. Данные сессии останутся в этом браузере на время вкладки и не публикуются в GitHub.</p><label for="rqHeaders">Содержимое TXT (API_HEADERS)</label><textarea id="rqHeaders" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Вставьте содержимое файла подключения"></textarea><div id="rqConfigError" role="status"></div><div class="rq-actions"><button id="rqConnect" type="button">Подключить</button><button id="rqDismiss" type="button">Закрыть</button></div></dialog><script type="module">const MAX_ANALYSIS_AGE_MS=180000;
+    <script type="module">
+import { createRocketQueenFeed, HISTORY_LIMIT } from './supabase-rounds.mjs?v=1';
+
+const MAX_ANALYSIS_AGE_MS=180000;
 function orderedAnalysisRounds(rounds,limit=300,now=Infinity){const ids=new Set();return [...rounds].sort((a,b)=>b.timestamp-a.timestamp).filter(r=>{if(!Number.isFinite(r.coefficient)||r.coefficient<1||!Number.isFinite(r.timestamp)||r.timestamp<=0||r.timestamp>now)return false;if(r.id&&ids.has(r.id))return false;if(r.id)ids.add(r.id);return true;}).slice(0,limit);}
 function analysisIsFresh(rounds,now=Date.now()){const latest=rounds[0]?.timestamp;return latest!==undefined&&latest<=now+30000&&now-latest<=MAX_ANALYSIS_AGE_MS;}
 function coefficientCategory(coefficient){return coefficient<2?"low":coefficient<10?"mid":coefficient<100?"high":"mega";}
@@ -1134,58 +1123,31 @@ const put=(id,s)=>{el(id).textContent=s;};
 const fmt=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const timeText=t=>fmt.format(new Date(t));
 
-const API_URL='https://crash-gateway-grm-cr.100hp.app/state';
-const CFG_KEY='rq-cobra-api-session-v1', HIST_KEY='rq-cobra-api-history-v1';
-let config=null,history=[],pollBusy=false,online=false,lastGoodPoll=0,lastPollError='',lastGap=0,prev=null,done=null,checked=0,hits=0,closedAt=0;
-function readStore(store,key,fallback){try{return JSON.parse(store.getItem(key)||'null')??fallback;}catch{return fallback;}}
-function storeHistory(){try{localStorage.setItem(HIST_KEY,JSON.stringify(history));}catch{}}
-function validConfig(v){return v&&typeof v.customer==='string'&&typeof v.session==='string'&&v.customer.length>=8&&v.session.length>=20&&!/[\r\n]/.test(v.customer+v.session);}
-function readHistory(){try{return orderedAnalysisRounds(readStore(localStorage,HIST_KEY,[]),2000,Date.now());}catch{return [];}}
-function sourceStatus(message,state=''){const e=el('rqSourceStatus');e.textContent=message;e.className=state;}
-function openConfig(){el('rqHeaders').value='';put('rqConfigError','');const d=el('rqConfig');if(!d.open)d.showModal();}
-function parseConfig(s){const customer=s.match(/["']customer-id["']\s*:\s*["']([^"']+)["']/i)?.[1]?.trim();const session=s.match(/["']session-id["']\s*:\s*["']([^"']+)["']/i)?.[1]?.trim();return {customer,session};}
-el('rqSourceStatus').addEventListener('click',openConfig);
-el('rqSourceStatus').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openConfig();}});
-el('rqDismiss').addEventListener('click',()=>{el('rqHeaders').value='';el('rqConfig').close();});
-el('rqConnect').addEventListener('click',()=>{const v=parseConfig(el('rqHeaders').value);if(!validConfig(v)){put('rqConfigError','Не найдены customer-id и session-id. Вставьте весь текст из файла.');return;}
- config=v;try{sessionStorage.setItem(CFG_KEY,JSON.stringify(v));}catch{}el('rqHeaders').value='';el('rqConfig').close();online=false;lastGoodPoll=0;lastGap=Date.now();prev=null;done=null;closedAt=0;sourceStatus('ПОДКЛЮЧЕНИЕ К API');poll();
+const SYNC_MAX_AGE_MS = 30000;
+let sourceRounds=[],history=[],online=false,realtime=false,lastSync=0,lastSyncError='',lastGap=0;
+let prev=null,done=null,checked=0,hits=0,closedAt=0;
+function sourceStatus(message,state=''){
+    const status=el('rqSourceStatus');
+    if(status.textContent!==message) status.textContent=message;
+    status.className=state;
+}
+
+const feed=createRocketQueenFeed(state=>{
+    if(lastSync&&state.lastSync-lastSync>SYNC_MAX_AGE_MS)lastGap=state.lastSync;
+    if(sourceRounds!==state.rounds){
+        sourceRounds=state.rounds;
+        history=orderedAnalysisRounds(sourceRounds,HISTORY_LIMIT,Date.now());
+    }
+    lastSync=state.lastSync;
+    lastSyncError=state.error;
+    realtime=state.realtime;
+    tick();
 });
-function parseRound(data,observedAt){
- if(!data||typeof data!=='object')return null;
- const raw=Array.isArray(data.stopCoefficients)?data.stopCoefficients[0]:null;
- if(raw==null||raw==='')return null;
- const coefficient=Number(String(raw).replace(/x$/i,'').replace(',','.').trim());
- if(!Number.isFinite(coefficient)||coefficient<1)return null;
- const phase=String(data.state??data.status??data.phase??'').toLowerCase();
- if(/^(?:running|playing|betting|waiting|starting|in_progress|inprogress|active|open|flying)$/.test(phase))return null;
- const id=data.roundConfig?.id??data.roundId??data.id??data.currentRoundId;
- if(id==null||String(id)==='')return null;
- const rawTime=data.stateChangedAt??data.updatedAt??data.currentTime;
- let timestamp=typeof rawTime==='number'?(rawTime<1e12?rawTime*1000:rawTime):Date.parse(rawTime??'');
- const observedTime=!Number.isFinite(timestamp)||timestamp<=0||timestamp>observedAt+1000;
- if(observedTime)timestamp=observedAt;
- timestamp=Math.min(timestamp,observedAt);
- return {id:String(id),coefficient,timestamp,observedTime};
-}
-async function poll(){
- if(!config||pollBusy)return;
- pollBusy=true;const active=config;
- const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),6500);
- try{
- const response=await fetch(API_URL,{method:'GET',headers:{'customer-id':active.customer,'session-id':active.session,'accept':'application/json'},cache:'no-store',credentials:'omit',signal:controller.signal});
- if(active!==config)return;
- if(!response.ok)throw new Error('HTTP '+response.status);
- const data=await response.json(),now=Date.now();
- if(active!==config)return;
- if(lastGoodPoll&&now-lastGoodPoll>10000)lastGap=now;
- lastGoodPoll=now;online=true;lastPollError='';
- const round=parseRound(data,now);
- if(round&&!history.some(r=>r.id===round.id)){history=orderedAnalysisRounds([round,...history],2000,now);storeHistory();}
- sourceStatus(round?'API ONLINE · '+timeText(now):'API ONLINE · ожидание завершённого раунда','online');
- }catch(e){if(active!==config)return;lastGap=Date.now();online=false;lastPollError=e.name==='AbortError'?'тайм-аут':/^HTTP \d+$/.test(e.message)?e.message:'сеть / CORS';sourceStatus('API: '+lastPollError+' · настройка','error');}
- finally{clearTimeout(timer);pollBusy=false;}
-}
-history=readHistory();config=readStore(sessionStorage,CFG_KEY,null);if(!validConfig(config))config=null;
+el('rqSourceStatus').addEventListener('click',()=>feed.refresh());
+el('rqSourceStatus').addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();feed.refresh();}
+});
+
 let recentSignature='';
 function renderRecentCoefficients(rounds){
  const latest=rounds.slice(0,5);
@@ -1206,14 +1168,27 @@ function renderRecentCoefficients(rounds){
 
 function paint(p){const v=p.estimatedCoef;const mode=v>8?'gold':v>6?'cyan':v>4?'pink':'orange';const colors={gold:'#FFD700',cyan:'#00FFFF',pink:'#ff69b4',orange:'#ff8800'};setWaitMode();setPredictionMode(v,{text:colors[mode],shadow:'0 0 18px '+colors[mode]});setWaveColor(mode);el('confidenceBadge').style.display='flex';put('confidenceValue',p.reliability);put('time',timeText(p.estimatedAt));put('windowInfo','Окно: '+timeText(p.estimatedAt)+' — '+timeText(p.estimatedAt+p.windowMs));put('patternInfo',p.pattern);put('basisInfo',p.basis);const big=p.bigOpportunity;put('bigInfo',big?'BIG 100X: '+big.estimatedCoef.toFixed(2)+'x · '+timeText(big.expectedAt)+' — '+timeText(big.expectedAt+big.windowMs)+' · индекс '+big.confidence+'% · '+big.reason:'BIG: нет дополнительного сценария');el('roundsIndicator').style.display='none';updateRoundDots(0);showIndicator('waitGameIndicator');}
 function evaluate(p,now){const end=p.estimatedAt+p.windowMs;const rs=history.filter(r=>r.timestamp>=p.estimatedAt&&r.timestamp<=Math.min(now,end)).sort((a,b)=>a.timestamp-b.timestamp);const max=rs.length?Math.max(...rs.map(r=>r.coefficient)):0;if(now>=p.estimatedAt){showIndicator('validationIndicator');el('roundsIndicator').style.display='flex';updateRoundDots(Math.min(3,rs.length));put('roundsLabel','РАУНДОВ В ОКНЕ: '+rs.length);put('statusIndicator','Проверка · максимум '+(rs.length?max.toFixed(2)+'x':'—')+' / цель '+p.estimatedCoef.toFixed(2)+'x');}
-if(now>=end&&done!==p.generatedAt){done=p.generatedAt;if(lastGap>=p.generatedAt||!online||!rs.length){closedAt=now;setWaitMode();put('lastResult','Окно не оценено: неполные данные API');return true;}checked++;const hit=max>=p.estimatedCoef;if(hit)hits++;setResultMode(hit);setWaveColor(hit?'green':'red');updateRoundDots(Math.min(3,rs.length),hit);put('roundsLabel','ОКНО ЗАКРЫТО · '+rs.length+' раундов');put('lastResult','Последнее окно: '+(hit?'совпадение':'не совпало')+' · max '+(rs.length?max.toFixed(2)+'x':'—')+' · история '+hits+'/'+checked);closedAt=now;return true;}return false;}
+if(now>=end&&done!==p.generatedAt){done=p.generatedAt;if(lastGap>=p.generatedAt||!online||!rs.length){closedAt=now;setWaitMode();put('lastResult','Окно не оценено: неполные данные Supabase');return true;}checked++;const hit=max>=p.estimatedCoef;if(hit)hits++;setResultMode(hit);setWaveColor(hit?'green':'red');updateRoundDots(Math.min(3,rs.length),hit);put('roundsLabel','ОКНО ЗАКРЫТО · '+rs.length+' раундов');put('lastResult','Последнее окно: '+(hit?'совпадение':'не совпало')+' · max '+(rs.length?max.toFixed(2)+'x':'—')+' · история '+hits+'/'+checked);closedAt=now;return true;}return false;}
 
 function tick(){
  const now=Date.now();
  renderRecentCoefficients(history);
- put('historyInfo','История API: '+history.length+' / 2000'+(history.length?' · последний '+history[0].coefficient.toFixed(2)+'x':''));
- if(!config){setWaitMode();put('statusIndicator','Подключите источник из TXT');return;}
- if(!online||now-lastGoodPoll>10000){if(prev&&done!==prev.generatedAt&&now>=prev.estimatedAt+prev.windowMs)evaluate(prev,now);setWaitMode();put('statusIndicator','Ожидание API'+(lastPollError?' · '+lastPollError:''));return;}
+ put('historyInfo','История Supabase: '+history.length+' / '+HISTORY_LIMIT+(history.length?' · последний '+history[0].coefficient.toFixed(2)+'x':''));
+ const connected=lastSync&&now-lastSync<=SYNC_MAX_AGE_MS;
+ online=Boolean(connected&&(!history.length||analysisIsFresh(history,now)));
+ if(!online){
+   if(prev&&done!==prev.generatedAt&&now>=prev.estimatedAt+prev.windowMs)evaluate(prev,now);
+   setWaitMode();
+   if(!connected){
+     sourceStatus(lastSyncError?'SUPABASE · '+lastSyncError:'ПОДКЛЮЧЕНИЕ К SUPABASE',lastSyncError?'error':'');
+     put('statusIndicator',lastSyncError?'Ожидание подключения к Supabase':'Загружаем раунды Rocket Queen');
+   }else{
+     sourceStatus('SUPABASE · ОЖИДАНИЕ РАУНДА');
+     put('statusIndicator','Ожидание свежего раунда');
+   }
+   return;
+ }
+ sourceStatus(realtime?'SUPABASE · REALTIME':'SUPABASE · ОБНОВЛЕНИЕ','online');
  if(prev&&done!==prev.generatedAt&&evaluate(prev,now))return;
  if(closedAt&&now-closedAt<5000)return;
  if(!prev||done===prev.generatedAt){
@@ -1224,7 +1199,13 @@ function tick(){
  if(now<prev.estimatedAt){const seconds=Math.max(0,Math.ceil((prev.estimatedAt-now)/1000));put('countdown','До окна: '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'));el('countdown').className='countdown-normal';put('statusIndicator','РАСЧЁТНОЕ ОКНО ЗАФИКСИРОВАНО');}
  else{put('countdown','Окно проверки · '+Math.max(0,Math.ceil((prev.estimatedAt+prev.windowMs-now)/1000))+' сек.');}
 }
-createParticles();tick();setInterval(tick,1000);setInterval(poll,2500);
-if(config){sourceStatus('ПОДКЛЮЧЕНИЕ К API');poll();}else{openConfig();}
-</script><!-- Standalone demo intentionally does not use legacy live transport: <script src="live-coefficients.js?v=20261014-supabase-1"></script> -->
+createParticles();
+tick();
+feed.start();
+setInterval(tick,1000);
+addEventListener('pagehide',()=>feed.stop());
+addEventListener('pageshow',()=>feed.start());
+addEventListener('online',()=>feed.refresh());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)feed.refresh();});
+</script>
 </body></html>
