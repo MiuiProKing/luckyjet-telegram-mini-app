@@ -492,6 +492,16 @@
         }
     
 html,body{background-color:#100600}#appWrap{padding:20px 12px}.card{padding:22px 12px;gap:12px}.logo{letter-spacing:3px}.model-info{width:100%;font-size:.78rem;line-height:1.4;overflow-wrap:anywhere;color:#ffe0b0;display:grid;gap:6px;text-align:center}.model-info div:empty{display:none}#bigInfo{color:#ffc566}#lastResult{color:#ffdbb5}.demo-note{font-size:.75rem;color:#fff1dc;line-height:1.4;background:rgba(25,9,4,.85);border-radius:8px;padding:8px}.strip-item{color:#ffb775}#statusIndicator{color:#ffddba}#roundsLabel{color:#ffd3a0}.logo-sub{color:#ffbb7c}#confidenceBadge{color:#ffc991}@media(max-width:390px){.logo{font-size:1.45rem}.card{padding:15px 8px}.circle-wrap{margin:0 auto}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+.recent-coefficients{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0;align-items:center}
+.recent-coefficients .coef-tile{min-width:0;display:flex;align-items:center;justify-content:center;min-height:25px;padding:3px 1px;border-radius:5px;border:1px solid #633b28;background:rgba(15,8,5,.86);font:700 clamp(9px,2.8vw,12px)/1.1 'Orbitron',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.4px;white-space:nowrap;overflow:hidden}
+.recent-coefficients .coef-low{color:#70bfff;border-color:#34618b}
+.recent-coefficients .coef-mid{color:#d69cff;border-color:#69448a}
+.recent-coefficients .coef-high{color:#ff91cf;border-color:#a64b85}
+.recent-coefficients .coef-mega{color:#ffd36b;border-color:#b58939}
+.recent-coefficients .coef-tile:first-child{box-shadow:0 0 7px rgba(255,160,70,.35);border-width:1.5px}
+.recent-caption{font:600 9px/1 'Rajdhani',sans-serif;letter-spacing:.8px;color:#d2b4a0;text-transform:uppercase;margin:-5px 0 -4px}
+
 </style></head><body>
 
     <div id="particles"></div>
@@ -503,6 +513,7 @@ html,body{background-color:#100600}#appWrap{padding:20px 12px}.card{padding:22px
                 <div class="logo-sub">GOD PREDITOR • DEMO</div>
             </div>
             <div class="header-line"></div>
+<div class="recent-caption">Последние 5 · DEMO</div><div class="recent-coefficients" id="recentCoefficients" aria-label="Последние пять демонстрационных коэффициентов, новый слева"><span class="coef-tile">—</span><span class="coef-tile">—</span><span class="coef-tile">—</span><span class="coef-tile">—</span><span class="coef-tile">—</span></div>
 
             <div class="circle-wrap">
                 <canvas id="waveCanvas" width="220" height="220"></canvas>
@@ -1105,10 +1116,29 @@ let demoBase=Date.now(),seq=0,history=[];
 for(let i=0;i<6000;i++){const coefficient=demoCoef();if(i<2000)history.push({id:tab+'-'+i,coefficient,timestamp:demoBase-i*20000});}
 let lastGenerated=demoBase,prev=null,done=null,checked=0,hits=0,lastRound=0,closedAt=0;
 function appendRounds(now){let missing=Math.floor((now-lastGenerated)/20000);if(missing>6000){lastGenerated=now;missing=1;}for(let i=0;i<missing;i++){lastGenerated+=20000;if(lastGenerated>now)lastGenerated=now;history.unshift({id:'demo-new-'+(++seq),coefficient:demoCoef(),timestamp:lastGenerated});}if(history.length>2000)history.length=2000;}
+
+let recentSignature='';
+function renderRecentCoefficients(rounds){
+ const latest=rounds.slice(0,5);
+ const signature=latest.map(r=>r.id+':'+r.coefficient).join('|');
+ if(signature===recentSignature)return;
+ recentSignature=signature;
+ const cells=el('recentCoefficients').children;
+ for(let i=0;i<5;i++){
+  const r=latest[i],cell=cells[i];
+  if(!r){cell.className='coef-tile';cell.textContent='—';cell.removeAttribute('title');continue;}
+  const v=Number(r.coefficient);
+  cell.className='coef-tile coef-'+(v<2?'low':v<10?'mid':v<100?'high':'mega');
+  cell.textContent=v.toFixed(2)+'x';
+  cell.style.fontSize=cell.textContent.length>=8?'9px':'';
+  cell.title=timeText(r.timestamp)+' · '+v.toFixed(2)+'x';
+ }
+}
+
 function paint(p){const v=p.estimatedCoef;const mode=v>8?'gold':v>6?'cyan':v>4?'pink':'orange';const colors={gold:'#FFD700',cyan:'#00FFFF',pink:'#ff69b4',orange:'#ff8800'};setWaitMode();setPredictionMode(v,{text:colors[mode],shadow:'0 0 18px '+colors[mode]});setWaveColor(mode);el('confidenceBadge').style.display='flex';put('confidenceValue',p.reliability);put('time',timeText(p.estimatedAt));put('windowInfo','Окно: '+timeText(p.estimatedAt)+' — '+timeText(p.estimatedAt+p.windowMs));put('patternInfo',p.pattern);put('basisInfo',p.basis);const big=p.bigOpportunity;put('bigInfo',big?'BIG 100X (демо): '+big.estimatedCoef.toFixed(2)+'x · '+timeText(big.expectedAt)+' — '+timeText(big.expectedAt+big.windowMs)+' · индекс '+big.confidence+'% · '+big.reason:'BIG: нет дополнительного сценария');el('roundsIndicator').style.display='none';updateRoundDots(0);showIndicator('waitGameIndicator');}
 function evaluate(p,now){const end=p.estimatedAt+p.windowMs;const rs=history.filter(r=>r.timestamp>=p.estimatedAt&&r.timestamp<=Math.min(now,end)).sort((a,b)=>a.timestamp-b.timestamp);const max=rs.length?Math.max(...rs.map(r=>r.coefficient)):0;if(now>=p.estimatedAt){showIndicator('validationIndicator');el('roundsIndicator').style.display='flex';updateRoundDots(Math.min(3,rs.length));put('roundsLabel','РАУНДОВ В ОКНЕ: '+rs.length);put('statusIndicator','Демо-проверка · максимум '+(rs.length?max.toFixed(2)+'x':'—')+' / цель '+p.estimatedCoef.toFixed(2)+'x');}
 if(now>=end&&done!==p.generatedAt){done=p.generatedAt;checked++;const hit=max>=p.estimatedCoef;if(hit)hits++;setResultMode(hit);setWaveColor(hit?'green':'red');updateRoundDots(Math.min(3,rs.length),hit);put('roundsLabel','ОКНО ЗАКРЫТО · '+rs.length+' раундов');put('lastResult','Последнее окно: '+(hit?'совпадение':'не совпало')+' · max '+(rs.length?max.toFixed(2)+'x':'—')+' · демо '+hits+'/'+checked);closedAt=now;return true;}return false;}
-function tick(){const now=Date.now();appendRounds(now);put('historyInfo','Демо-история: '+history.length+' раундов · последний '+history[0].coefficient.toFixed(2)+'x');if(prev&&done!==prev.generatedAt){if(evaluate(prev,now))return;}if(closedAt&&now-closedAt<5000)return;if(!prev||done===prev.generatedAt){const p=generatePrediction(history,null,now);if(!p){setWaitMode();put('statusIndicator','Недостаточно свежей истории');return;}prev=p;paint(p);}if(now<prev.estimatedAt){const seconds=Math.max(0,Math.ceil((prev.estimatedAt-now)/1000));put('countdown','До демо-окна: '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'));el('countdown').className='countdown-normal';put('statusIndicator','ДЕМОНСТРАЦИОННЫЙ РАСЧЁТ · окно зафиксировано');}else{put('countdown','Окно проверки · '+Math.max(0,Math.ceil((prev.estimatedAt+prev.windowMs-now)/1000))+' сек.');evaluate(prev,now);}}
+function tick(){const now=Date.now();appendRounds(now);renderRecentCoefficients(history);put('historyInfo','Демо-история: '+history.length+' раундов · последний '+history[0].coefficient.toFixed(2)+'x');if(prev&&done!==prev.generatedAt){if(evaluate(prev,now))return;}if(closedAt&&now-closedAt<5000)return;if(!prev||done===prev.generatedAt){const p=generatePrediction(history,null,now);if(!p){setWaitMode();put('statusIndicator','Недостаточно свежей истории');return;}prev=p;paint(p);}if(now<prev.estimatedAt){const seconds=Math.max(0,Math.ceil((prev.estimatedAt-now)/1000));put('countdown','До демо-окна: '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'));el('countdown').className='countdown-normal';put('statusIndicator','ДЕМОНСТРАЦИОННЫЙ РАСЧЁТ · окно зафиксировано');}else{put('countdown','Окно проверки · '+Math.max(0,Math.ceil((prev.estimatedAt+prev.windowMs-now)/1000))+' сек.');evaluate(prev,now);}}
 createParticles();tick();setInterval(tick,1000);
 </script><!-- Standalone demo intentionally does not use legacy live transport: <script src="live-coefficients.js?v=20261014-supabase-1"></script> -->
 </body></html>
