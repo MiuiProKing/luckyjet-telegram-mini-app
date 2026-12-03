@@ -1,0 +1,1113 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ROCKET QUEEN | GOD PREDITOR DEMO</title><style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap');
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-image: url('https://i.ibb.co/KpmgwN1k/IMG-3852.png');
+                background-size: cover !important;
+    background-repeat: no-repeat;
+    background-position: center top;
+            color: white;
+            font-family: 'Rajdhani', -apple-system, sans-serif;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-image: linear-gradient(rgba(255, 80, 0, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 80, 0, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 100, 0, 0.12) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 30, 0, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            from {
+                background-position: 0 0
+            }
+
+            to {
+                background-position: 40px 40px
+            }
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .ptcl {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 150, 0, 0.9), transparent);
+            animation: floatUp var(--dur) linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0
+            }
+
+            10% {
+                opacity: var(--op)
+            }
+
+            90% {
+                opacity: var(--op)
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0
+            }
+        }
+
+        #appWrap {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: none;
+            padding: 32px 24px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .header-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 6px;
+            line-height: 1;
+            background: linear-gradient(135deg, #ff6a00 0%, #ffcc00 50%, #ff3000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 12px rgba(255, 100, 0, 0.6));
+        }
+
+        .logo-sub {
+            font-size: 0.65rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: rgba(255, 150, 50, 0.5);
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .header-line {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 100, 0, 0.5), transparent);
+        }
+
+        .circle-wrap {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            flex-shrink: 0;
+        }
+
+        #waveCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 220px;
+            height: 220px;
+        }
+
+        #circleInner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 138px;
+            height: 138px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #0d0f1a, #050810);
+            border: 2px solid #ff5500;
+            box-shadow: inset 0 0 25px rgba(255, 80, 0, 0.2), 0 0 0 4px rgba(255, 80, 0, 0.15), 0 0 30px rgba(255, 80, 0, 0.2);
+            animation: ringPulse 2.5s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            overflow: hidden;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        #multiplierText {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 1.9rem;
+            line-height: 1;
+            color: #ff8800;
+            text-shadow: 0 0 15px rgba(255, 136, 0, 0.9), 0 0 40px rgba(255, 80, 0, 0.5);
+            transition: all 0.4s ease;
+            user-select: none;
+        }
+
+        #multiplierText.wait-mode {
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            color: rgba(255, 120, 40, 0.6);
+            text-shadow: 0 0 8px rgba(255, 100, 0, 0.4);
+            animation: waitBlink 1.6s ease-in-out infinite;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+        }
+
+        .circle-label {
+            font-size: 0.55rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 100, 0, 0.35);
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        #confidenceBadge {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 20px;
+            border-radius: 8px;
+            background: rgba(255, 100, 0, 0.07);
+            border: 1px solid rgba(255, 100, 0, 0.25);
+            color: rgba(255, 180, 80, 0.9);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .conf-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ff8800;
+            box-shadow: 0 0 6px #ff8800;
+            animation: waitBlink 1s infinite;
+        }
+
+        #roundsIndicator {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: rgba(255, 80, 0, 0.04);
+            border: 1px solid rgba(255, 80, 0, 0.12);
+            width: 100%;
+        }
+
+        .rounds-label {
+            font-size: 0.65rem;
+            color: rgba(255, 150, 50, 0.45);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .dots-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .round-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            transition: all 0.4s;
+            background: rgba(255, 80, 0, 0.15);
+            border: 1px solid rgba(255, 80, 0, 0.2);
+        }
+
+        .round-dot.active {
+            background: rgba(255, 140, 0, 0.6);
+            border-color: #ff8c00;
+            box-shadow: 0 0 8px rgba(255, 140, 0, 0.7);
+        }
+
+        .round-dot.success {
+            background: #22c55e;
+            border-color: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+        }
+
+        .round-dot.fail {
+            background: #ef4444;
+            border-color: #ef4444;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+        }
+
+        #roundsLabel {
+            font-size: 0.65rem;
+            color: rgba(255, 150, 50, 0.35);
+            letter-spacing: 2px;
+        }
+
+        #time {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: #ff6600;
+            text-shadow: 0 0 20px rgba(255, 100, 0, 0.5);
+        }
+
+        #countdown {
+            font-size: 1rem;
+            font-weight: 700;
+            min-height: 28px;
+            letter-spacing: 2px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .countdown-normal {
+            color: rgba(255, 150, 50, 0.7);
+        }
+
+        .countdown-urgent {
+            color: #ff3300;
+            text-shadow: 0 0 10px rgba(255, 50, 0, 0.6);
+            animation: urgentFlash 0.5s infinite;
+        }
+
+        @keyframes urgentFlash {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.4
+            }
+        }
+
+        .indicator {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        #waitGameIndicator {
+            background: rgba(255, 180, 0, 0.06);
+            border: 1px solid rgba(255, 180, 0, 0.2);
+            color: rgba(255, 200, 50, 0.8);
+            animation: indicGlow 2s infinite alternate;
+            --gc: rgba(255, 180, 0, 0.3);
+        }
+
+        #playIndicator {
+            background: rgba(0, 255, 100, 0.06);
+            border: 1px solid rgba(0, 255, 100, 0.25);
+            color: rgba(100, 255, 150, 0.9);
+            animation: indicGlow 1.2s infinite alternate;
+            --gc: rgba(0, 255, 100, 0.4);
+        }
+
+        #validationIndicator {
+            background: rgba(255, 80, 0, 0.06);
+            border: 1px solid rgba(255, 80, 0, 0.2);
+            color: rgba(255, 150, 80, 0.8);
+            animation: indicGlow 1.8s infinite alternate;
+            --gc: rgba(255, 80, 0, 0.3);
+        }
+
+        @keyframes indicGlow {
+            0% {
+                box-shadow: 0 0 4px var(--gc, rgba(255, 100, 0, 0.2))
+            }
+
+            100% {
+                box-shadow: 0 0 14px var(--gc, rgba(255, 100, 0, 0.4))
+            }
+        }
+
+        #statusIndicator {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 80, 0, 0.12);
+            font-size: 0.8rem;
+            color: rgba(255, 200, 100, 0.6);
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .bottom-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 80, 0, 0.08);
+        }
+
+        .strip-item {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: rgba(255, 100, 0, 0.25);
+            text-transform: uppercase;
+        }
+
+        .strip-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #ff5500;
+            box-shadow: 0 0 5px #ff5500;
+            animation: waitBlink 1.5s infinite;
+        }
+
+        @keyframes ringPulse {
+
+            0%,
+            100% {
+                box-shadow: inset 0 0 25px rgba(255, 80, 0, 0.2), 0 0 0 4px rgba(255, 80, 0, 0.15), 0 0 30px rgba(255, 80, 0, 0.2);
+                border-color: #ff5500
+            }
+
+            50% {
+                box-shadow: inset 0 0 40px rgba(255, 80, 0, 0.4), 0 0 0 4px rgba(255, 80, 0, 0.4), 0 0 50px rgba(255, 80, 0, 0.35);
+                border-color: #ff8800
+            }
+        }
+
+        @keyframes waitBlink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.2
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1)
+            }
+
+            10% {
+                transform: scale(1.06)
+            }
+
+            20% {
+                transform: scale(1)
+            }
+
+            30% {
+                transform: scale(1.06)
+            }
+
+            40% {
+                transform: scale(1)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s;
+        }
+    
+html,body{background-color:#100600}#appWrap{padding:20px 12px}.card{padding:22px 12px;gap:12px}.logo{letter-spacing:3px}.model-info{width:100%;font-size:.78rem;line-height:1.4;overflow-wrap:anywhere;color:#ffe0b0;display:grid;gap:6px;text-align:center}.model-info div:empty{display:none}#bigInfo{color:#ffc566}#lastResult{color:#ffdbb5}.demo-note{font-size:.75rem;color:#fff1dc;line-height:1.4;background:rgba(25,9,4,.85);border-radius:8px;padding:8px}.strip-item{color:#ffb775}#statusIndicator{color:#ffddba}#roundsLabel{color:#ffd3a0}.logo-sub{color:#ffbb7c}#confidenceBadge{color:#ffc991}@media(max-width:390px){.logo{font-size:1.45rem}.card{padding:15px 8px}.circle-wrap{margin:0 auto}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style></head><body>
+
+    <div id="particles"></div>
+
+    <div id="appWrap">
+        <div class="card">
+            <div class="header-wrap">
+                <div class="logo">ROCKET QUEEN</div>
+                <div class="logo-sub">GOD PREDITOR • DEMO</div>
+            </div>
+            <div class="header-line"></div>
+
+            <div class="circle-wrap">
+                <canvas id="waveCanvas" width="220" height="220"></canvas>
+                <div id="circleInner">
+                    <span id="multiplierText" class="wait-mode">SCANNING</span>
+                    <span class="circle-label">MULTIPLIER</span>
+                </div>
+            </div>
+
+            <div id="confidenceBadge">
+                <div class="conf-dot"></div>
+                ИНДЕКС МОДЕЛИ: <span id="confidenceValue">0</span>%
+            </div>
+
+            <div id="roundsIndicator">
+                <div class="rounds-label">Проверка окна</div>
+                <div class="dots-row">
+                    <span class="round-dot" id="dot1"></span>
+                    <span class="round-dot" id="dot2"></span>
+                    <span class="round-dot" id="dot3"></span>
+                </div>
+                <div id="roundsLabel">РАУНД 0 / 3</div>
+            </div>
+
+            <div id="time">--:--</div>
+            <div id="countdown"></div>
+
+            <div class="indicator" id="waitGameIndicator">
+                <i class="fas fa-hourglass-half"></i> ОЖИДАНИЕ ТЕСТОВОГО ОКНА
+            </div>
+            <div class="indicator" id="playIndicator">
+                <i class="fas fa-rocket"></i> ТЕСТОВОЕ ОКНО ОТКРЫТО
+            </div>
+            <div class="indicator" id="validationIndicator">
+                <i class="fas fa-satellite-dish"></i> ПРОВЕРКА МОДЕЛИ
+            </div>
+
+            <div id="statusIndicator">
+                <i class="fas fa-circle-notch fa-spin" style="margin-right:8px;color:#ff6600"></i> Загрузка демо-истории…
+            </div>
+
+            
+
+            <div id="modelInfo" class="model-info" aria-live="polite"><div id="windowInfo">—</div><div id="patternInfo">—</div><div id="basisInfo"></div><div id="bigInfo"></div><div id="historyInfo"></div><div id="lastResult"></div></div><p class="demo-note">ДЕМО: синтетические коэффициенты, не реальные раунды Rocket Queen. Индекс модели не является вероятностью выигрыша. Не использовать для ставок.</p><div class="bottom-strip">
+                <span class="strip-item">AI Predictor</span>
+                <div class="strip-dot"></div>
+                <span class="strip-item">DEMO DATA</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">const MAX_ANALYSIS_AGE_MS=180000;
+function orderedAnalysisRounds(rounds,limit=300,now=Infinity){const ids=new Set();return [...rounds].sort((a,b)=>b.timestamp-a.timestamp).filter(r=>{if(!Number.isFinite(r.coefficient)||r.coefficient<1||!Number.isFinite(r.timestamp)||r.timestamp<=0||r.timestamp>now)return false;if(r.id&&ids.has(r.id))return false;if(r.id)ids.add(r.id);return true;}).slice(0,limit);}
+function analysisIsFresh(rounds,now=Date.now()){const latest=rounds[0]?.timestamp;return latest!==undefined&&latest<=now+30000&&now-latest<=MAX_ANALYSIS_AGE_MS;}
+function coefficientCategory(coefficient){return coefficient<2?"low":coefficient<10?"mid":coefficient<100?"high":"mega";}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const MIN = 60_000;
+const MIN_HOLD_MS = 60_000;
+
+/* ----------------------------- stats ----------------------------- */
+
+const mean = (xs          ) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+
+const median = (xs          ) => {
+  if (!xs.length) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+const stddev = (xs          ) => {
+  if (xs.length < 2) return 0;
+  const m = mean(xs);
+  return Math.sqrt(mean(xs.map((x) => (x - m) ** 2)));
+};
+
+/** EMA on newest-first input. alpha weights the most recent sample. */
+const emaNewestFirst = (xs          , alpha        ) => {
+  if (!xs.length) return 0;
+  let v = xs[xs.length - 1];
+  for (let i = xs.length - 2; i >= 0; i--) v = alpha * xs[i] + (1 - alpha) * v;
+  return v;
+};
+
+/** Geometric mean — coefficients are log-distributed, so this is more honest than the arithmetic mean. */
+const geoMean = (xs          ) => {
+  if (!xs.length) return 0;
+  const logs = xs.map((x) => Math.log(Math.max(x, 1.001)));
+  return Math.exp(mean(logs));
+};
+
+/** Safe max — Math.max(...arr) blows the call stack past ~100k entries. */
+const safeMax = (xs          ) => {
+  let m = -Infinity;
+  for (const x of xs) if (x > m) m = x;
+  return m === -Infinity ? 0 : m;
+};
+
+/** Median Absolute Deviation — robust to the heavy tail. */
+const mad = (xs          ) => {
+  if (xs.length < 2) return 0;
+  const m = median(xs);
+  return median(xs.map((x) => Math.abs(x - m)));
+};
+
+const clamp = (n        , lo        , hi        ) => Math.max(lo, Math.min(hi, n));
+
+/* ------------------------- bucket analysis ----------------------- */
+
+
+
+
+
+
+
+
+
+function bucketBy(rounds             , keyOf                          )                      {
+  const tmp = new Map                                                    ();
+  for (const r of rounds) {
+    const k = keyOf(r);
+    const b = tmp.get(k) ?? { coefs: [], g: 0, mg: 0 };
+    b.coefs.push(r.coefficient);
+    if (r.coefficient >= 10) b.g++;
+    if (r.coefficient >= 100) b.mg++;
+    tmp.set(k, b);
+  }
+  const out = new Map                ();
+  for (const [k, b] of tmp) {
+    out.set(k, {
+      count: b.coefs.length,
+      goldenCount: b.g,
+      megaCount: b.mg,
+      avg: geoMean(b.coefs),
+      max: safeMax(b.coefs),
+    });
+  }
+  return out;
+}
+
+function gapAnalysis(rounds             , threshold        ) {
+  // Caller pre-sorts; we still defend.
+  const hits = rounds
+    .filter((r) => r.coefficient >= threshold)
+    .sort((a, b) => a.timestamp - b.timestamp);
+  if (hits.length < 2) {
+    return { avgGap: 0, medGap: 0, stdGap: 0, madGap: 0, last: hits[0]?.timestamp ?? null, count: hits.length };
+  }
+  const gaps           = [];
+  for (let i = 1; i < hits.length; i++) gaps.push(hits[i].timestamp - hits[i - 1].timestamp);
+  return {
+    avgGap: mean(gaps),
+    medGap: median(gaps),
+    stdGap: stddev(gaps),
+    madGap: mad(gaps),
+    last: hits[hits.length - 1].timestamp,
+    count: hits.length,
+  };
+}
+
+/* ---------------------- big opportunity (100x+) ------------------ */
+/*
+ * Combines three signals:
+ *   1) Cycle model — drift around the median inter-mega gap (robust to outliers).
+ *   2) Cluster heat — concentration of >=20x / >=50x in the recent window.
+ *   3) Poisson hazard — probability mega is "overdue" given empirical rate.
+ * Final confidence = max(signal_i) blended with a small ensemble bonus.
+ */
+function detectBigOpportunity(rounds             , now        )                        {
+  const sorted = [...rounds].sort((a, b) => a.timestamp - b.timestamp);
+
+  const candidates                   = [];
+
+  // Backtest empirique : BigOpportunity 100x+ atteignait ~15% seulement.
+  // Cause : chaque signal isolé (cycle mou, hazard Poisson tiède) proposait
+  // une opportunité. On exige désormais des barres plus hautes ET un consensus
+  // (≥2 signaux d'accord) pour publier une opportunité 100x.
+
+  // ----- Signal 1: cycle model -----
+  const mega = gapAnalysis(sorted, 100);
+  if (mega.count >= 5 && mega.last && mega.medGap > 0) {
+    const expected = mega.last + mega.medGap;
+    const drift = expected - now;
+    const tol = clamp(mega.madGap * 1.4826 || mega.medGap * 0.35, 2 * MIN, 12 * MIN);
+    const sinceLast = now - mega.last;
+    // Cycle stable requis : dispersion < 50% de la médiane
+    const stable = mega.madGap > 0 && mega.madGap < mega.medGap * 0.5;
+    if (stable && (Math.abs(drift) <= tol * 0.7 || sinceLast >= mega.medGap * 0.9)) {
+      const driftScore = clamp(1 - Math.abs(drift) / Math.max(tol, 1), 0, 1);
+      const sampleBoost = Math.min(10, mega.count);
+      const conf = clamp(55 + sampleBoost + driftScore * 12, 55, 82);
+      candidates.push({
+        expectedAt: drift > 0 ? expected : now + Math.max(2 * MIN, tol * 0.4),
+        windowMs: clamp(tol, 3 * MIN, 10 * MIN),
+        estimatedCoef: 100,
+        confidence: Math.round(conf),
+        reason: `Cycle 100x≈${(mega.medGap / MIN).toFixed(1)}min — dernier il y a ${(sinceLast / MIN).toFixed(1)}min (${mega.count} évts)`,
+      });
+    }
+  }
+
+  // ----- Signal 2: cluster heat -----
+  const recent = sorted.slice(-80);
+  let big20 = 0, big50 = 0;
+  for (const r of recent) {
+    if (r.coefficient >= 20) big20++;
+    if (r.coefficient >= 50) big50++;
+  }
+  // Seuils durcis : cluster vraiment chaud requis
+  if (big50 >= 3 && big20 >= 6) {
+    const conf = clamp(55 + big50 * 5 + big20, 55, 82);
+    candidates.push({
+      expectedAt: now + 3 * MIN,
+      windowMs: 6 * MIN,
+      estimatedCoef: 120,
+      confidence: Math.round(conf),
+      reason: `Cluster chaud : ${big20}×≥20x + ${big50}×≥50x sur 80 tours`,
+    });
+  }
+
+  // ----- Signal 3: Poisson hazard (overdue model) -----
+  const allMega = sorted.filter((r) => r.coefficient >= 100);
+  if (allMega.length >= 4 && mega.last && sorted.length >= 80) {
+    const sinceLast = now - mega.last;
+    const span = sorted[sorted.length - 1].timestamp - sorted[0].timestamp;
+    const lambda = span > 0 ? allMega.length / span : 0;
+    if (lambda > 0) {
+      const overdueProb = 1 - Math.exp(-lambda * sinceLast);
+      // Seuil relevé : uniquement quand vraiment très en retard
+      if (overdueProb >= 0.75) {
+        const eta = clamp(1 / lambda, 90_000, 8 * MIN);
+        const conf = clamp(50 + overdueProb * 30, 50, 80);
+        candidates.push({
+          expectedAt: now + eta,
+          windowMs: clamp(eta * 0.8, 3 * MIN, 7 * MIN),
+          estimatedCoef: 100,
+          confidence: Math.round(conf),
+          reason: `Hazard Poisson : P(retard)=${(overdueProb * 100).toFixed(0)}% (λ⁻¹≈${((1 / lambda) / MIN).toFixed(1)}min)`,
+        });
+      }
+    }
+  }
+
+  if (!candidates.length) return null;
+
+  // Consensus obligatoire : ≥2 signaux ou 1 signal très fort (>=75).
+  candidates.sort((a, b) => b.confidence - a.confidence);
+  const top = candidates[0];
+  if (candidates.length < 2 && top.confidence < 75) return null;
+  if (candidates.length >= 2) {
+    top.confidence = Math.min(92, top.confidence + 5);
+  }
+  return top;
+}
+
+/* --------------------------- main entry -------------------------- */
+
+function generatePrediction(
+  rounds             ,
+  previous                    ,
+  now = Date.now(),
+)                    {
+  rounds = orderedAnalysisRounds(rounds, rounds.length, now);
+  if (!analysisIsFresh(rounds, now)) return null;
+  if (rounds.length < 20) return null;
+
+  // Tant que l'heure estimée (+ fenêtre de fermeture) n'est pas atteinte,
+  // on garde la prédiction en cours intacte. L'analyse continue tourne en
+  // arrière-plan via les ticks de 8s, mais on n'expose une nouvelle
+  // estimation qu'une fois l'échéance annoncée passée. Ça évite les
+  // changements de cote/heure avant l'évènement prévu.
+  if (previous) {
+    const holdUntil = Math.max(
+      previous.estimatedAt + previous.windowMs,
+      previous.generatedAt + MIN_HOLD_MS,
+    );
+    if (now < holdUntil) {
+      return previous;
+    }
+  }
+
+  const sorted = [...rounds].sort((a, b) => b.timestamp - a.timestamp); // newest first
+  const coefs = sorted.map((r) => r.coefficient);
+
+  const avgAll = mean(coefs);
+  const medAll = median(coefs);
+  const geoAll = geoMean(coefs);
+  const last20 = coefs.slice(0, 20);
+  const last50 = coefs.slice(0, 50);
+  const avg20 = mean(last20);
+  const avg50 = mean(last50);
+  const ema20 = emaNewestFirst(last20, 0.25);
+  const ema50 = emaNewestFirst(last50, 0.12);
+  const sd50 = stddev(last50);
+  const mad50 = mad(last50); // robust dispersion
+
+  const goldenC = gapAnalysis(sorted, 10);
+  const sinceGolden = goldenC.last ? now - goldenC.last : Infinity;
+
+  const hourBuckets = bucketBy(sorted, (r) => new Date(r.timestamp).getUTCHours());
+  const minuteBuckets = bucketBy(sorted, (r) => new Date(r.timestamp).getUTCMinutes());
+  const nowDate = new Date(now);
+  const hb = hourBuckets.get(nowDate.getUTCHours());
+  const nextMinute = (nowDate.getUTCMinutes() + 2) % 60;
+  const mbNext = minuteBuckets.get(nextMinute);
+
+  const last15 = coefs.slice(0, 15);
+  const lowStreak = last15.length === 15 && last15.every((c) => c < 2);
+  const recentBig = sorted.slice(0, 30).filter((r) => r.coefficient >= 20);
+
+  const bigOpportunity = detectBigOpportunity(rounds, now);
+
+  /* ----------------- branch 1: golden cycle ----------------- */
+  if (goldenC.medGap > 0 && goldenC.last) {
+    const expected = goldenC.last + goldenC.medGap;
+    const drift = expected - now;
+    // MAD-driven tolerance (1.4826 ≈ Gaussian-equivalent σ from MAD).
+    const tol = clamp(goldenC.madGap * 1.4826 || goldenC.medGap * 0.55, 60_000, 4 * MIN);
+    // Backtest empirique : cette branche déclenchait "Très élevé" trop souvent
+    // et n'atteignait que ~20% de réussite. On resserre les critères d'entrée
+    // (dérive plus stricte + MAD raisonnable + échantillon >=8 grosses cotes)
+    // et on plafonne la fiabilité affichée pour refléter la réalité mesurée
+    // (≈43% quand le cycle est vraiment stable).
+    const cycleStable = goldenC.count >= 8 && goldenC.madGap > 0 && goldenC.madGap < goldenC.medGap * 0.6;
+    const tightDrift = Math.abs(drift) <= tol * 0.6;
+    if (cycleStable && tightDrift) {
+      const bigDensity = recentBig.length;
+      const divisor = bigDensity >= 3 ? 2 : bigDensity >= 1 ? 3 : 4;
+      const baseGolden = safeMax(sorted.slice(0, 80).map((r) => r.coefficient));
+      // Cible plus prudente : /divisor puis borné à 20x pour éviter les 30-50x
+      // annoncés qui gonflaient l'erreur moyenne.
+      const estimated = clamp(baseGolden / divisor, 2, 20);
+      const cycleScore = clamp(60 - (Math.abs(drift) / tol) * 15, 40, 62);
+      const hourBoost = hb && hb.avg > geoAll ? 3 : 0;
+      const sampleBoost = clamp(goldenC.count / 20, 0, 4);
+      const reliability = Math.round(clamp(cycleScore + hourBoost + sampleBoost, 40, 68));
+      return {
+        estimatedCoef: +estimated.toFixed(2),
+        confidence: reliability >= 66 ? "Moyen" : "Faible",
+        reliability,
+        estimatedAt: drift > 0 ? now + clamp(drift, 45_000, 2 * MIN) : now + 90_000,
+        windowMs: clamp(goldenC.medGap * 0.25, 90_000, 3 * MIN),
+        pattern: "Cycle des cotes d'or détecté",
+        basis: `Cycle médian ${(goldenC.medGap / MIN).toFixed(1)} min — dernier ${(sinceGolden / MIN).toFixed(1)} min — MAD ${(goldenC.madGap / MIN).toFixed(2)}min`,
+        generatedAt: now,
+        bigOpportunity,
+      };
+    }
+  }
+
+  /* ----------------- branch 2: low streak rebound ----------- */
+  if (lowStreak) {
+    // Use geometric mean — coefs are log-distributed.
+    const estimated = clamp(geoAll * 2.5 + medAll, 2.5, 15);
+    const reliability = Math.round(clamp(70 + Math.min(15, (now - sorted[14].timestamp) / 60_000), 65, 92));
+    return {
+      estimatedCoef: +estimated.toFixed(2),
+      confidence: reliability >= 82 ? "Élevé" : "Moyen",
+      reliability,
+      estimatedAt: now + 90_000,
+      windowMs: 2 * MIN,
+      pattern: "Série basse — rebond statistique",
+      basis: `15 tours <2x — moy géo ${geoAll.toFixed(2)}x, médiane ${medAll.toFixed(2)}x`,
+      generatedAt: now,
+      bigOpportunity,
+    };
+  }
+
+  /* ----------------- branch 3: dense big cluster ------------ */
+  // Backtest : cette branche affichait "Très élevé" mais n'atteignait que ~29%.
+  // Cause : divisor trop faible → estimé trop haut. On divise plus fort et on
+  // plafonne l'affichage à "Élevé" (jamais "Très élevé" ici).
+  if (recentBig.length >= 3) {
+    const avgBig = geoMean(recentBig.map((r) => r.coefficient));
+    const divisor = recentBig.length >= 5 ? 3 : recentBig.length >= 4 ? 4 : 5;
+    const estimated = clamp(avgBig / divisor, 2, 12);
+    const reliability = Math.min(78, 60 + recentBig.length * 3);
+    return {
+      estimatedCoef: +estimated.toFixed(2),
+      confidence: reliability >= 72 ? "Élevé" : "Moyen",
+      reliability,
+      estimatedAt: now + 90_000,
+      windowMs: 2.5 * MIN,
+      pattern: `${recentBig.length} cotes ≥20x récentes`,
+      basis: `Moy. géo grosses cotes ${avgBig.toFixed(2)}x ÷ ${divisor}`,
+      generatedAt: now,
+      bigOpportunity,
+    };
+  }
+
+  /* ----------- branch 3bis: cluster mid 5x-9x (phase porteuse) ----------- */
+  // Signal demandé : ≥3 cotes entre 5x et 9x sur la fenêtre récente.
+  // On le combine à l'état global pour rester prudent si la base est fragile.
+  const recent60 = sorted.slice(0, 60);
+  const midZone = recent60.filter((r) => r.coefficient >= 5 && r.coefficient < 10);
+  const smallShare60 = recent60.length
+    ? recent60.filter((r) => r.coefficient < 2).length / recent60.length
+    : 0;
+  if (midZone.length >= 3) {
+    const midGeo = geoMean(midZone.map((r) => r.coefficient));
+    const cautious = smallShare60 > 0.55 || sd50 > avg50 * 1.4;
+    const target = cautious
+      ? clamp(midGeo * 0.45, 2, 4.5)
+      : clamp(midGeo * 0.7, 3, 7);
+    const reliability = Math.round(
+      clamp(64 + midZone.length * 4 + (cautious ? -6 : 6), 58, 90),
+    );
+    return {
+      estimatedCoef: +target.toFixed(2),
+      confidence: reliability >= 82 ? "Élevé" : reliability >= 68 ? "Moyen" : "Faible",
+      reliability,
+      estimatedAt: now + 90_000,
+      windowMs: 2.5 * MIN,
+      pattern: cautious
+        ? `Phase mixte — ${midZone.length} cotes 5x-9x sur base fragile`
+        : `Phase favorable — ${midZone.length} cotes 5x-9x récentes`,
+      basis: `Zone 5x-9x géo ${midGeo.toFixed(2)}x — <2x: ${(smallShare60 * 100).toFixed(0)}% — σ50 ${sd50.toFixed(2)}`,
+      generatedAt: now,
+      bigOpportunity,
+    };
+  }
+
+  /* ----------------- branch 4: multi-signal blend ----------- */
+  // Compare against geometric baseline to avoid being dragged by mega outliers.
+  const hourFactor = hb && hb.count >= 5 ? hb.avg / Math.max(geoAll, 0.1) : 1;
+  const minuteFactor = mbNext && mbNext.count >= 5 ? mbNext.avg / Math.max(geoAll, 0.1) : 1;
+  const blended = ema20 * 0.5 + ema50 * 0.3 + avg50 * 0.2;
+  let estimated = clamp(blended * hourFactor * 0.6 + (mbNext?.max ?? 0) * 0.1 + 1.6, 1.8, 12);
+
+  // Phase prudente : majorité de <2x ou forte dispersion → on plafonne la cible.
+  const fragile = smallShare60 > 0.6 || sd50 > avg50 * 1.6;
+  if (fragile) estimated = Math.min(estimated, 3.2);
+  else if (smallShare60 > 0.45) estimated = Math.min(estimated, 5);
+
+  const sampleScore = clamp(rounds.length / 25, 0, 28);
+  const biasScore = clamp(Math.abs(hourFactor - 1) * 42, 0, 22);
+  const minuteScore = clamp(Math.abs(minuteFactor - 1) * 32, 0, 16);
+  // Stability via robust MAD (less fooled by a single mega than σ).
+  const stabilityBoost = mad50 > 0 && mad50 < avg50 * 0.6 ? 5 : 0;
+  const fragilePenalty = fragile ? -8 : 0;
+  const reliability = Math.round(clamp(52 + sampleScore + biasScore + minuteScore + stabilityBoost + fragilePenalty, 50, 92));
+
+  // Deterministic ETA — anchor on next minute boundary, no Math.random().
+  const etaOffset = MIN + ((60 - nowDate.getUTCSeconds()) * 1000) % 60_000;
+
+  return {
+    estimatedCoef: +estimated.toFixed(2),
+    confidence: reliability >= 82 ? "Élevé" : reliability >= 66 ? "Moyen" : "Faible",
+    reliability,
+    estimatedAt: now + etaOffset,
+    windowMs: 2.5 * MIN,
+    pattern: hourFactor > 1.1 ? "Plage horaire favorable" : hourFactor < 0.9 ? "Plage horaire faible" : "Analyse multi-signaux",
+    basis: `EMA20 ${ema20.toFixed(2)}x — H${nowDate.getUTCHours()}h UTC: géo ${hb?.avg.toFixed(2) ?? "—"}x (${hb?.count ?? 0}) — MAD ${mad50.toFixed(2)} — σ ${sd50.toFixed(2)} — ${rounds.length} tours`,
+    generatedAt: now,
+    bigOpportunity,
+  };
+}
+
+function formatHM(ts        )         {
+  const d = new Date(ts);
+  return `${d.getHours().toString().padStart(2, "0")}h${d.getMinutes().toString().padStart(2, "0")}`;
+}
+
+        /* ── PARTICLES ── */
+        function createParticles() {
+            const c = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const p = document.createElement('div'); p.className = 'ptcl';
+                const sz = 1 + Math.random() * 3;
+                p.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;--dur:${6 + Math.random() * 14}s;--op:${0.2 + Math.random() * 0.5};animation-delay:${Math.random() * 15}s`;
+                c.appendChild(p);
+            }
+        }
+
+        /* ── WAVE CANVAS ── */
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        const CX = 110, CY = 110, R = 88;
+        let wavePhase = 0, waveAngle = 0, waveColorHue = 20;
+
+        const particles2 = Array.from({ length: 180 }, (_, i) => ({
+            angle: (i / 180) * Math.PI * 2, offset: Math.random() * Math.PI * 2,
+            speed: 0.002 + Math.random() * 0.004, size: 0.6 + Math.random() * 1.6,
+            baseR: R + (Math.random() - 0.5) * 18, opacity: 0.3 + Math.random() * 0.6,
+            layer: Math.floor(Math.random() * 3)
+        }));
+
+        function drawFrame() {
+            ctx.clearRect(0, 0, 220, 220); wavePhase += 0.02; waveAngle += 0.006;
+            const grd = ctx.createRadialGradient(CX, CY, R - 30, CX, CY, R + 30);
+            grd.addColorStop(0, `hsla(${waveColorHue},100%,55%,0)`);
+            grd.addColorStop(0.3, `hsla(${waveColorHue},100%,55%,0.1)`);
+            grd.addColorStop(0.7, `hsla(${waveColorHue + 30},100%,65%,0.07)`);
+            grd.addColorStop(1, `hsla(${waveColorHue},100%,55%,0)`);
+            ctx.beginPath(); ctx.arc(CX, CY, R + 30, 0, Math.PI * 2); ctx.fillStyle = grd; ctx.fill();
+            for (let i = 0; i < 360; i++) {
+                const a = (i / 360) * Math.PI * 2;
+                const r = R + Math.sin(a * 5 + wavePhase) * 9 + Math.sin(a * 3 - wavePhase * 1.1) * 6 + Math.cos(a * 9 + wavePhase * 0.7) * 3;
+                const x = CX + Math.cos(a) * r, y = CY + Math.sin(a) * r;
+                const hue = waveColorHue + (i / 360) * 60 + waveAngle * 20;
+                ctx.beginPath(); ctx.arc(x, y, 0.8 + (Math.sin(a * 4 + wavePhase) + 1) * 0.8, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${hue},100%,65%,${0.5 + Math.sin(a * 3 + wavePhase) * 0.3})`; ctx.fill();
+            }
+            particles2.forEach(p => {
+                p.angle += p.speed;
+                const r = p.baseR + Math.sin(p.angle * 4 + wavePhase + p.offset) * 10;
+                ctx.beginPath(); ctx.arc(CX + Math.cos(p.angle + waveAngle * 0.5) * r, CY + Math.sin(p.angle + waveAngle * 0.5) * r, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${waveColorHue + p.layer * 35 + (p.angle / (Math.PI * 2)) * 50},100%,70%,${p.opacity * (0.5 + Math.sin(wavePhase + p.offset) * 0.35)})`; ctx.fill();
+            });
+            const lx1 = CX + Math.cos(waveAngle) * (R - 20), ly1 = CY + Math.sin(waveAngle) * (R - 20);
+            const lx2 = CX + Math.cos(waveAngle) * (R + 20), ly2 = CY + Math.sin(waveAngle) * (R + 20);
+            const lg = ctx.createLinearGradient(lx1, ly1, lx2, ly2);
+            lg.addColorStop(0, `hsla(${waveColorHue + 40},100%,80%,0)`);
+            lg.addColorStop(0.5, `hsla(${waveColorHue + 40},100%,95%,0.9)`);
+            lg.addColorStop(1, `hsla(${waveColorHue + 40},100%,80%,0)`);
+            ctx.beginPath(); ctx.moveTo(lx1, ly1); ctx.lineTo(lx2, ly2);
+            ctx.strokeStyle = lg; ctx.lineWidth = 2; ctx.stroke();
+            requestAnimationFrame(drawFrame);
+        }
+        function setWaveColor(m) {
+            const map = { orange: 20, green: 130, red: 0, gold: 45, cyan: 185, pink: 320, blue: 210 };
+            waveColorHue = map[m] ?? 20;
+        }
+        requestAnimationFrame(drawFrame);
+
+        /* ── UI ── */
+        function setWaitMode() {
+            const el = document.getElementById('multiplierText');
+            el.textContent = 'SCANNING'; el.className = 'wait-mode'; el.style.cssText = '';
+            const ci = document.getElementById('circleInner');
+            ci.style.borderColor = '#ff5500';
+            ci.style.boxShadow = 'inset 0 0 25px rgba(255,80,0,0.2),0 0 0 4px rgba(255,80,0,0.15),0 0 30px rgba(255,80,0,0.2)';
+        }
+        function setPredictionMode(val, color) {
+            const el = document.getElementById('multiplierText');
+            el.textContent = val.toFixed(2) + 'X'; el.className = '';
+            el.style.fontSize = val >= 10 ? '1.5rem' : '1.9rem';
+            el.style.color = color.text; el.style.textShadow = color.shadow;
+            el.style.fontFamily = "'Orbitron',monospace";
+        }
+        function setResultMode(success) {
+            const el = document.getElementById('multiplierText'); el.className = '';
+            el.style.fontFamily = "'Rajdhani',sans-serif";
+            if (success) {
+                el.textContent = '✅ WIN'; el.style.fontSize = '1.5rem'; el.style.color = '#00ff88';
+                el.style.textShadow = '0 0 15px rgba(0,255,136,0.9)';
+                document.getElementById('circleInner').style.borderColor = '#00ff88';
+                document.getElementById('circleInner').style.boxShadow = 'inset 0 0 25px rgba(0,255,136,0.25),0 0 0 4px rgba(0,255,136,0.3),0 0 40px rgba(0,255,136,0.25)';
+            } else {
+                el.textContent = '❌ MISS'; el.style.fontSize = '1.5rem'; el.style.color = '#ff3333';
+                el.style.textShadow = '0 0 15px rgba(255,50,50,0.9)';
+                document.getElementById('circleInner').style.borderColor = '#ff2222';
+                document.getElementById('circleInner').style.boxShadow = 'inset 0 0 25px rgba(255,0,0,0.25),0 0 0 4px rgba(255,0,0,0.3),0 0 40px rgba(255,0,0,0.2)';
+            }
+        }
+        function hideAllIndicators() { ['waitGameIndicator', 'playIndicator', 'validationIndicator'].forEach(id => document.getElementById(id).style.display = 'none'); }
+        function showIndicator(id) { hideAllIndicators(); document.getElementById(id).style.display = 'flex'; }
+        function setStatus(html) { document.getElementById('statusIndicator').innerHTML = html; }
+        function updateRoundDots(n, ok = null) {
+            document.getElementById('roundsLabel').textContent = `TOUR ${n} / 3`;
+            for (let i = 1; i <= 3; i++) {
+                const d = document.getElementById(`dot${i}`); d.className = 'round-dot';
+                if (i < n) d.classList.add('active');
+                else if (i === n) { if (ok === true) d.classList.add('success'); else if (ok === false) d.classList.add('fail'); else d.classList.add('active'); }
+            }
+        }
+
+        /* ── Локальные /coefficients, /check, /market, /predict ── */
+
+
+const el=id=>document.getElementById(id);
+const put=(id,s)=>{el(id).textContent=s;};
+const fmt=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const timeText=t=>fmt.format(new Date(t));
+const tab='rocketqueen_rounds';
+let seed=[...tab].reduce((a,c)=>a+c.charCodeAt(0),7);
+function demoCoef(){seed=(seed*16807)%2147483647;return Math.min(10000,Math.max(1,Math.floor((0.97/Math.max(1e-6,seed/2147483647))*100)/100));}
+let demoBase=Date.now(),seq=0,history=[];
+for(let i=0;i<6000;i++){const coefficient=demoCoef();if(i<2000)history.push({id:tab+'-'+i,coefficient,timestamp:demoBase-i*20000});}
+let lastGenerated=demoBase,prev=null,done=null,checked=0,hits=0,lastRound=0,closedAt=0;
+function appendRounds(now){let missing=Math.floor((now-lastGenerated)/20000);if(missing>6000){lastGenerated=now;missing=1;}for(let i=0;i<missing;i++){lastGenerated+=20000;if(lastGenerated>now)lastGenerated=now;history.unshift({id:'demo-new-'+(++seq),coefficient:demoCoef(),timestamp:lastGenerated});}if(history.length>2000)history.length=2000;}
+function paint(p){const v=p.estimatedCoef;const mode=v>8?'gold':v>6?'cyan':v>4?'pink':'orange';const colors={gold:'#FFD700',cyan:'#00FFFF',pink:'#ff69b4',orange:'#ff8800'};setWaitMode();setPredictionMode(v,{text:colors[mode],shadow:'0 0 18px '+colors[mode]});setWaveColor(mode);el('confidenceBadge').style.display='flex';put('confidenceValue',p.reliability);put('time',timeText(p.estimatedAt));put('windowInfo','Окно: '+timeText(p.estimatedAt)+' — '+timeText(p.estimatedAt+p.windowMs));put('patternInfo',p.pattern);put('basisInfo',p.basis);const big=p.bigOpportunity;put('bigInfo',big?'BIG 100X (демо): '+big.estimatedCoef.toFixed(2)+'x · '+timeText(big.expectedAt)+' — '+timeText(big.expectedAt+big.windowMs)+' · индекс '+big.confidence+'% · '+big.reason:'BIG: нет дополнительного сценария');el('roundsIndicator').style.display='none';updateRoundDots(0);showIndicator('waitGameIndicator');}
+function evaluate(p,now){const end=p.estimatedAt+p.windowMs;const rs=history.filter(r=>r.timestamp>=p.estimatedAt&&r.timestamp<=Math.min(now,end)).sort((a,b)=>a.timestamp-b.timestamp);const max=rs.length?Math.max(...rs.map(r=>r.coefficient)):0;if(now>=p.estimatedAt){showIndicator('validationIndicator');el('roundsIndicator').style.display='flex';updateRoundDots(Math.min(3,rs.length));put('roundsLabel','РАУНДОВ В ОКНЕ: '+rs.length);put('statusIndicator','Демо-проверка · максимум '+(rs.length?max.toFixed(2)+'x':'—')+' / цель '+p.estimatedCoef.toFixed(2)+'x');}
+if(now>=end&&done!==p.generatedAt){done=p.generatedAt;checked++;const hit=max>=p.estimatedCoef;if(hit)hits++;setResultMode(hit);setWaveColor(hit?'green':'red');updateRoundDots(Math.min(3,rs.length),hit);put('roundsLabel','ОКНО ЗАКРЫТО · '+rs.length+' раундов');put('lastResult','Последнее окно: '+(hit?'совпадение':'не совпало')+' · max '+(rs.length?max.toFixed(2)+'x':'—')+' · демо '+hits+'/'+checked);closedAt=now;return true;}return false;}
+function tick(){const now=Date.now();appendRounds(now);put('historyInfo','Демо-история: '+history.length+' раундов · последний '+history[0].coefficient.toFixed(2)+'x');if(prev&&done!==prev.generatedAt){if(evaluate(prev,now))return;}if(closedAt&&now-closedAt<5000)return;if(!prev||done===prev.generatedAt){const p=generatePrediction(history,null,now);if(!p){setWaitMode();put('statusIndicator','Недостаточно свежей истории');return;}prev=p;paint(p);}if(now<prev.estimatedAt){const seconds=Math.max(0,Math.ceil((prev.estimatedAt-now)/1000));put('countdown','До демо-окна: '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'));el('countdown').className='countdown-normal';put('statusIndicator','ДЕМОНСТРАЦИОННЫЙ РАСЧЁТ · окно зафиксировано');}else{put('countdown','Окно проверки · '+Math.max(0,Math.ceil((prev.estimatedAt+prev.windowMs-now)/1000))+' сек.');evaluate(prev,now);}}
+createParticles();tick();setInterval(tick,1000);
+</script></body></html>
