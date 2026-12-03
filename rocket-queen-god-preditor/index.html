@@ -1,4 +1,18 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ROCKET QUEEN | GOD PREDITOR | API</title><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><script>
+(function(){
+  if(!location.hash.startsWith('#rqLaunch='))return;
+  const input=location.hash.slice(10);
+  // Remove the fragment before loading remote resources or running the app.
+  try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+  try{
+    const data=JSON.parse(decodeURIComponent(input));
+    const valid=(v,min,max)=>typeof v==='string'&&v.length>=min&&v.length<=max&&!/[\r\n]/.test(v);
+    if(valid(data.customer,8,128)&&valid(data.session,20,8192)){
+      sessionStorage.setItem('rq-cobra-api-session-v1',JSON.stringify({customer:data.customer,session:data.session}));
+    }
+  }catch{}
+})();
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ROCKET QUEEN | GOD PREDITOR | API</title><style>
         *,
         *::before,
         *::after {
