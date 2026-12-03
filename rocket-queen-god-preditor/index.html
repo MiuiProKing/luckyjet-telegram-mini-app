@@ -420,14 +420,6 @@ try { localStorage.removeItem('rq-cobra-api-history-v1'); } catch {}
             text-transform: uppercase;
         }
 
-        .strip-dot {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: #ff5500;
-            box-shadow: 0 0 5px #ff5500;
-            animation: waitBlink 1.5s infinite;
-        }
 
         @keyframes ringPulse {
 
@@ -564,10 +556,8 @@ html,body{background-color:#100600}#appWrap{padding:20px 12px}.card{padding:22px
 
             
 
-            <div id="modelInfo" class="model-info" aria-live="polite"><div id="windowInfo">—</div><div id="patternInfo">—</div><div id="basisInfo"></div><div id="bigInfo"></div><div id="lastResult"></div></div><p class="demo-note">История завершённых раундов Rocket Queen поступает из Supabase. Индекс модели не является вероятностью выигрыша. Случайные результаты нельзя надёжно предсказывать по истории.</p><div class="bottom-strip">
+            <div id="modelInfo" class="model-info" aria-live="polite"><div id="windowInfo">—</div><div id="patternInfo">—</div><div id="basisInfo"></div><div id="bigInfo"></div><div id="lastResult"></div></div><p class="demo-note">Индекс модели не является вероятностью выигрыша. Случайные результаты нельзя надёжно предсказывать по истории.</p><div class="bottom-strip">
                 <span class="strip-item">AI Predictor</span>
-                <div class="strip-dot"></div>
-                <span class="strip-item">SUPABASE</span>
             </div>
         </div>
     </div>
@@ -1154,7 +1144,7 @@ function renderRecentCoefficients(rounds){
 
 function paint(p){const v=p.estimatedCoef;const mode=v>8?'gold':v>6?'cyan':v>4?'pink':'orange';const colors={gold:'#FFD700',cyan:'#00FFFF',pink:'#ff69b4',orange:'#ff8800'};setWaitMode();setPredictionMode(v,{text:colors[mode],shadow:'0 0 18px '+colors[mode]});setWaveColor(mode);el('confidenceBadge').style.display='flex';put('confidenceValue',p.reliability);put('time',timeText(p.estimatedAt));put('windowInfo','Окно: '+timeText(p.estimatedAt)+' — '+timeText(p.estimatedAt+p.windowMs));put('patternInfo',p.pattern);put('basisInfo',p.basis);const big=p.bigOpportunity;put('bigInfo',big?'BIG 100X: '+big.estimatedCoef.toFixed(2)+'x · '+timeText(big.expectedAt)+' — '+timeText(big.expectedAt+big.windowMs)+' · индекс '+big.confidence+'% · '+big.reason:'BIG: нет дополнительного сценария');el('roundsIndicator').style.display='none';updateRoundDots(0);showIndicator('waitGameIndicator');}
 function evaluate(p,now){const end=p.estimatedAt+p.windowMs;const rs=history.filter(r=>r.timestamp>=p.estimatedAt&&r.timestamp<=Math.min(now,end)).sort((a,b)=>a.timestamp-b.timestamp);const max=rs.length?Math.max(...rs.map(r=>r.coefficient)):0;if(now>=p.estimatedAt){showIndicator('validationIndicator');el('roundsIndicator').style.display='flex';updateRoundDots(Math.min(3,rs.length));put('roundsLabel','РАУНДОВ В ОКНЕ: '+rs.length);put('statusIndicator','Проверка · максимум '+(rs.length?max.toFixed(2)+'x':'—')+' / цель '+p.estimatedCoef.toFixed(2)+'x');}
-if(now>=end&&done!==p.generatedAt){done=p.generatedAt;if(lastGap>=p.generatedAt||!online||!rs.length){closedAt=now;setWaitMode();put('lastResult','Окно не оценено: неполные данные Supabase');return true;}checked++;const hit=max>=p.estimatedCoef;if(hit)hits++;setResultMode(hit);setWaveColor(hit?'green':'red');updateRoundDots(Math.min(3,rs.length),hit);put('roundsLabel','ОКНО ЗАКРЫТО · '+rs.length+' раундов');put('lastResult','Последнее окно: '+(hit?'совпадение':'не совпало')+' · max '+(rs.length?max.toFixed(2)+'x':'—')+' · история '+hits+'/'+checked);closedAt=now;return true;}return false;}
+if(now>=end&&done!==p.generatedAt){done=p.generatedAt;if(lastGap>=p.generatedAt||!online||!rs.length){closedAt=now;setWaitMode();put('lastResult','Окно не оценено из-за неполных данных о раундах');return true;}checked++;const hit=max>=p.estimatedCoef;if(hit)hits++;setResultMode(hit);setWaveColor(hit?'green':'red');updateRoundDots(Math.min(3,rs.length),hit);put('roundsLabel','ОКНО ЗАКРЫТО · '+rs.length+' раундов');put('lastResult','Последнее окно: '+(hit?'совпадение':'не совпало')+' · max '+(rs.length?max.toFixed(2)+'x':'—')+' · история '+hits+'/'+checked);closedAt=now;return true;}return false;}
 
 function tick(){
  const now=Date.now();
@@ -1165,7 +1155,7 @@ function tick(){
    if(prev&&done!==prev.generatedAt&&now>=prev.estimatedAt+prev.windowMs)evaluate(prev,now);
    setWaitMode();
    if(!connected){
-     put('statusIndicator',lastSyncError?'Ожидание подключения к Supabase':'Загружаем раунды Rocket Queen');
+     put('statusIndicator',lastSyncError?'Ожидание данных Rocket Queen':'Загружаем раунды Rocket Queen');
    }else{
      put('statusIndicator','Ожидание свежего раунда');
    }
