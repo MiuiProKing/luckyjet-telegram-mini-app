@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "api/live.js": {
+      "maxDuration": 60,
+      "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
+    }
+  },
+  "outputDirectory": "public"
+}
