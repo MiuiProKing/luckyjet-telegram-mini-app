@@ -20,9 +20,11 @@ export async function GET(request){
  step='demo';const limit=Date.now()+18000;let frame=null,clicked=false;
  while(!aborted&&Date.now()<limit){
  frame=page.frames().find(f=>{try{let u=new URL(f.url());return u.hostname==="1play.gamedev-tech.cc"&&u.pathname.startsWith("/lucky2/vgs/");}catch{return false;}});
- if(frame)break;
+ if(frame&&clicked)break;
  if(!clicked){
- clicked=await page.evaluate(()=>{let b=[...document.querySelectorAll("button")].find(e=>e.innerText.trim()==="Демо-режим"&&e.getBoundingClientRect().width>0);if(!b)return false;b.click();return true;});
+  try{
+   clicked=await page.evaluate(()=>{const buttons=[...document.querySelectorAll("button")];const b=buttons.find(e=>(e.innerText||e.textContent||"").trim()==="Демо-режим"&&e.getBoundingClientRect().width>0);if(b){b.click();return true;}const sw=document.querySelector('input[type="checkbox"]:checked');return Boolean(sw&&document.body.innerText.includes("Демо-режим"));});
+  }catch(err){if(page.isClosed())throw err;/* document can navigate during the demo launch; retry only the visible control */ }
  }
  await sleep(350);
  }
