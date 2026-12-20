@@ -22,4 +22,5 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){detach();o
 window.addEventListener("online",()=>{if(running&&!document.hidden)connect()});window.addEventListener("offline",()=>{detach();offline("Нет интернета","")});
 setInterval(()=>{if(running&&!document.hidden&&es&&Date.now()-lastMessage>45000)retry("Нет ответа от сервера");else if(lastData&&Date.now()-lastData>5000&&$("status").textContent==="Полёт"){offline("Ожидаем свежие данные","");}},1000);
 render();connect();
-</script></body></html>
+</script><script src="live-coefficients.js?v=20261014-supabase-1"></script>
+</body></html>
