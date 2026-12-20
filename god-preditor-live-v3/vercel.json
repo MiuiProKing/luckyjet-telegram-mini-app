@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/live.js": {
-      "maxDuration": 60,
+      "maxDuration": 180,
       "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
     }
   },
