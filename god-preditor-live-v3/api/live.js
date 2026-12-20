@@ -1,0 +1,46 @@
+import chromium from "@sparticuz/chromium";
+import puppeteer from "puppeteer-core";
+const GAME="https://one-vv1907.com/ru/casino/play/v_1wingames:luckyjet";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let active=false;
+const num=s=>{if(!/^\s*[xX×]?\s*\d+(?:[.,]\d+)?\s*[xX×]?\s*$/.test(s||""))return null;let v=Number(s.replace(/[xX×\s]/g,"").replace(",","."));return Number.isFinite(v)&&v>=1?v:null;};
+export async function GET(request){
+ if(active)return Response.json({error:"Занят другим тестом. Повторите позже."},{status:429});
+ active=true;const enc=new TextEncoder();let browser=null,aborted=false;
+ const stop=()=>{aborted=true; browser?.close().catch(()=>{});};request.signal.addEventListener("abort",stop,{once:true});
+ const stream=new ReadableStream({start(controller){
+ const send=o=>{if(!aborted)try{controller.enqueue(enc.encode("data: "+JSON.stringify(o)+"\n\n"));}catch{aborted=true;}};
+ (async()=>{
+ try{
+ send({status:"CONNECTING"});
+ browser=await puppeteer.launch({args:chromium.args,executablePath:await chromium.executablePath(),headless:"shell",defaultViewport:{width:1365,height:900}});
+ if(aborted)return;
+ const page=await browser.newPage();
+ await page.goto(GAME,{waitUntil:"domcontentloaded",timeout:15000});
+ const limit=Date.now()+10000;let frame=null,clicked=false;
+ while(!aborted&&Date.now()<limit){
+ frame=page.frames().find(f=>{try{let u=new URL(f.url());return u.hostname==="1play.gamedev-tech.cc"&&u.pathname.startsWith("/lucky2/vgs/");}catch{return false;}});
+ if(frame)break;
+ if(!clicked){
+ clicked=await page.evaluate(()=>{let b=[...document.querySelectorAll("button")].find(e=>e.innerText.trim()==="Демо-режим"&&e.getBoundingClientRect().width>0);if(!b)return false;b.click();return true;});
+ }
+ await sleep(350);
+ }
+ if(!frame){send({status:"ERROR",message:"Публичное демо не открылось на сервере. Нет данных."});return;}
+ if(!clicked){send({status:"ERROR",message:"Демо-режим не подтверждён."});return;}
+ const deadline=Date.now()+25000;const history=new Map();
+ while(!aborted&&Date.now()<deadline){
+ const raw=await frame.evaluate(()=>{const stage=document.querySelector("[data-stage]");return {stage:stage?.getAttribute("data-stage"),x:stage?.querySelector("[data-length]")?.textContent?.trim(),chips:[...document.querySelectorAll("[data-history-chip]")].map(e=>({id:e.getAttribute("data-round-id"),x:e.textContent.trim()}))};});
+ const phase=({betting:"WAIT",flying:"FLIGHT",ending:"CRASH"})[raw.stage];
+ const now=new Date().toISOString();const id=raw.chips.find(c=>c.x==="?")?.id||null;
+ for(const c of [...raw.chips].reverse()){const x=num(c.x);if(x!==null&&/^[\w-]{1,100}$/.test(c.id||"")&&!history.has(c.id))history.set(c.id,{id:c.id,x,observed_at:now});}
+ if(phase)send({status:phase,x:num(raw.x),round_id:id,observed_at:now,history:[...history.values()].reverse().slice(0,100),source:"1win DEMO"});
+ else send({status:"WAIT_SOURCE",message:"Ожидаем данные интерфейса"});
+ await sleep(400);
+ }
+ }catch(e){console.error("Live test failed",e?.name||"Error");send({status:"ERROR",message:"Не удалось получить данные с демо-страницы."});}
+ finally{try{await browser?.close()}catch{} active=false;send({status:"DONE"});try{controller.close()}catch{}}
+ })();
+ },cancel(){stop();}});
+ return new Response(stream,{headers:{"Content-Type":"text/event-stream; charset=utf-8","Cache-Control":"no-store","X-Accel-Buffering":"no"}});
+}
