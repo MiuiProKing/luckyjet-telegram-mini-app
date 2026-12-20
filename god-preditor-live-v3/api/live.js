@@ -17,10 +17,10 @@ export async function GET(request){
  if(aborted)return;
  const page=await browser.newPage();
  await page.goto(GAME,{waitUntil:"domcontentloaded",timeout:15000});
- const limit=Date.now()+10000;let frame=null,clicked=false;
+ const limit=Date.now()+18000;let frame=null,clicked=false;
  while(!aborted&&Date.now()<limit){
  frame=page.frames().find(f=>{try{let u=new URL(f.url());return u.hostname==="1play.gamedev-tech.cc"&&u.pathname.startsWith("/lucky2/vgs/");}catch{return false;}});
- if(frame)break;
+ if(frame&&clicked)break;
  if(!clicked){
  clicked=await page.evaluate(()=>{let b=[...document.querySelectorAll("button")].find(e=>e.innerText.trim()==="Демо-режим"&&e.getBoundingClientRect().width>0);if(!b)return false;b.click();return true;});
  }
@@ -28,7 +28,7 @@ export async function GET(request){
  }
  if(!frame){send({status:"ERROR",message:"Публичное демо не открылось на сервере. Нет данных."});return;}
  if(!clicked){send({status:"ERROR",message:"Демо-режим не подтверждён."});return;}
- const deadline=Date.now()+25000;const history=new Map();
+ const deadline=Date.now()+(new URL(request.url).searchParams.get('test')==='1'?25000:120000);const history=new Map();
  while(!aborted&&Date.now()<deadline){
  const raw=await frame.evaluate(()=>{const stage=document.querySelector("[data-stage]");return {stage:stage?.getAttribute("data-stage"),x:stage?.querySelector("[data-length]")?.textContent?.trim(),chips:[...document.querySelectorAll("[data-history-chip]")].map(e=>({id:e.getAttribute("data-round-id"),x:e.textContent.trim()}))};});
  const phase=({betting:"WAIT",flying:"FLIGHT",ending:"CRASH"})[raw.stage];
