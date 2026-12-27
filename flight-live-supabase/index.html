@@ -51,7 +51,7 @@ header{flex-wrap:wrap}.live-label{border-color:#315949;color:#7ce6b3}.live-label
 .pred-window-alert{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);z-index:6;width:max-content;max-width:95%;padding:9px 16px;background:rgba(18,12,34,.86);border:1px solid #c8a0ff;border-radius:13px;text-align:center;box-shadow:0 0 20px #9d62ff55;pointer-events:none;animation:windowGlow 1.8s ease-in-out infinite}
 .pred-window-alert[hidden]{display:none}.pred-window-alert strong{display:block;font-size:clamp(17px,4.6vw,26px);font-weight:950;line-height:1.15;letter-spacing:.035em;color:#fff;text-shadow:0 0 15px #c8a0ff}.pred-window-alert small{display:block;font-size:11px;font-weight:650;color:#dbc8ff;margin-top:3px}
 @keyframes windowGlow{50%{box-shadow:0 0 26px #b98bff88;border-color:#e6d3ff}}@media(prefers-reduced-motion:reduce){.pred-window-alert{animation:none}}
-</style>
+.pred-window-alert.hit{background:rgba(5,39,27,.94);border-color:#37eb98;box-shadow:0 0 22px #37eb9860;animation:hitGlow 1.5s ease-in-out infinite}.pred-window-alert.hit strong{color:#7cffb8;text-shadow:0 0 15px #37eb98}.pred-window-alert.hit small{color:#b4f9cf}@keyframes hitGlow{50%{box-shadow:0 0 28px #37eb98a0}}@media(prefers-reduced-motion:reduce){.pred-window-alert.hit{animation:none}}</style>
 </head>
 <body>
 <main aria-label="Демонстрация анимации">
@@ -92,7 +92,7 @@ const clockFmt=new Intl.DateTimeFormat('ru',{timeZone:'Europe/Kyiv',hour:'2-digi
 const time=s=>Date.parse(s), num=n=>Number(n).toFixed(2);
 let rows=[],latest=null,phase='offline',launch=0,crashAt=0,connected=false,inflight=false,pollTimer=0,lastSuccess=0,err='',model=null,pred=null,prevResult=null,lastAnchor='',cooldown=0;
 const PREDS='gp.flight.live.miguel.v2.2';
-try{let v=JSON.parse(localStorage.getItem(PREDS)||'{}'); if(v.pred&&Number.isFinite(v.pred.level)&&Number.isFinite(v.pred.startAt)&&Number.isFinite(v.pred.endAt)&&Array.isArray(v.pred.modes)){pred=v.pred;lastAnchor=v.pred.anchor||''}if(v.result&&typeof v.result.status==='string')prevResult=v.result}catch{}
+try{let v=JSON.parse(localStorage.getItem(PREDS)||'{}'); if(v.pred&&Number.isFinite(v.pred.level)&&Number.isFinite(v.pred.startAt)&&Number.isFinite(v.pred.endAt)&&Array.isArray(v.pred.modes)){pred=v.pred;lastAnchor=v.pred.anchor||''}if(v.result&&typeof v.result.status==='string'){prevResult=v.result;if(Number.isFinite(v.result.resolvedAt)&&v.result.resolvedAt<=Date.now()){cooldown=v.result.resolvedAt+40000;lastAnchor=pred?.anchor||v.result.anchor||lastAnchor;}}}catch{}
 function save(){try{localStorage.setItem(PREDS,JSON.stringify({pred,result:prevResult}))}catch{}}
 function renderHistory(){let h=$('history');h.replaceChildren();let label=document.createElement('button');label.type='button';label.className='chip history-trigger';label.textContent='ИСТОРИЯ';label.setAttribute('aria-haspopup','dialog');h.append(label);for(const r of rows.slice(0,18)){let e=document.createElement('span'),n=document.createElement('span'),t=document.createElement('small');e.className='chip'+(r.coefficient>=10?' high':r.coefficient>=2?' mid':'');n.textContent=num(r.coefficient)+'x';t.textContent=fmt(r.t);e.append(n,t);h.append(e)}if(latest){$('lastFact').textContent=num(latest.coefficient)+'x';$('lastAt').textContent=fmt(latest.t)+' Киев'}renderArchive();}
 function pathFor(t){const p=1-Math.exp(-t/2200),x=95+Math.min(.91,p)*780,y=500-Math.min(.94,p)*245-10*Math.sin(t/1300);const d='M 0 500 C '+(x*.43).toFixed(2)+' 499.9, '+(x*.74).toFixed(2)+' '+(500-(500-y)*.53).toFixed(2)+', '+x.toFixed(2)+' '+y.toFixed(2);curve.setAttribute('d',d);area.setAttribute('d',d+' L '+x.toFixed(2)+' 500 Z');pilot.style.left=(3+94*x/1000).toFixed(2)+'%';pilot.style.top=(4+91*y/500).toFixed(2)+'%';pilot.style.transform='translate(-50%,-67%) translateY('+(Math.sin(t/260)*2.8).toFixed(2)+'px)'}
@@ -132,8 +132,8 @@ function updateModel(){
 }
 function evaluatePred(now=Date.now()){
  if(!pred)return;const eligible=rows.filter(r=>r.t>=pred.startAt&&r.t<=pred.endAt).sort((a,b)=>a.t-b.t),hit=eligible.find(r=>r.coefficient>=pred.level);
- if(hit){prevResult={status:'hit',text:'GROSSE: порог '+num(pred.level)+'x достигнут · '+num(hit.coefficient)+'x в '+fmt(hit.t)};pred=null;cooldown=now+40000;save();}
- else if(latest&&latest.t>pred.endAt&&fresh(now)){let last=pred.startAt,covered=eligible.length>0;for(const r of eligible){if(r.t-last>90000)covered=false;last=r.t}if(pred.endAt-last>90000)covered=false;prevResult={status:covered?'miss':'unknown',text:covered?'GROSSE: порог '+num(pred.level)+'x не достигнут':'Недостаточно данных для проверки окна'};pred=null;cooldown=now+40000;save();}
+ if(hit){prevResult={status:'hit',resolvedAt:now,anchor:pred.anchor,target:pred.level,actual:hit.coefficient,eventAt:hit.t,text:'GROSSE: порог '+num(pred.level)+'x достигнут · '+num(hit.coefficient)+'x в '+fmt(hit.t)};pred=null;cooldown=now+40000;save();}
+ else if(latest&&latest.t>pred.endAt&&fresh(now)){let last=pred.startAt,covered=eligible.length>0;for(const r of eligible){if(r.t-last>90000)covered=false;last=r.t}if(pred.endAt-last>90000)covered=false;prevResult={status:covered?'miss':'unknown',resolvedAt:now,anchor:pred.anchor,text:covered?'GROSSE: порог '+num(pred.level)+'x не достигнут':'Недостаточно данных для проверки окна'};pred=null;cooldown=now+40000;save();}
 }
 function maybePredict(now=Date.now()){
  evaluatePred(now);if(pred||!model||!fresh(now)||now<cooldown||!latest||lastAnchor===latest.id)return;
@@ -143,7 +143,8 @@ function maybePredict(now=Date.now()){
 let modeSignature='';
 function renderModes(modes){const sig=JSON.stringify(modes||[]);if(sig===modeSignature)return;modeSignature=sig;const box=$('migModes');box.replaceChildren();for(const m of modes||[]){let el=document.createElement('div');el.className='stat';el.style.minWidth='0';let label=document.createElement('small'),b=document.createElement('b'),p=document.createElement('small');label.textContent=m.name;b.textContent=num(m.level)+'x';p.textContent=m.p==null?'Мало данных':m.p.toFixed(0)+'% · след. раунд';el.append(label,b,p);box.append(el)}}
 function showWindowAlert(p,now,isFresh){return Boolean(isFresh&&p&&now>=p.startAt&&now<p.endAt)}
-function renderPrediction(now){const alert=$('predWindowAlert'),visible=showWindowAlert(pred,now,fresh(now));if(alert.hidden===visible)alert.hidden=!visible;const result=$('result');result.className='resultline'+(prevResult?.status==='hit'?' hit':prevResult?.status==='miss'?' miss':'');result.textContent=prevResult?.text||'Автопроверка GROSSE по завершённым раундам.';
+function showHitAlert(p,r,now){return Boolean(!p&&r?.status==='hit'&&Number.isFinite(r.resolvedAt)&&now>=r.resolvedAt&&now-r.resolvedAt<40000&&Number.isFinite(r.target)&&Number.isFinite(r.actual)&&r.actual>=r.target)}
+function renderPrediction(now){const alert=$('predWindowAlert'),hitAlert=showHitAlert(pred,prevResult,now),visible=hitAlert||showWindowAlert(pred,now,fresh(now));if(alert.hidden===visible)alert.hidden=!visible;alert.classList.toggle('hit',hitAlert);const label=hitAlert?'✅ ЦЕЛЬ ДОСТИГНУТА':'⚡ ВРЕМЯ ПРОГНОЗА',detail=hitAlert?'Цель '+num(prevResult.target)+'x · результат '+num(prevResult.actual)+'x':'Расчётное окно открыто';if(alert.firstElementChild.textContent!==label)alert.firstElementChild.textContent=label;if(alert.lastElementChild.textContent!==detail)alert.lastElementChild.textContent=detail;const result=$('result');result.className='resultline'+(prevResult?.status==='hit'?' hit':prevResult?.status==='miss'?' miss':'');result.textContent=prevResult?.text||'Автопроверка GROSSE по завершённым раундам.';
  if(pred){const left=Math.max(0,Math.ceil((pred.endAt-now)/1000));$('targetX').textContent=num(pred.level)+'x';$('window').textContent=fmt(pred.startAt)+' → '+fmt(pred.endAt);$('chance').textContent='Окно наблюдения · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('reason').textContent=!fresh(now)?'Ожидание свежих данных':left===0?'Окно закончилось · проверяем':'Не подтверждён · '+pred.ordinary+' обычных / '+pred.contexts+' контекстов';$('predProgress').style.width=Math.min(100,Math.max(0,100*(now-pred.createdAt)/(pred.endAt-pred.createdAt)))+'%';renderModes(pred.modes);}
  else{$('targetX').textContent='—';$('window').textContent=model?'Анализ нового окна':'Недостаточно истории';$('chance').textContent=model?'Ожидание нового завершённого раунда':'Нужно больше истории';$('reason').textContent=now<cooldown?'Следующий расчёт через '+Math.ceil((cooldown-now)/1000)+' с':'';$('predProgress').style.width='0%';renderModes(null);}
 }
@@ -165,5 +166,4 @@ $('history').addEventListener('click',e=>{if(e.target.closest('.history-trigger'
 $('refresh').addEventListener('click',()=>poll(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true)});pathFor(0);setPhase('offline');setInterval(()=>animate(Date.now()),50);animate(Date.now());poll(true);
 })();
 </script>
-<script src="live-coefficients.js?v=20261014-supabase-1"></script>
 </body></html>
