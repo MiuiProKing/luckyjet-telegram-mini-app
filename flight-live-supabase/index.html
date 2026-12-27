@@ -53,7 +53,7 @@ header{flex-wrap:wrap}.live-label{border-color:#315949;color:#7ce6b3}.live-label
 @keyframes windowGlow{50%{box-shadow:0 0 26px #b98bff88;border-color:#e6d3ff}}@media(prefers-reduced-motion:reduce){.pred-window-alert{animation:none}}
 .pred-window-alert.hit{background:rgba(5,39,27,.94);border-color:#37eb98;box-shadow:0 0 22px #37eb9860;animation:hitGlow 1.5s ease-in-out infinite}.pred-window-alert.hit strong{color:#7cffb8;text-shadow:0 0 15px #37eb98}.pred-window-alert.hit small{color:#b4f9cf}@keyframes hitGlow{50%{box-shadow:0 0 28px #37eb98a0}}@media(prefers-reduced-motion:reduce){.pred-window-alert.hit{animation:none}}.pred-window-alert.await-result{background:#30220fe8;border-color:#ffcc66;box-shadow:0 0 20px #ffc45e55;animation:none}.pred-window-alert.await-result strong{color:#ffd785;text-shadow:0 0 12px #ffb844}.pred-window-alert.await-result small{color:#ffdda4}
 .audio-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 14px;background:#1b1531;border-top:1px solid #35294a}.audio-btn{flex:1;min-width:0;padding:10px 7px;min-height:40px;border:1px solid #514075;background:#2c2345;color:#e7ddf9;font-weight:750;font-size:13px;border-radius:11px;cursor:pointer;white-space:nowrap}.audio-btn[aria-pressed=true]{background:#422569;border-color:#bc94ff;color:#fff;box-shadow:0 0 11px #a267ff44}.audio-btn:focus-visible{outline:2px solid #e9c8ff;outline-offset:2px}#audioHint{flex-basis:100%;text-align:center;color:#d8b8ff;font-size:11px}#audioHint:empty{display:none}
-</style>
+.pred-window-alert.miss{background:#4b121de8;border-color:#ff7190;box-shadow:0 0 20px #ff446655;animation:none}.pred-window-alert.miss strong{color:#ff91a5;text-shadow:0 0 12px #ff526f}.pred-window-alert.miss small{color:#ffc8d2}</style>
 </head>
 <body>
 <main aria-label="Демонстрация анимации">
@@ -169,13 +169,13 @@ function selectOutcome(p,data,now,isFresh){
  if(!ordered.some(r=>r.t<=p.startAt))return {status:'unknown',row:null};
  if(post.coefficient>=p.level)return {status:'hit_late',row:post};
  let last=p.startAt,covered=eligible.length>0;for(const r of eligible){if(r.t-last>90000)covered=false;last=r.t}if(p.endAt-last>90000)covered=false;
- return {status:covered?'miss':'unknown',row:post};
+ return {status:covered?'miss':'unknown',row:post,peak:Math.max(post.coefficient,...eligible.map(r=>r.coefficient))};
 }
 function evaluatePred(now=Date.now()){
  const outcome=selectOutcome(pred,rows,now,fresh(now));if(!outcome)return;
  const r=outcome.row,st=outcome.status,level=pred.level;
  const msg=st==='hit'?'GROSSE: порог '+num(level)+'x достигнут · '+num(r.coefficient)+'x в '+fmt(r.t):st==='hit_late'?'GROSSE: '+num(r.coefficient)+'x · цель '+num(level)+'x достигнута первым результатом после окна в '+fmt(r.t):st==='miss'?'GROSSE: цель '+num(level)+'x не достигнута · первый результат после окна '+num(r.coefficient)+'x':'Недостаточно данных для проверки окна';
- prevResult={status:st,resolvedAt:now,anchor:pred.anchor,target:level,actual:r?.coefficient??null,eventAt:r?.t??null,text:msg};pred=null;cooldown=now+40000;save();
+ prevResult={status:st,resolvedAt:now,anchor:pred.anchor,target:level,actual:r?.coefficient??null,peak:outcome.peak??r?.coefficient??null,eventAt:r?.t??null,text:msg};pred=null;cooldown=now+40000;save();
 }
 function maybePredict(now=Date.now()){
  evaluatePred(now);if(pred||!model||!fresh(now)||now<cooldown||!latest||lastAnchor===latest.id)return;
@@ -185,8 +185,18 @@ function maybePredict(now=Date.now()){
 let modeSignature='';
 function renderModes(modes){const sig=JSON.stringify(modes||[]);if(sig===modeSignature)return;modeSignature=sig;const box=$('migModes');box.replaceChildren();for(const m of modes||[]){let el=document.createElement('div');el.className='stat';el.style.minWidth='0';let label=document.createElement('small'),b=document.createElement('b'),p=document.createElement('small');label.textContent=m.name;b.textContent=num(m.level)+'x';p.textContent=m.p==null?'Мало данных':m.p.toFixed(0)+'% · след. раунд';el.append(label,b,p);box.append(el)}}
 function showWindowAlert(p,now,isFresh){return Boolean(isFresh&&p&&now>=p.startAt&&now<p.endAt)}
-function showHitAlert(p,r,now){return Boolean(!p&&['hit','hit_late'].includes(r?.status)&&Number.isFinite(r.resolvedAt)&&now>=r.resolvedAt&&now-r.resolvedAt<40000&&Number.isFinite(r.target)&&Number.isFinite(r.actual)&&r.actual>=r.target)}
-function renderPrediction(now){const alert=$('predWindowAlert'),hitAlert=showHitAlert(pred,prevResult,now),waitingAlert=Boolean(pred&&now>=pred.endAt),visible=hitAlert||waitingAlert||showWindowAlert(pred,now,fresh(now));if(alert.hidden===visible)alert.hidden=!visible;alert.classList.toggle('hit',hitAlert);alert.classList.toggle('await-result',waitingAlert);const label=hitAlert?'✅ ЦЕЛЬ ДОСТИГНУТА':waitingAlert?'⏳ ЖДЁМ РЕЗУЛЬТАТ':'⚡ ВРЕМЯ ПРОГНОЗА',detail=hitAlert?'Цель '+num(prevResult.target)+'x · результат '+num(prevResult.actual)+'x'+(prevResult.status==='hit_late'?' · после окна':''):waitingAlert?'Ожидание завершённого раунда':'Расчётное окно открыто';if(alert.firstElementChild.textContent!==label)alert.firstElementChild.textContent=label;if(alert.lastElementChild.textContent!==detail)alert.lastElementChild.textContent=detail;const result=$('result');result.className='resultline'+(['hit','hit_late'].includes(prevResult?.status)?' hit':prevResult?.status==='miss'?' miss':'');result.textContent=prevResult?.text||'Автопроверка GROSSE по завершённым раундам.';
+function outcomeAlert(p,r,now){
+ if(p||!r||!Number.isFinite(r.resolvedAt)||now<r.resolvedAt||now-r.resolvedAt>=40000)return '';
+ if(['hit','hit_late'].includes(r.status)&&Number.isFinite(r.target)&&Number.isFinite(r.actual)&&r.actual>=r.target)return r.status;
+ return ['miss','unknown'].includes(r.status)?r.status:'';
+}
+function renderPrediction(now){
+ const alert=$('predWindowAlert'),out=outcomeAlert(pred,prevResult,now),hitAlert=out==='hit'||out==='hit_late',waitingAlert=Boolean(pred&&now>=pred.endAt),visible=Boolean(out||waitingAlert||showWindowAlert(pred,now,fresh(now)));
+ if(alert.hidden===visible)alert.hidden=!visible;alert.classList.toggle('hit',hitAlert);alert.classList.toggle('miss',out==='miss');alert.classList.toggle('await-result',waitingAlert||out==='unknown');
+ const label=out==='hit'?'✅ ЗАШЛО':out==='hit_late'?'✅ ЦЕЛЬ ДОСТИГНУТА':out==='miss'?'❌ НЕ ЗАШЛО':out==='unknown'?'⚠️ НЕТ ПОДТВЕРЖДЕНИЯ':waitingAlert?'⏳ ЖДЁМ РЕЗУЛЬТАТ':'⚡ ВРЕМЯ ПРОГНОЗА';
+ const detail=hitAlert?'Цель '+num(prevResult.target)+'x · результат '+num(prevResult.actual)+'x'+(out==='hit_late'?' · после окна':''):out==='miss'?'Цель '+num(prevResult.target)+'x · максимум '+num(prevResult.peak??prevResult.actual)+'x':out==='unknown'?'Недостаточно данных для проверки':waitingAlert?'Ожидание завершённого раунда':'Расчётное окно открыто';
+ if(alert.firstElementChild.textContent!==label)alert.firstElementChild.textContent=label;if(alert.lastElementChild.textContent!==detail)alert.lastElementChild.textContent=detail;
+ const result=$('result');result.className='resultline'+(!pred&&['hit','hit_late'].includes(prevResult?.status)?' hit':!pred&&prevResult?.status==='miss'?' miss':'');result.textContent=pred?'Автопроверка активна · ждём фактические раунды.':prevResult?.text||'Автопроверка GROSSE по завершённым раундам.';
  if(pred){const left=Math.max(0,Math.ceil((pred.endAt-now)/1000));$('targetX').textContent=num(pred.level)+'x';$('window').textContent=fmt(pred.startAt)+' → '+fmt(pred.endAt);$('chance').textContent=left===0?'Ожидаем фактический результат':'Окно наблюдения · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('reason').textContent=!fresh(now)?'Ожидание свежих данных':left===0?'Окно закончилось · ждём первый результат':'Не подтверждён · '+pred.ordinary+' обычных / '+pred.contexts+' контекстов';$('predProgress').style.width=Math.min(100,Math.max(0,100*(now-pred.createdAt)/(pred.endAt-pred.createdAt)))+'%';renderModes(pred.modes);}
  else{$('targetX').textContent='—';$('window').textContent=model?'Анализ нового окна':'Недостаточно истории';$('chance').textContent=model?'Ожидание нового завершённого раунда':'Нужно больше истории';$('reason').textContent=now<cooldown?'Следующий расчёт через '+Math.ceil((cooldown-now)/1000)+' с':'';$('predProgress').style.width='0%';renderModes(null);}
 }
@@ -208,5 +218,4 @@ $('history').addEventListener('click',e=>{if(e.target.closest('.history-trigger'
 $('refresh').addEventListener('click',()=>poll(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true)});pathFor(0);setPhase('offline');setInterval(()=>animate(Date.now()),50);animate(Date.now());poll(true);
 })();
 </script>
-<script src="live-coefficients.js?v=20261014-supabase-1"></script>
 </body></html>
