@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151028">
+<title>GOD PREDITOR | Flight Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#151028;--panel:#221b41;--line:#9d7aff;--violet:#622bfc;--text:#fff;--muted:#a89ac6}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0d0a19;color:var(--text)}body{padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer;border:0}main{width:min(100%,1040px);margin:18px 0;border:1px solid #32274c;border-radius:16px;overflow:hidden;background:#19132e;box-shadow:0 26px 70px #0008}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid #33274b}
+.brand{font-size:15px;font-weight:920;letter-spacing:1.1px;color:#b184ff}.brand span{color:#fff}.label{font-size:10px;font-weight:850;color:#c5b5ef;border:1px solid #4e386f;border-radius:6px;padding:5px 7px;letter-spacing:.08em;white-space:nowrap}
+.history{display:flex;align-items:center;gap:8px;padding:12px 15px;overflow:hidden;white-space:nowrap;background:#1a142d}.chip{display:inline-flex;align-items:center;justify-content:center;min-width:57px;height:30px;padding:0 8px;border-radius:7px;background:#384fac;color:#fff;font-size:12px;font-weight:800}.chip.mid{background:#6b3aa8}.chip.high{background:#b54486}.chip:first-child{background:#2c2347;color:#cbb7f6;font-size:10px}
+.stage{position:relative;width:100%;height:clamp(290px,52vw,490px);overflow:hidden;background:var(--bg);isolation:isolate;border-top:1px solid #312443;border-bottom:1px solid #312443}
+.stars{position:absolute;inset:0;width:200%;height:100%;display:flex;animation:drift 111s linear infinite;pointer-events:none}.star-set{width:50%;height:100%;position:relative}.star{position:absolute;background:#d5d0eb;clip-path:polygon(50% 0%,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0% 50%,36% 36%);transform:rotate(6deg)}
+@keyframes drift{to{transform:translateX(-50%)}}
+.clouds{position:absolute;bottom:0;left:0;width:200%;height:30%;display:flex;opacity:.87;animation:drift 62s linear infinite;pointer-events:none}
+.cloud-set{width:50%;position:relative;height:100%}.cloud{position:absolute;bottom:-7%;border-radius:90px;background:linear-gradient(180deg,#2b2450,#1d1539 80%);height:47%;width:19%;box-shadow:0 6px 22px #17102e50}.cloud:before,.cloud:after{content:"";display:block;position:absolute;border-radius:50%;background:inherit}.cloud:before{width:56%;height:148%;left:8%;bottom:5%}.cloud:after{width:54%;height:117%;right:5%;bottom:9%}
+.grid{position:absolute;inset:5% 3% 5%;border-left:1px solid #32294b;border-bottom:1px solid #32294b;opacity:.5;background:repeating-linear-gradient(to top,transparent 0 49px,#362953 49px 50px) left/6px 100% no-repeat,repeating-linear-gradient(90deg,transparent 0 79px,#362953 79px 80px) bottom/100% 7px no-repeat}
+.flight{position:absolute;inset:4% 3% 5%;width:94%;height:91%;overflow:visible;pointer-events:none}
+.pilot{position:absolute;width:clamp(64px,10.4vw,100px);aspect-ratio:200/271;z-index:3;transform:translate(-50%,-67%);filter:drop-shadow(0 0 6px #a57bff24);will-change:left,top,transform}
+.pilot img{width:100%;height:100%;object-fit:contain;position:relative;z-index:2}.fallback{width:100%;height:100%;display:none}.pilot.missing img{display:none}.pilot.missing .fallback{display:block}
+.exhaust{position:absolute;z-index:1;left:-22%;top:58%;width:64%;height:46%;transform:rotate(37deg);filter:drop-shadow(0 0 12px #ffa52ecc);transform-origin:85% 20%;pointer-events:none}
+.exhaust:before,.exhaust:after{content:"";position:absolute;display:block;border-radius:50% 50% 70% 80%;transform-origin:50% 8%;clip-path:polygon(33% 0,68% 0,94% 31%,72% 60%,57% 100%,37% 67%,5% 44%);background:linear-gradient(#fff4b4 0%,#ffc23b 30%,#ff671e 74%,#ec3b1c 100%);animation:fire .22s steps(5,end) infinite alternate}
+.exhaust:before{inset:0 13%}.exhaust:after{inset:0 31% 24%;background:linear-gradient(#fff9dc,#ffffae,#ffa127);animation-delay:-.12s}
+@keyframes fire{0%{transform:scale(.82,1.02) rotate(-8deg);opacity:.88}100%{transform:scale(1.05,.72) rotate(9deg);opacity:1}}
+.number{position:absolute;left:39%;top:43%;transform:translate(-50%,-50%);font-size:clamp(44px,9vw,92px);font-weight:900;letter-spacing:-.055em;line-height:1;white-space:nowrap;z-index:4;color:#fff;text-shadow:0 4px 24px #0e081f26;font-variant-numeric:tabular-nums}
+.number .x{font-size:.62em;letter-spacing:-.025em;margin-right:3px}.number.ended{color:#e7657d;text-shadow:0 0 30px #ff385d40}.caption{position:absolute;top:calc(43% + clamp(34px,6vw,56px));left:39%;transform:translateX(-50%);font-size:12px;font-weight:760;color:#a89ac6;letter-spacing:.06em;white-space:nowrap;z-index:4}
+.wait-bar{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:min(70%,260px);height:4px;border-radius:20px;background:#392b56;overflow:hidden;opacity:0;z-index:4}.wait-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#622bfc,#b58dff);transform-origin:left}
+.stage.waiting .wait-bar{opacity:1}.stage.waiting .pilot,.stage.waiting .flight{opacity:0}.stage.ended .pilot{transition:opacity .24s;opacity:0}.stage.ended .exhaust{display:none}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:#1b1531}.state{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:700}.dot{width:8px;height:8px;background:#a67bff;border-radius:50%;box-shadow:0 0 12px #a67bff}.actions{display:flex;align-items:center;gap:8px}.btn{min-height:44px;padding:0 14px;border-radius:9px;font-weight:750;font-size:13px;background:#30244c;border:1px solid #473163}.btn.primary{background:linear-gradient(135deg,#622bfc,#9549ec);border-color:#a56aff}.btn:focus-visible{outline:2px solid #e0baff;outline-offset:3px}.note{margin:0;padding:10px 15px 14px;color:#9b8db4;font-size:11px;line-height:1.5}.paused .stars,.paused .clouds,.paused .exhaust:before,.paused .exhaust:after{animation-play-state:paused}
+@media(max-width:520px){body{padding:env(safe-area-inset-top) 7px env(safe-area-inset-bottom)}main{margin:8px 0;border-radius:12px}header{padding:13px 12px}.history{padding:9px 10px;gap:5px}.chip{min-width:48px;font-size:11px;height:28px}.stage{height:320px}.number{left:38%;top:39%;font-size:clamp(39px,11vw,63px)}.caption{left:38%;top:calc(39% + 38px);font-size:10px}.pilot{width:72px}.controls{padding:10px}.state{font-size:11px}.btn{padding:0 11px;font-size:12px}.note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.stars,.clouds,.exhaust:before,.exhaust:after{animation:none}}
+</style>
+</head>
+<body>
+<main aria-label="Демонстрация анимации">
+<header><div class="brand">GOD <span>PREDITOR</span> / FLIGHT</div><div class="label">VISUAL DEMO</div></header>
+<div class="history" id="history" aria-label="Демонстрационные результаты"><span class="chip">ИСТОРИЯ</span></div>
+<section class="stage waiting" id="stage" aria-label="Демонстрационный полёт">
+<div class="stars" aria-hidden="true"><div class="star-set"></div><div class="star-set"></div></div>
+<div class="clouds" aria-hidden="true"><div class="cloud-set"></div><div class="cloud-set"></div></div>
+<div class="grid" aria-hidden="true"></div>
+<svg class="flight" id="flight" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9d7aff" stop-opacity=".33"/><stop offset="100%" stop-color="#9d7aff" stop-opacity="0"/></linearGradient>
+<linearGradient id="curveLine" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#9d7aff"/><stop offset="79.17%" stop-color="#622bfc"/><stop offset="100%" stop-color="#5c24fc"/></linearGradient>
+</defs>
+<path id="area" fill="url(#curveFill)" d="M0 500"/><path id="curve" stroke="url(#curveLine)" stroke-width="2.2" fill="none" vector-effect="non-scaling-stroke" d="M0 500"/>
+</svg>
+<div class="pilot" id="pilot" aria-hidden="true"><div class="exhaust"></div><img id="joe" alt="" src="https://1play.gamedev-tech.cc/lucky2/static/52ded4db62ebe5ed.webp" referrerpolicy="no-referrer"><svg class="fallback" viewBox="0 0 100 135" aria-hidden="true"><defs><linearGradient id="suit"><stop stop-color="#ffca50"/><stop offset="1" stop-color="#db6c12"/></linearGradient></defs><path fill="#745aad" stroke="#b99aff" stroke-width="2" d="M20 50Q6 65 12 96L27 102L36 56Z"/><path fill="url(#suit)" stroke="#fbc980" stroke-width="3" d="M33 56Q56 50 77 70L80 94 68 120 53 116 48 91 36 119 21 111 31 82Z"/><path fill="#f6b178" d="M32 29Q31 5 64 7Q89 15 82 48L69 64 48 63 33 47Z"/><path fill="#52202d" d="M23 33Q13 7 47 5Q78 -1 88 23L68 21 61 11 48 29Z"/><path fill="#221729" d="M27 37L82 33 80 46 61 48 52 43 42 49 30 47Z M39 51Q55 43 76 51L69 66Q48 71 39 51Z"/><path fill="#f9e3a9" d="M33 68Q23 63 18 82L30 89 43 76Z M71 70Q88 72 93 88L80 95 68 82Z"/></svg></div>
+<div class="number" id="number"><span class="x">x</span><span id="val">1.00</span></div>
+<div class="caption" id="caption">ОЖИДАНИЕ НОВОГО РАУНДА</div><div class="wait-bar"><i id="waitProgress"></i></div>
+</section>
+<div class="controls"><div class="state"><span class="dot"></span><span id="status">ДЕМО · ОЖИДАНИЕ</span></div><div class="actions"><button class="btn" id="pause">Пауза</button><button class="btn primary" id="restart">Заново</button></div></div>
+<p class="note">Независимый визуальный макет на основе публично видимого игрового экрана. Числа демонстрационные, не live-данные и не прогноз; ставок и платежей нет. Персонаж загружается с исходного публичного адреса, при недоступности используется запасная иллюстрация.</p>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),stage=$('stage'),pilot=$('pilot'),val=$('val'),number=$('number'),cap=$('caption'),status=$('status'),area=$('area'),curve=$('curve'),bar=$('waitProgress');
+const img=$('joe');let fallback=()=>pilot.classList.add('missing');img.addEventListener('error',fallback);if(img.complete&&img.naturalWidth===0)fallback();
+for(const set of document.querySelectorAll('.star-set')){for(let i=0;i<18;i++){const s=document.createElement('i');s.className='star';s.style.cssText='left:'+((i*31+5)%100)+'%;top:'+((i*17+5)%74)+'%;width:'+(i%7===0?19:7+i%5)+'px;height:'+(i%7===0?26:9+i%5)+'px;opacity:'+(0.11+(i%5)*.035);set.appendChild(s)}}
+for(const set of document.querySelectorAll('.cloud-set')){for(let i=0;i<9;i++){const c=document.createElement('i');c.className='cloud';c.style.cssText='left:'+(i*13-7)+'%;bottom:'+(-9+(i%3)*7)+'%;width:'+(17+i%3*2)+'%;opacity:'+(0.78+(i%2)*.2);set.appendChild(c)}}
+let history=[1.77,4.08,5.30,1.02,1.37,1.04,1.00,2.76,4.73,4.51,1.01,4.82];const sequence=[2.45,1.38,4.82,1.07,3.16,6.20,1.52];let idx=0,phase='waiting',clock=0,prev=0,paused=false,end=sequence[idx],flightTime=1000*Math.log(end)/.15;
+function renderHistory(){const h=$('history');h.replaceChildren();const label=document.createElement('span');label.className='chip';label.textContent='ИСТОРИЯ';h.appendChild(label);for(const n of history){const el=document.createElement('span');el.className='chip'+(n>=10?' high':n>=2?' mid':'');el.textContent=n.toFixed(2)+'x';h.appendChild(el)}}
+function changePhase(next){phase=next;clock=0;stage.classList.toggle('waiting',next==='waiting');stage.classList.toggle('ended',next==='ended');number.classList.toggle('ended',next==='ended');if(next==='waiting'){cap.textContent='ОЖИДАНИЕ НОВОГО РАУНДА';status.textContent='ДЕМО · ОЖИДАНИЕ';val.textContent='1.00';pilot.style.opacity='';bar.style.transform='scaleX(1)'}else if(next==='flight'){cap.textContent='';status.textContent='ДЕМО · ПОЛЁТ';end=sequence[idx%sequence.length];flightTime=Math.max(1500,1000*Math.log(end)/.15)}else{cap.textContent='УЛЕТЕЛ!';status.textContent='ДЕМО · РАУНД ЗАВЕРШЁН';val.textContent=end.toFixed(2);history=[end,...history].slice(0,15);renderHistory();idx++}}
+function pathFor(t){const p=1-Math.exp(-t/1250),x=95+Math.min(.91,p)*780,y=500-Math.min(.94,p)*245-10*Math.sin(t/1300);const d='M 0 500 C '+(x*.43).toFixed(2)+' 499.9, '+(x*.74).toFixed(2)+' '+(500-(500-y)*.53).toFixed(2)+', '+x.toFixed(2)+' '+y.toFixed(2);curve.setAttribute('d',d);area.setAttribute('d',d+' L '+x.toFixed(2)+' 500 Z');pilot.style.left=(3+94*x/1000).toFixed(2)+'%';pilot.style.top=(4+91*y/500).toFixed(2)+'%';pilot.style.transform='translate(-50%,-67%) translateY('+(Math.sin(t/260)*2.8).toFixed(2)+'px)'}
+function draw(){if(phase==='waiting'){val.textContent='1.00';bar.style.transform='scaleX('+Math.max(0,1-clock/2900)+')';if(clock>=2900){changePhase('flight');pathFor(0)}}else if(phase==='flight'){const v=Math.min(end,Math.exp(.15*clock/1000));val.textContent=v.toFixed(2);pathFor(clock);if(clock>=flightTime){changePhase('ended')}}else if(clock>=2300){changePhase('waiting')}}
+function tick(now){if(prev&&!paused){clock+=Math.min(100,now-prev);draw()}prev=now;requestAnimationFrame(tick)}
+$('pause').addEventListener('click',()=>{paused=!paused;document.body.classList.toggle('paused',paused);$('pause').textContent=paused?'Продолжить':'Пауза';$('pause').setAttribute('aria-pressed',String(paused));if(!paused){status.textContent='ДЕМО · '+(phase==='flight'?'ПОЛЁТ':phase==='waiting'?'ОЖИДАНИЕ':'РАУНД ЗАВЕРШЁН')}else status.textContent='ДЕМО · ПАУЗА'});
+$('restart').addEventListener('click',()=>{idx=0;paused=false;document.body.classList.remove('paused');$('pause').textContent='Пауза';$('pause').setAttribute('aria-pressed','false');changePhase('waiting');pathFor(0)});
+renderHistory();pathFor(0);changePhase('waiting');requestAnimationFrame(tick);
+})();
+</script>
+</body></html>
