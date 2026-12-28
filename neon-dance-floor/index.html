@@ -1,0 +1,80 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#120b24"><title>NEON DANCE FLOOR</title><style>
+:root{color-scheme:dark;--pink:#ff54b0;--blue:#82eaff;--muted:#b4a8cc}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 5%,#321b54 0%,#130d26 39%,#06050d 80%);color:#fff;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh;display:grid;place-items:center;padding:20px 12px max(18px,env(safe-area-inset-bottom))}
+.wrap{width:min(100%,490px);border:1px solid #7959d458;background:#10081be0;box-shadow:0 30px 90px #0007;border-radius:26px;overflow:hidden}
+header{padding:19px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.label{font-weight:800;letter-spacing:.12em;font-size:11px;color:var(--blue)}h1{margin:1px 0 0;font-size:27px;line-height:1.05;letter-spacing:-.055em;font-weight:900}.badge{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.08em;border:1px solid #d26ebe67;border-radius:30px;padding:7px 9px;color:#f5bce5;white-space:nowrap}.dot{width:7px;height:7px;border-radius:100%;background:#a896b1}.on .dot{background:#ff57b6;box-shadow:0 0 12px #ff57b6}.stage{position:relative;overflow:hidden;margin:0 12px;border-radius:20px;border:1px solid #57377b;background:#0a0614;isolation:isolate}
+.stage svg{display:block;width:100%;height:auto}.stage:after{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(transparent 82%,#10081b50);border-radius:inherit}.stage-caption{position:absolute;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-between;color:#aca0cb;font-size:10px;letter-spacing:.12em;font-weight:700}.stage-caption b{color:#ffc8f1}
+.panel{padding:16px 19px 20px}.track{display:flex;align-items:center;gap:13px;margin-bottom:12px}.cover{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#ef4ca8,#7836c5 55%,#16132a);box-shadow:0 3px 18px #ec4faf33;font-size:24px}.trackinfo{min-width:0;flex:1}.trackinfo b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trackinfo small{color:#ad9bbc;font-size:12px}.eq{display:flex;height:27px;gap:3px;align-items:center}.eq span{width:3px;height:10%;border-radius:5px;background:linear-gradient(#f5aaff,#67eaff)}.progress{display:flex;gap:10px;align-items:center;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}.progress input{flex:1;min-width:0;accent-color:#ff64bd}.actions{display:flex;gap:10px;margin-top:12px}button{font:inherit;font-weight:850;border:0;border-radius:13px;padding:13px;cursor:pointer;min-height:48px;color:#fff;transition:transform .12s,filter .12s}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible{outline:2px solid #aaf5ff;outline-offset:3px}.play{flex:1;background:linear-gradient(100deg,#d73caa,#8f39ed);box-shadow:0 5px 20px #ae3aaf44}.light{background:#271b3d;border:1px solid #6f4ba0;font-size:14px;color:#e4d7ff}.sub{color:#9584aa;font-size:11px;text-align:center;margin:10px 0 0}.stage.dimmer .light-effects{opacity:.13}.light-effects{transition:opacity .35s}
+@media(max-width:390px){body{padding:10px 8px}.wrap{border-radius:20px}header{padding:13px 15px 10px}h1{font-size:24px}.panel{padding:12px 14px 14px}.stage{margin:0 8px}}
+</style></head><body><main class="wrap"><header><div><div class="label">V0xFF3 • MUSIC EXPERIENCE</div><h1>NEON DANCE FLOOR</h1></div><div class="badge" id="badge"><span class="dot"></span><span id="live">READY</span></div></header>
+<div class="stage" id="stage"><svg viewBox="0 0 600 745" role="img" aria-label="Два фотореалистичных сгенерированных танцевальных образа на неоновом танцполе" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0e0923"/><stop offset=".53" stop-color="#271241"/><stop offset="1" stop-color="#100a24"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#a03cff" stop-opacity=".5"/><stop offset="1" stop-color="#a03cff" stop-opacity="0"/></radialGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#1e1748"/><stop offset="1" stop-color="#080714"/></linearGradient>
+<linearGradient id="skin" x2="1" y2=".4"><stop stop-color="#ae6245"/><stop offset=".38" stop-color="#e3a779"/><stop offset=".7" stop-color="#ffc69c"/><stop offset="1" stop-color="#c77754"/></linearGradient>
+<linearGradient id="hair" x2=".8" y2="1"><stop stop-color="#f4b975"/><stop offset=".4" stop-color="#a76a2b"/><stop offset="1" stop-color="#4c261a"/></linearGradient>
+<linearGradient id="shirt" x2=".8" y2=".9"><stop stop-color="#fdf5e7"/><stop offset=".55" stop-color="#d4cbd0"/><stop offset="1" stop-color="#9e899d"/></linearGradient>
+<linearGradient id="shorts" x2="1" y2="1"><stop stop-color="#3d384c"/><stop offset=".5" stop-color="#12141e"/><stop offset="1" stop-color="#252331"/></linearGradient>
+<linearGradient id="chrome" x2="1" y2="0"><stop stop-color="#1d1740"/><stop offset=".2" stop-color="#9689c3"/><stop offset=".42" stop-color="#fdf7ff"/><stop offset=".6" stop-color="#d4aaf7"/><stop offset=".8" stop-color="#71608d"/><stop offset="1" stop-color="#261b3e"/></linearGradient>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#a9dfff" stop-opacity=".6"/><stop offset="1" stop-color="#b05bff" stop-opacity="0"/></linearGradient>
+<linearGradient id="beam2" x2="0" y2="1"><stop stop-color="#ff8fce" stop-opacity=".7"/><stop offset="1" stop-color="#f34bff" stop-opacity="0"/></linearGradient>
+<pattern id="wall" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H56V56" fill="none" stroke="#633d8b" stroke-opacity=".14"/></pattern>
+<pattern id="stripes" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#ede3df"/><rect y="1" width="15" height="6" fill="#211d2a"/></pattern>
+<clipPath id="topClip"><path d="M263 320 Q280 308 300 309 Q320 310 337 322 L348 354 Q332 368 330 399 Q303 414 270 398 L267 362 Q253 352 250 342Z"/></clipPath>
+<clipPath id="headmask"><path d="M541 9C429 8 348 56 309 133C273 196 282 266 299 323C277 323 269 344 279 384C289 411 311 424 327 429C344 503 382 551 439 578C488 608 557 608 614 588C682 566 720 515 752 443C770 416 789 374 800 338C837 265 830 184 787 112C745 41 660 7 541 9Z"/></clipPath>
+<filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<rect width="600" height="745" fill="url(#bg)"/><rect width="600" height="510" fill="url(#wall)"/><ellipse cx="290" cy="300" rx="300" ry="320" fill="url(#halo)"/>
+<g class="light-effects"><path id="beamL" d="M70 36L58 581 367 581Z" fill="url(#beam)" opacity=".52"/><path id="beamR" d="M532 38L229 580 584 580Z" fill="url(#beam2)" opacity=".5"/><g opacity=".74" id="rays" stroke-width="2"><path d="M299 85L85 440M300 85L503 510M300 85L13 283M300 85L590 298" stroke="#a879f8" stroke-dasharray="6 14"/></g>
+<circle cx="300" cy="74" r="42" fill="#0d0a20" stroke="#b6a3f5" stroke-width="2"/><g id="ball" fill="#dfbdff" stroke="#433b60" stroke-width="2"><path d="M269 46h17v16h-25zM286 35h17v27h-17zM303 35h16l10 27h-26zM261 62h25v19h-28zM286 62h17v19h-17zM303 62h26v19h-26zM329 62h12v19h-12zM260 81h25v19h-17zM285 81h18v28h-18zM303 81h26l-8 22h-18zM329 81h12l-10 19h-2z"/></g><path d="M300 0V29" stroke="#a085dd" stroke-width="3"/>
+<g id="particles"></g></g>
+<path d="M0 505 L600 505 L600 745 L0 745Z" fill="url(#floor)"/><g stroke="#8851a7" stroke-opacity=".44" stroke-width="2"><path d="M0 745L265 505M90 745L279 505M205 745L290 505M330 745L300 505M470 745L311 505M600 745L325 505M0 542H600M0 588H600M0 650H600M0 727H600"/></g>
+<ellipse cx="293" cy="650" rx="190" ry="40" fill="#b446f2" opacity=".22" filter="url(#shadow)"/><ellipse cx="293" cy="650" rx="174" ry="31" fill="none" stroke="#be61ff" stroke-width="3" opacity=".53" filter="url(#glow)"/>
+<ellipse cx="542" cy="632" rx="41" ry="13" fill="#28203a" stroke="#8e76bb" stroke-width="2"/><ellipse cx="542" cy="632" rx="31" ry="8" fill="#927bc5" opacity=".5"/>
+<rect x="535" y="25" width="13" height="610" rx="6" fill="url(#chrome)"/><path d="M539 35V625" stroke="#f8dbff" stroke-width="2" opacity=".8"/><ellipse cx="294" cy="644" rx="100" ry="20" fill="#000" opacity=".6" filter="url(#shadow)" id="dancerShadow"/>
+<ellipse cx="171" cy="633" rx="82" ry="17" fill="#02010a" opacity=".68" filter="url(#shadow)"/>
+<ellipse cx="397" cy="633" rx="82" ry="17" fill="#02010a" opacity=".68" filter="url(#shadow)"/>
+<g id="lisaDancer">
+ <svg id="lisaPrevious" x="-35" y="206" width="410" height="420" viewBox="10 10 492 492" preserveAspectRatio="none" overflow="hidden"><image href="lisa-atlas.png" width="1536" height="1024"/></svg>
+ <svg id="lisaCurrent" x="-35" y="206" width="410" height="420" viewBox="10 10 492 492" preserveAspectRatio="none" overflow="hidden"><image href="lisa-atlas.png" width="1536" height="1024"/></svg>
+</g>
+<g id="dancer">
+ <svg id="posePrevious" x="189" y="185" width="423" height="440" viewBox="10 10 492 492" preserveAspectRatio="none" overflow="hidden"><image href="angela-atlas.png" width="1536" height="1024"/></svg>
+ <svg id="poseCurrent" x="189" y="185" width="423" height="440" viewBox="10 10 492 492" preserveAspectRatio="none" overflow="hidden"><image href="angela-atlas.png" width="1536" height="1024"/></svg>
+</g>
+<ellipse cx="542" cy="633" rx="31" ry="8" stroke="#d2bcff" fill="none" stroke-width="2" opacity=".65"/>
+</svg><div class="stage-caption"><span>NEON CLUB / DUO</span><b>130 BPM ≈</b></div></div>
+<section class="panel"><div class="track"><div class="cover">♫</div><div class="trackinfo"><b>Мы с тобою на танцполе</b><small>Diez · загруженный трек</small></div><div class="eq" id="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><audio id="song" src="song.m4a" preload="metadata" loop playsinline></audio><div class="progress"><span id="time">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Позиция песни"><span id="duration">4:32</span></div><div class="actions"><button id="play" class="play">▶ Начать танец</button><button id="light" class="light" aria-pressed="true">✦ Свет</button></div><p class="sub" id="status">Нажми play, чтобы музыка и танец начались одновременно.</p></section></main>
+<script>
+const $=id=>document.getElementById(id),audio=$('song'),play=$('play'),stage=$('stage'),seek=$('seek'),bars=[...$('eq').children],bpm=130.8;
+const svg=$('particles'),ns='http://www.w3.org/2000/svg';for(let i=0;i<35;i++){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',20+((i*97)%560));c.setAttribute('cy',100+((i*71)%400));c.setAttribute('r',i%4===0?2.5:1.2);c.setAttribute('fill',['#df9aff','#94f9ff','#dd8afc'][i%3]);c.setAttribute('opacity','.05');svg.append(c)}
+let active=false,drag=false,lighting=true;
+const fmt=v=>Number.isFinite(v)?Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0'):'0:00';
+const transform=(id,v)=>$(id).setAttribute('transform',v);
+function status(){active=!audio.paused&&!audio.ended;$('live').textContent=active?'DANCING':'READY';$('badge').classList.toggle('on',active);play.textContent=active?'❚❚ Пауза':'▶ Начать танец';$('status').textContent=active?'Дуэт • ритмичная фотостилизация':'Нажми play, чтобы музыка и танец начались одновременно.'}
+play.addEventListener('click',async()=>{if(audio.paused){try{await audio.play()}catch(e){$('status').textContent='Не удалось запустить музыку. Нажми ещё раз.'}}else audio.pause()});
+audio.addEventListener('play',status);audio.addEventListener('pause',status);audio.addEventListener('loadedmetadata',()=>{$('duration').textContent=fmt(audio.duration)});audio.addEventListener('error',()=>{$('status').textContent='Музыка не загрузилась. Обнови страницу.'});
+seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration)){audio.currentTime=audio.duration*seek.value/100}});
+$('light').addEventListener('click',()=>{lighting=!lighting;stage.classList.toggle('dimmer',!lighting);$('light').setAttribute('aria-pressed',String(lighting));$('light').textContent=lighting?'✦ Свет':'✧ Свет'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const moves=[0,5,1,3,2,4,5,3,1,5,4,2];let lastPose=-1;function frameBox(i){return ((i%3)*512+10)+' '+(Math.floor(i/3)*512+10)+' 492 492'};const lisaMoves=[1,0,4,2,3,5,1,2,4,0,3,5];
+function frame(){
+ const t=audio.currentTime||0,b=t*bpm/60,ph=b*Math.PI,move=active?(reduce?.28:1):0,part=Math.floor(b/8)%4;
+ const groove=Math.sin(ph/2),step=Math.sin(ph),sway=Math.sin(ph*.5+Math.PI/3),bounce=-Math.abs(Math.cos(ph))*8*move;
+ const danceBeat=active&&!reduce?b:0;
+ const i=Math.floor(danceBeat),phase=danceBeat-i,current=moves[i%moves.length],previous=moves[(i+moves.length-1)%moves.length];
+ if(lastPose!==i){$('poseCurrent').setAttribute('viewBox',frameBox(current));$('posePrevious').setAttribute('viewBox',frameBox(previous));$('lisaCurrent').setAttribute('viewBox',frameBox(lisaMoves[i%lisaMoves.length]));$('lisaPrevious').setAttribute('viewBox',frameBox(lisaMoves[(i+lisaMoves.length-1)%lisaMoves.length]));lastPose=i;}
+ const fade=active&&!reduce?Math.min(1,phase/.17):1;
+ $('poseCurrent').setAttribute('opacity',String(fade));$('posePrevious').setAttribute('opacity',String(1-fade));$('lisaCurrent').setAttribute('opacity',String(fade));$('lisaPrevious').setAttribute('opacity',String(1-fade));
+ const lean=groove*2.8*move;
+ transform('dancer','translate('+((groove*9+sway*7)*move)+' '+(bounce*.6)+') rotate('+lean+' 397 625)');transform('lisaDancer','translate('+((-groove*10+sway*4)*move)+' '+(bounce*.45)+') rotate('+(-lean*.8)+' 170 625)');
+ transform('ball','rotate('+(active?t*10:0)+' 300 74)');
+ $('beamL').setAttribute('opacity',active?String(.4+.13*Math.sin(ph*.4)):'.38');$('beamR').setAttribute('opacity',active?String(.4+.13*Math.cos(ph*.45)):'.38');
+ transform('beamL','rotate('+(Math.sin(ph*.16)*9*move)+' 70 36)');transform('beamR','rotate('+(Math.cos(ph*.16)*9*move)+' 532 38)');
+ [...svg.children].forEach((c,i)=>c.setAttribute('opacity',active?String(.12+.65*Math.max(0,Math.sin(ph*.4+i*.8))):'.12'));
+ bars.forEach((c,i)=>c.style.height=active?(17+75*Math.abs(Math.sin(ph*(.5+i*.1)+i)))+'%':'12%');
+ $('time').textContent=fmt(t);if(Number.isFinite(audio.duration))seek.value=t/audio.duration*100;
+ requestAnimationFrame(frame);
+}
+status();frame();
+</script></body></html>
