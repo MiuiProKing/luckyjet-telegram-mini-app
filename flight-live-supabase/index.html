@@ -60,7 +60,6 @@ header{flex-wrap:wrap}.live-label{border-color:#315949;color:#7ce6b3}.live-label
 .mig-basis[hidden]{display:none}.mig-basis dt{color:var(--muted)}.mig-basis dd{margin:0;overflow-wrap:anywhere}
 .mig-journal td:first-child{text-align:left;overflow-wrap:anywhere;max-width:16rem}.mig-journal td:last-child{white-space:nowrap}
 .ia-select{display:flex;gap:8px;align-items:center;color:#ccc0e5;font-size:12px}.ia-select select{font:inherit;background:#171129;color:#fff;border:1px solid #60498d;border-radius:8px;padding:6px}.ia-card small{overflow-wrap:anywhere}.ia-card .ia-buttons{display:flex;gap:4px;margin-top:8px}.ia-card button{background:#2a2146;color:#e7d7ff;border:1px solid #60498d;border-radius:7px;font-size:11px;flex:1;padding:6px 2px}.ia-card button:active{background:#6552a0}.ia-card .ia-countdown{color:#d3bcff;font-weight:800;font-variant-numeric:tabular-nums}.ia-card .ia-risk{font-size:26px}.ia-valid{color:#7cf3be}.ia-pending{color:#f6d78b}.ia-invalid{color:#ffabbb}@media(max-width:440px){#iaModes,#iaModels{grid-template-columns:repeat(2,minmax(0,1fr))}#iaLoss{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-card small{font-size:10px}}
-.market-panel{margin-top:12px}.market-sub{margin-top:6px;color:#baa8da}.market-hero{margin:12px 0;padding:15px 10px;border-radius:16px;border:1px solid #4d3a72;background:radial-gradient(ellipse at top,#261747,#151020);text-align:center;display:grid;gap:5px}.market-hero small{color:#b9a8db;font-size:10px;letter-spacing:.16em;font-weight:800}.market-hero b{font-size:clamp(20px,6vw,31px);font-weight:900;line-height:1.2;color:#d7c0ff}.market-hero[data-market=up] b{color:#95dcca}.market-hero[data-market=down] b{color:#ffafac}.market-hero[data-market=waiting] b{color:#c1b5d3}.market-hero span{font-size:12px;color:#c4b9d8}.market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.market-grid .stat{min-width:0}.market-grid b{font-size:clamp(12px,3.7vw,19px);overflow-wrap:anywhere}.market-range{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:10px 0}.market-range div{background:#130f22;border:1px solid #3e305a;border-radius:10px;padding:8px}.market-range small,.market-foot small{display:block;font-size:10px;color:#bcb0d1}.market-range b{display:block;margin-top:4px;color:#eee1ff;font-size:14px}.market-spark{height:58px;display:flex;align-items:flex-end;gap:4px;min-width:0;padding:4px 2px;border-bottom:1px solid #48366b}.market-spark i{display:block;flex:1;min-width:0;height:7px;background:#5ba5ec;border-radius:5px 5px 0 0;opacity:.9}.market-spark i.mid{background:#a678ff}.market-spark i.high{background:#e6a35e}.market-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px}.market-foot button{font-size:11px;background:#201833;color:#e5d2ff;border:1px solid #554276;border-radius:9px;padding:7px 10px}.market-api-wait{color:#d8bd9c!important}@media(max-width:390px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -83,17 +82,7 @@ header{flex-wrap:wrap}.live-label{border-color:#315949;color:#7ce6b3}.live-label
 <div class="pred-window-alert" id="predWindowAlert" role="status" hidden><strong>⚡ ВРЕМЯ ПРОГНОЗА</strong><small>Расчётное окно открыто</small></div><div class="caption" id="caption">ПОДКЛЮЧЕНИЕ К БАЗЕ</div><div class="wait-bar"><i id="waitProgress"></i></div>
 </section>
 <div class="controls"><div class="state offline" id="state"><span class="dot"></span><span id="status">Подключение к Supabase</span></div><div class="live-facts">Последний результат: <b id="lastFact">—</b><span id="lastAt">—</span></div><button class="btn" id="refresh">Обновить</button></div>
-<div class="audio-controls" aria-label="Настройки аудио"><button type="button" class="audio-btn" id="soundToggle" aria-pressed="false">🔇 Звук: ВЫКЛ</button><button type="button" class="audio-btn" id="musicToggle" aria-pressed="false">♫ Музыка: ВЫКЛ</button><button type="button" class="audio-btn radio-btn" id="radioToggle" aria-pressed="false">📻 Рэп-радио: ВЫКЛ</button><audio id="radioPlayer" preload="none" playsinline hidden></audio><small id="audioHint" role="status"></small></div><section class="analysis-panel market-panel" aria-label="Анализ рынка Lucky Jet">
-<div class="panel-head"><h2>🧠 LuckyJet Live Analyzer</h2><span id="marketApi" class="small" role="status">API: ПОДКЛЮЧЕНИЕ…</span></div>
-<div class="subtext market-sub">Тренд · волатильность · динамический диапазон</div>
-<div class="market-hero" id="marketHero" data-market="waiting"><small>АНАЛИЗ РЫНКА</small><b id="marketState">ОЖИДАНИЕ…</b><span id="marketExplain">Собираю данные.</span></div>
-<div class="market-grid"><div class="stat"><small>Последний</small><b id="marketLast">—</b></div><div class="stat"><small>Средний (10)</small><b id="marketAvg">—</b></div><div class="stat"><small>Тренд</small><b id="marketTrend">—</b></div><div class="stat"><small>Волатильность</small><b id="marketVol">—</b></div></div>
-<div class="market-range"><div><small>Динамический диапазон · P20–P80 (30)</small><b id="marketRange">—</b></div><div><small>Медиана (10)</small><b id="marketMedian">—</b></div></div>
-<div class="market-spark" id="marketSpark" role="img" aria-label="Последние 10 завершённых раундов"></div>
-<div class="market-foot"><small id="marketSample">Ожидание истории</small><button id="marketRefresh" type="button">↻ Обновить данные</button></div>
-<p class="adv-caption">Статистика завершённых раундов: тренд сравнивает медианы двух групп по 5; волатильность — стандартное отклонение (10). Диапазон описывает прошлые 30 результатов, не следующий коэффициент.</p>
-</section>
-<section class="analysis-panel" aria-label="Анализ исторических коэффициентов">
+<div class="audio-controls" aria-label="Настройки аудио"><button type="button" class="audio-btn" id="soundToggle" aria-pressed="false">🔇 Звук: ВЫКЛ</button><button type="button" class="audio-btn" id="musicToggle" aria-pressed="false">♫ Музыка: ВЫКЛ</button><button type="button" class="audio-btn radio-btn" id="radioToggle" aria-pressed="false">📻 Рэп-радио: ВЫКЛ</button><audio id="radioPlayer" preload="none" playsinline hidden></audio><small id="audioHint" role="status"></small></div><section class="analysis-panel" aria-label="Анализ исторических коэффициентов">
 <div class="panel-head"><h2>⚡ Miguel IA V2.2</h2><span class="small">ЭКСПЕРИМЕНТАЛЬНАЯ ОЦЕНКА</span></div>
 <div class="stats"><div class="stat"><b id="sample">—</b><small>Вся история</small></div><div class="stat"><b id="rate">—</b><small>Раундов / час</small></div><div class="stat"><b id="p10">—</b><small>Частота 10x+</small></div></div>
 <div class="target" id="target"><div><div class="subtext">GROSSE · расчётный порог</div><div class="targetx" id="targetX">—</div></div><div><div class="timewindow" id="window">Ожидание данных</div><div class="subtext" id="chance">Ожидание расчёта</div><div class="subtext" id="reason"></div></div></div><div class="progress"><i id="predProgress"></i></div><div id="migModes" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px"></div><p class="adv-caption">Аналоги и общая live-история сравниваются по одному порогу в одинаковых окнах по 60 с.</p>
@@ -604,30 +593,7 @@ function renderArchive(force=false){const dialog=$('archiveDialog');if(!dialog?.
 function openArchive(){const dialog=$('archiveDialog');if(!dialog.open)dialog.showModal();archiveSignature='';renderArchive(true);$('archiveScroll').scrollTop=0;if(!rows.length)poll(true);}
 $('history').addEventListener('click',e=>{if(e.target.closest('.history-trigger'))openArchive()});$('archiveClose').addEventListener('click',()=>$('archiveDialog').close());$('archiveDialog').addEventListener('click',e=>{if(e.target===$('archiveDialog')){const r=$('archiveDialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('archiveDialog').close();}});
 
-
-function marketStats(values){
- const a=values.filter(v=>Number.isFinite(v)&&v>=1).slice(0,30),last10=a.slice(0,10),n=last10.length;if(!n)return null;
- const q=(v,p)=>{const s=v.slice().sort((x,y)=>x-y),i=(s.length-1)*p,k=Math.floor(i);return s[k]+(s[Math.min(k+1,s.length-1)]-s[k])*(i-k);};
- const mean=last10.reduce((s,v)=>s+v,0)/n,sd=Math.sqrt(last10.reduce((s,v)=>s+(v-mean)**2,0)/n),median=q(last10,.5),trend=n===10?100*(q(last10.slice(0,5),.5)/q(last10.slice(5,10),.5)-1):null;
- return {last:a[0],n,mean,sd,median,trend,range:a.length>=10?[q(a,.2),q(a,.8)]:null,rangeN:a.length,values:last10.slice().reverse()};
-}
-let marketSignature='';
-function renderMarket(){
- const isFresh=fresh(),m=marketStats(rows.slice(0,30).map(r=>r.coefficient)),sig=[latest?.id,connected,isFresh,m?.n,rows.length].join('|');if(sig===marketSignature)return;marketSignature=sig;
- const el=$('marketHero'),state=$('marketState'),api=$('marketApi'),set=(id,v)=>{ $(id).textContent=v; },x=v=>Number.isFinite(v)?num(v)+'x':'—';
- api.textContent=isFresh?'API: SUPABASE LIVE':connected?'API: ДАННЫЕ УСТАРЕЛИ':'API: ОЖИДАНИЕ';api.classList.toggle('market-api-wait',!isFresh);
- set('marketLast',m?x(m.last):'—');set('marketAvg',m?.n===10?x(m.mean):'—');set('marketMedian',m?.n===10?x(m.median):'—');
- set('marketVol',m?.n===10?num(m.sd)+'x':'—');set('marketTrend',Number.isFinite(m?.trend)?(m.trend>0?'+':'')+advFmt(m.trend,1)+'%':'—');
- set('marketRange',m?.range?x(m.range[0])+' — '+x(m.range[1]):'—');set('marketSample',m?m.n+'/10 · диапазон '+m.rangeN+'/30'+(latest?' · '+fmt(latest.t):''):'Ожидание истории');
- if(!isFresh||!m||m.n<10){el.dataset.market='waiting';state.textContent=!isFresh&&m?'ДАННЫЕ УСТАРЕЛИ':'ОЖИДАНИЕ…';set('marketExplain',m?'Статистика по последним доступным раундам.':'Собираю данные.');}
- else {const dir=m.trend>10?'up':m.trend<-10?'down':'flat';el.dataset.market=dir;state.textContent=dir==='up'?'РОСТ МЕДИАНЫ':dir==='down'?'СНИЖЕНИЕ МЕДИАНЫ':'БЕЗ ВЫРАЖЕННОГО ТРЕНДА';set('marketExplain','Сравнение последних 5 и предыдущих 5 раундов.');}
- const spark=$('marketSpark');spark.replaceChildren();if(m){const max=Math.max(1,...m.values.map(v=>Math.log(v)));for(const v of m.values){const bar=document.createElement('i');bar.className=v>=10?'high':v>=2?'mid':'';bar.style.height=Math.max(7,Math.log(v)/max*100)+'%';bar.title=x(v);spark.append(bar);}spark.setAttribute('aria-label','Последние коэффициенты от старого к новому: '+m.values.map(x).join(', '));}
-}
-$('marketRefresh').addEventListener('click',()=>{poll(true);});
-setInterval(renderMarket,1000);renderMarket();
-
 $('refresh').addEventListener('click',()=>poll(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true)});renderMiguelJournal();pathFor(0);setPhase('offline');setInterval(()=>animate(Date.now()),50);animate(Date.now());poll(true);
 })();
 </script>
-<script src="live-coefficients.js?v=20261014-supabase-1"></script>
 </body></html>
