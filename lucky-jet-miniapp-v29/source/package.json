@@ -1,0 +1,20 @@
+{
+  "name": "luckyjet-web-full",
+  "version": "2.9.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "teleproto": "1.237.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  },
+  "private": true
+}
