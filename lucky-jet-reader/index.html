@@ -53,4 +53,5 @@ const model=$('model').value;if(!/^models\/gemini-[a-z0-9.-]+$/i.test(model))thr
 $('send').onclick=ask;$('question').onkeydown=e=>{if(e.key==='Enter')ask()};$('mic').onclick=()=>{const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Rec){note('В этом Telegram WebView распознавание речи недоступно. Введи команду текстом или используй диктовку клавиатуры.');return}try{const r=new Rec();r.lang='ru-RU';r.onresult=e=>{$('question').value=e.results[0][0].transcript;ask()};r.onerror=()=>note('Микрофон недоступен. Используй текст или диктовку клавиатуры.');r.start()}catch{note('Не удалось запустить микрофон.')}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){window.speechSynthesis?.cancel();audio.pause()}});
 </script>
+<script src="live-coefficients.js?v=20261014-supabase-1"></script>
 </body></html>
