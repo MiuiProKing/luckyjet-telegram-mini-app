@@ -156,6 +156,80 @@ header{position:relative;background:linear-gradient(105deg,#2d1836,#522a25,#4123
 #migJournal .unknown{color:#bfb0c2}
 #result{overflow-wrap:anywhere;white-space:normal;line-height:1.55}
 @media(max-width:520px){#migJournal .mig-result-item{font-size:13px;line-height:1.55}}
+
+/* V29 NIGHT HUD: pure visual layer; V28 journals and calculations are untouched. */
+:root{--bg:#080b10;--panel:#11151b;--line:#5e6571;--violet:#a183f4;--muted:#aeb7c7}
+html,body{background:#050609;color:#f5f7fa}
+body{background:radial-gradient(ellipse at 12% 20%,#19232b40,transparent 42%),radial-gradient(ellipse at 85% 85%,#20213250,transparent 45%),#050609;background-attachment:fixed;animation:none}
+main{background:#0b0d12;border:1px solid #525963;border-radius:20px;box-shadow:0 18px 65px #000c,0 0 28px #627aab22}
+header{background:linear-gradient(115deg,#11151c,#1b2029 55%,#11151c);border-bottom:1px solid #383d47;position:relative;animation:none;padding-block:17px}
+header::after{content:"";pointer-events:none;position:absolute;bottom:-1px;left:0;width:33%;height:1px;background:linear-gradient(90deg,transparent,#ffb364,#ff8238,transparent);animation:gpHudHeader 7s ease-in-out infinite alternate}
+@keyframes gpHudHeader{from{transform:translateX(0)}to{transform:translateX(200%)}}
+.brand{color:#f3f7ff;background:linear-gradient(90deg,#d2e3f4,#fff,#ffb46e,#fff,#aab7ce);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:950;letter-spacing:.16em;animation:gpSolarTitle 8s linear infinite}
+.brand span{color:#ffae56;text-shadow:none;-webkit-text-fill-color:#ffae56}
+.clock{color:#dbe4ef;text-shadow:0 0 10px #839ab425}
+.label{border-radius:6px;background:#11171b;border-color:#3b5650;color:#93e7ca}
+.live-label.stale{border-color:#755338;color:#ffc380}
+.history{background:#0b1015;padding-block:12px;border-bottom:1px solid #242b35}
+.history .chip{border:1px solid #436c9d65;background:linear-gradient(145deg,#162337,#0f1b2b);color:#b8ddff;box-shadow:inset 0 1px 0 #ffffff0b}
+.history .chip.mid{background:linear-gradient(150deg,#251d3b,#1a142b);border-color:#8a6cc47d;color:#dbcaff}
+.history .chip.high{background:linear-gradient(150deg,#442438,#281726);border-color:#f082a660;color:#ffc2da}
+.history .chip small{color:#c3cddd;opacity:.85}
+.history .history-trigger{background:linear-gradient(135deg,#36241a,#211714);color:#ffd1a5;border-color:#ff9b55;box-shadow:0 0 10px #f4833927}
+.stage{background:#090c11;border-color:#353c46}
+.gp-solar-sky{background:radial-gradient(ellipse at 70% 82%,#ffa04b12,transparent 47%),radial-gradient(ellipse at 18% 4%,#526cbd16,transparent 46%),linear-gradient(180deg,#10151f,#080b10 58%,#0a1017);opacity:1}
+.gp-solar-sky::before{width:150%;height:52%;left:-25%;right:auto;bottom:-24%;top:auto;border-radius:0;background:repeating-linear-gradient(90deg,#b9d2ed17 0 1px,transparent 1px 75px),repeating-linear-gradient(0deg,#b9d2ed17 0 1px,transparent 1px 32px);transform-origin:center bottom;transform:perspective(360px) rotateX(54deg);animation:gpHudGrid 10s linear infinite;opacity:.42;will-change:background-position}
+@keyframes gpHudGrid{from{background-position:0 0,0 0}to{background-position:0 0,0 64px}}
+.gp-solar-sky::after{width:100%;height:2px;top:3%;left:0;right:auto;bottom:auto;border-radius:0;background:linear-gradient(90deg,transparent,#7cd9ff25 20%,#d5f0ff55 49%,#ffa45455 75%,transparent);box-shadow:0 0 16px #9dc9e540;animation:gpHudScan 9s ease-in-out infinite;opacity:.55;will-change:transform}
+@keyframes gpHudScan{0%{transform:translateY(0);opacity:0}12%{opacity:.55}75%{opacity:.35}100%{transform:translateY(380px);opacity:0}}
+.gp-ember{background:linear-gradient(90deg,transparent,#589ee24d,#fbba7080);height:1px;box-shadow:0 0 5px #9bcaff55;animation-duration:calc(var(--dur) + 3s)}
+.grid{border-color:#a5b9cc36;opacity:.32}
+.clouds{opacity:.43}
+#curveLine stop:nth-child(1){stop-color:#ffe2ba;animation:gpHudCurve 6s ease-in-out infinite alternate}
+#curveLine stop:nth-child(2){stop-color:#ff9e50}
+#curveLine stop:nth-child(3){stop-color:#748fd3;animation:none}
+#curveFill stop{stop-color:#d68c42;stop-opacity:.12}
+#curveFill stop:last-child{stop-opacity:0}
+#curve{filter:drop-shadow(0 0 6px #ffb14e80)}
+@keyframes gpHudCurve{0%{stop-color:#fff5e3}100%{stop-color:#ffad67}}
+.number{color:#f6f9ff;text-shadow:0 0 26px #8fbbe42c;font-weight:900}
+.number.ended{color:#f87d8c}
+.caption{color:#c0cadb}
+.wait-bar{background:#2e3540}
+.wait-bar i{background:linear-gradient(90deg,#566aa3,#ff9c4f,#fff2d4);box-shadow:0 0 12px #ffa45066}
+.controls,.audio-controls{background:#101318;border-color:#303641}
+.audio-btn,.btn{background:linear-gradient(150deg,#1c232c,#11161c);border:1px solid #485564;color:#e8eef6;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff0a}
+.audio-btn[aria-pressed=true],.btn.primary{background:linear-gradient(140deg,#32271d,#212028);border-color:#ffa75f;color:#ffe2c0;box-shadow:0 0 13px #ff8c4229}
+.audio-btn:hover,.btn:hover{border-color:#ff9f57}
+.analysis-panel{position:relative;background:linear-gradient(155deg,#151b21,#0e1218 62%);border:1px solid #39434e;border-radius:16px;margin:13px 14px;padding:16px;box-shadow:inset 0 1px 0 #a7beff0b,0 9px 28px #0004}
+.analysis-panel::before{content:"";position:absolute;left:17px;right:17px;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#c1d8ff40,#ffad6440,transparent)}
+.analysis-panel h2{color:#eaf1fa;font-weight:850;letter-spacing:.025em}
+.panel-head .small{color:#a5b2c2}
+.stat,.adv-card{padding:11px;border-radius:13px;background:linear-gradient(145deg,#1b222d,#10151b 75%);border-color:#3b4656;box-shadow:inset 0 1px 0 #ffffff0b}
+.stat small,.adv-card small,.adv-caption,.mig-basis{color:#aab7c7}
+#migModes .stat small{display:block;line-height:1.35;margin-top:3px}
+.adv-card b,.stat b{color:#f2f6fa}
+.adv-card .ok{color:#79efc2}.adv-card .miss{color:#ffacc0}
+.target{background:linear-gradient(135deg,#281f1d,#181b22 60%,#1c1b26);color:#f5f7fa;border:1px solid #ac764c;border-radius:14px;box-shadow:0 0 20px #ff9b4d1c,inset 0 1px 0 #ffdbba18;padding:14px}
+.target .targetx{color:#ffd4aa;text-shadow:0 0 12px #ffa74d35}
+.adv-details{background:#0b1015;border-color:#394652}
+.adv-details summary{color:#e5edf7}
+.vtx{background:radial-gradient(ellipse at 50% 50%,#262234,#10151d 76%);border-color:#52667b}
+.vtx-title,.vtx-window{color:#c6d6e8}.vtx-target{color:#f6f8fd;text-shadow:0 0 24px #95c2fa70}
+.vtx-orbit{opacity:.32}
+.gp-edge-frame{max-width:1070px}
+.gp-edge-frame::before{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(#ffad64,#ffad64) top left/23px 2px no-repeat,linear-gradient(#ffad64,#ffad64) top left/2px 23px no-repeat,linear-gradient(#a1dbff,#a1dbff) top right/23px 2px no-repeat,linear-gradient(#a1dbff,#a1dbff) top right/2px 23px no-repeat,linear-gradient(#a1dbff,#a1dbff) bottom left/23px 2px no-repeat,linear-gradient(#a1dbff,#a1dbff) bottom left/2px 23px no-repeat,linear-gradient(#ffad64,#ffad64) bottom right/23px 2px no-repeat,linear-gradient(#ffad64,#ffad64) bottom right/2px 23px no-repeat;opacity:.8;border-radius:5px}
+.gp-edge-base{stroke:#a4b8ce;stroke-opacity:.30;stroke-width:1}
+.gp-edge-comet{stroke-width:2.6;stroke-dasharray:11 89;filter:drop-shadow(0 0 5px #ffab62) drop-shadow(0 0 8px #ff923b6a);animation:gpEdgeOrbit 6s linear infinite}
+.gp-edge-echo{stroke-width:1.8;stroke-dasharray:9 91;filter:drop-shadow(0 0 4px #81caff8f);animation:gpEdgeOrbit 9s linear -5s infinite reverse;stroke-opacity:.8}
+#gpEdgePaint stop:nth-child(1){stop-color:#fff4e0}
+#gpEdgePaint stop:nth-child(2){stop-color:#ffb46b;animation:none}
+#gpEdgePaint stop:nth-child(3){stop-color:#ff8643}
+#gpEdgePaint stop:nth-child(4){stop-color:#ffca9b}
+#gpEdgePaintAlt stop:first-child{stop-color:#e1f3ff}
+#gpEdgePaintAlt stop:last-child{stop-color:#75c0ff}
+@media(max-width:520px){main{border-radius:15px;margin:7px 0}header{padding-block:13px}.brand{letter-spacing:.1em}.analysis-panel{margin:10px 9px;padding:12px}.stat,.adv-card{padding:9px}.target{padding:11px}.gp-edge-comet{stroke-width:2.2}.gp-edge-echo{stroke-width:1.4}.gp-edge-frame::before{opacity:.5}.gp-ember:nth-child(n+5){display:none}}
+@media(prefers-reduced-motion:reduce){header::after,.brand,.gp-solar-sky::before,.gp-solar-sky::after,.gp-ember,#curveLine stop,.gp-edge-comet,.gp-edge-echo{animation:none!important}}
 </style>
 </head>
 <body>
