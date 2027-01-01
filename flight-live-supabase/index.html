@@ -230,6 +230,74 @@ header::after{content:"";pointer-events:none;position:absolute;bottom:-1px;left:
 #gpEdgePaintAlt stop:last-child{stop-color:#75c0ff}
 @media(max-width:520px){main{border-radius:15px;margin:7px 0}header{padding-block:13px}.brand{letter-spacing:.1em}.analysis-panel{margin:10px 9px;padding:12px}.stat,.adv-card{padding:9px}.target{padding:11px}.gp-edge-comet{stroke-width:2.2}.gp-edge-echo{stroke-width:1.4}.gp-edge-frame::before{opacity:.5}.gp-ember:nth-child(n+5){display:none}}
 @media(prefers-reduced-motion:reduce){header::after,.brand,.gp-solar-sky::before,.gp-solar-sky::after,.gp-ember,#curveLine stop,.gp-edge-comet,.gp-edge-echo{animation:none!important}}
+
+/* V30 — user-reference Orbit dashboard with three selectable visual skins. */
+body{--gp-bg:#100b19;--gp-panel:#21182f;--gp-deep:#120e1c;--gp-border:#745188;--gp-a:#ff672f;--gp-b:#ffac43;--gp-c:#fff0aa;--gp-d:#cf79ff;--gp-hot:#ffd5a2;--gp-cool:#c1a0ff;--gp-ambient:#623188;--gp-ambient2:#a13a18}
+body[data-gp-theme="aurora"]{--gp-bg:#0c0d20;--gp-panel:#1c1a3e;--gp-deep:#0f1023;--gp-border:#6757a3;--gp-a:#a354ff;--gp-b:#729eff;--gp-c:#abf3ff;--gp-d:#f0b7ff;--gp-hot:#e0d6ff;--gp-cool:#8fdbff;--gp-ambient:#4b258e;--gp-ambient2:#154b88}
+body[data-gp-theme="gold"]{--gp-bg:#0b0b10;--gp-panel:#211e24;--gp-deep:#100f13;--gp-border:#887147;--gp-a:#cc7d2f;--gp-b:#ffcc6a;--gp-c:#fff5cf;--gp-d:#f4b35f;--gp-hot:#ffe4a5;--gp-cool:#cdbda1;--gp-ambient:#583d21;--gp-ambient2:#684020}
+body{background:radial-gradient(ellipse at 0% 10%,var(--gp-ambient2),transparent 32%),radial-gradient(ellipse at 100% 32%,var(--gp-ambient),transparent 51%),var(--gp-bg);background-attachment:fixed;animation:none}
+main{background:color-mix(in srgb,var(--gp-bg) 90%,#000);border:1px solid color-mix(in srgb,var(--gp-border) 60%,transparent);border-radius:21px;box-shadow:0 14px 55px #000a,0 0 32px color-mix(in srgb,var(--gp-ambient) 25%,transparent)}
+header{background:linear-gradient(110deg,var(--gp-panel),var(--gp-deep) 67%);border-color:var(--gp-border)}
+header::after{background:linear-gradient(90deg,transparent,var(--gp-b),var(--gp-d),transparent)}
+.brand{background:linear-gradient(90deg,#f9f1ff,var(--gp-hot),var(--gp-cool),#fff);background-size:240% 100%;-webkit-background-clip:text;background-clip:text}
+.brand span{-webkit-text-fill-color:var(--gp-hot);color:var(--gp-hot)}
+.history{background:var(--gp-deep);border-color:var(--gp-border)}
+.history .history-trigger{background:linear-gradient(140deg,var(--gp-panel),var(--gp-deep));border-color:var(--gp-border);color:#f7edff;box-shadow:0 0 10px color-mix(in srgb,var(--gp-d) 25%,transparent)}
+.stage{background:var(--gp-deep);border-color:var(--gp-border)}
+.gp-solar-sky{background:radial-gradient(ellipse at 65% 95%,color-mix(in srgb,var(--gp-ambient2) 50%,transparent),transparent 58%),radial-gradient(ellipse at 12% 9%,color-mix(in srgb,var(--gp-ambient) 50%,transparent),transparent 53%),var(--gp-deep)}
+.gp-solar-sky::before{background:radial-gradient(ellipse,color-mix(in srgb,var(--gp-ambient) 55%,transparent),transparent 70%);height:100%;width:100%;right:-40%;left:auto;bottom:-50%;transform-origin:center;animation:gpSolarAurora 12s ease-in-out infinite alternate}
+.gp-solar-sky::after{background:linear-gradient(90deg,transparent,var(--gp-cool),transparent);opacity:.18}
+#curveLine stop:first-child{stop-color:var(--gp-c);animation:none}
+#curveLine stop:nth-child(2){stop-color:var(--gp-b);animation:none}
+#curveLine stop:nth-child(3){stop-color:var(--gp-d);animation:none}
+#curveFill stop:first-child{stop-color:var(--gp-b);stop-opacity:.2}
+#curve{filter:drop-shadow(0 0 5px var(--gp-b))}
+.controls,.audio-controls{background:var(--gp-deep);border-color:var(--gp-border)}
+.audio-btn,.btn{background:linear-gradient(140deg,var(--gp-panel),var(--gp-deep));border-color:var(--gp-border);color:#f0e8ff;border-radius:14px}
+.audio-btn[aria-pressed=true],.btn.primary{border-color:var(--gp-b);box-shadow:0 0 15px color-mix(in srgb,var(--gp-b) 30%,transparent)}
+.analysis-panel{background:linear-gradient(145deg,var(--gp-panel),var(--gp-deep));border-color:var(--gp-border);border-radius:20px;box-shadow:0 8px 30px #0005}
+.analysis-panel h2{color:#f7f0ff}.analysis-panel::before{background:linear-gradient(90deg,transparent,var(--gp-d),transparent);opacity:.47}
+.panel-head .small{color:var(--gp-cool)}
+.stat,.adv-card{background:linear-gradient(145deg,var(--gp-panel),var(--gp-deep));border-color:color-mix(in srgb,var(--gp-border) 78%,transparent);border-radius:13px}
+.stat b,.adv-card b{color:#faf6ff}.stat small,.adv-card small,.adv-caption,.mig-basis{color:#c9bed9}
+.adv-details{background:var(--gp-deep);border-color:var(--gp-border)}.adv-details summary{color:#f0e8fa}
+.gp-orbit-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:10px 1px 9px;color:#d3c6df;font-size:12px}
+.gp-orbit-tools select{appearance:auto;max-width:160px;min-height:35px;border:1px solid var(--gp-border);background:var(--gp-deep);color:#f6eaff;border-radius:10px;padding:7px 10px;font:inherit;font-weight:750}
+.target.gp-orbit-card{position:relative;display:flex;flex-direction:column;align-items:center;isolation:isolate;max-width:670px;width:100%;margin-inline:auto;text-align:center;overflow:hidden;background:radial-gradient(ellipse at center 47%,color-mix(in srgb,var(--gp-panel) 45%,#07050d),var(--gp-deep) 65%);border:1px solid var(--gp-border);border-radius:27px;padding:20px 24px 18px;box-shadow:0 7px 34px #0006}
+.gp-card-edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.gp-card-edge-base{fill:none;stroke:var(--gp-border);stroke-width:1;vector-effect:non-scaling-stroke}
+.gp-card-edge-run{fill:none;stroke:var(--gp-c);stroke-width:2;stroke-dasharray:4 96;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px var(--gp-b));animation:gpEdgeOrbit 7s linear infinite}
+.gp-orbit-chips{display:flex;justify-content:center;gap:9px;width:100%;position:relative;z-index:2;margin:2px 0 13px}
+.gp-orbit-chips span{display:grid;place-items:center;min-width:67px;padding:9px 8px;max-width:30%;font-size:15px;font-weight:800;color:#eadbff;border:1px solid var(--gp-border);background:linear-gradient(140deg,var(--gp-panel),var(--gp-deep));border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gp-orbit-chips .mid{box-shadow:inset 0 0 14px color-mix(in srgb,var(--gp-d) 16%,transparent)}.gp-orbit-chips .high{border-color:var(--gp-b);color:var(--gp-hot)}
+.gp-orbit-dial{position:relative;width:min(100%,440px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.gp-orbit-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gp-orbit-ticks{fill:none;stroke:var(--gp-border);stroke-width:6;stroke-dasharray:.35 1.12;opacity:.82}
+.gp-orbit-track{fill:none;stroke:color-mix(in srgb,var(--gp-cool) 24%,#282a38);stroke-width:7}
+.gp-orbit-progress{fill:none;stroke:#d0dbe7;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .2s linear}
+.gp-orbit-halo{fill:none;stroke:var(--gp-b);stroke-width:12;filter:blur(6px);opacity:.62}
+.gp-orbit-light{fill:none;stroke:url(#gpOrbitWarm);stroke-width:7.2;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--gp-b)) drop-shadow(0 0 12px color-mix(in srgb,var(--gp-a) 63%,transparent))}
+.gp-orbit-spin{transform-origin:180px 180px;animation:gpOrbitRotate 9s linear infinite}
+.gp-orbit-sat{transform-origin:180px 180px;animation:gpOrbitRotate 17s linear infinite reverse}
+.gp-orbit-dot{fill:var(--gp-c);filter:drop-shadow(0 0 5px var(--gp-b))}.gp-orbit-dot2{fill:var(--gp-d);filter:drop-shadow(0 0 4px var(--gp-d))}
+@keyframes gpOrbitRotate{to{transform:rotate(360deg)}}
+.gp-orbit-stop-a{stop-color:var(--gp-a)}.gp-orbit-stop-b{stop-color:var(--gp-b)}.gp-orbit-stop-c{stop-color:var(--gp-c)}.gp-orbit-stop-d{stop-color:var(--gp-d)}
+.gp-orbit-core{position:absolute;inset:20% 16%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;z-index:2;min-width:0;pointer-events:none}
+.gp-orbit-core .gp-orbit-label{font-size:clamp(10px,2.35vw,16px);font-weight:900;letter-spacing:.10em;color:var(--gp-cool);text-transform:uppercase;line-height:1.3}
+.target.gp-orbit-card .targetx{font-size:clamp(40px,10vw,78px);font-weight:950;line-height:1.06;letter-spacing:-.06em;margin:5px 0 3px;color:#fff9ff;text-shadow:0 0 20px color-mix(in srgb,var(--gp-b) 18%,transparent);white-space:nowrap}
+.gp-orbit-core .timewindow{font-size:clamp(13px,3vw,19px);font-weight:760;color:#e1d7ea;line-height:1.35;white-space:normal}
+.gp-orbit-core #chance{font-size:clamp(11px,2.7vw,16px);font-weight:850;color:#fff2ff;line-height:1.3}
+.gp-orbit-timeline.progress{position:relative;width:94%;height:6px;margin:15px 0 10px;background:color-mix(in srgb,var(--gp-border) 40%,var(--gp-deep));border-radius:20px}
+.gp-orbit-timeline i{background:linear-gradient(90deg,var(--gp-a),var(--gp-c),var(--gp-d));box-shadow:0 0 12px color-mix(in srgb,var(--gp-b) 40%,transparent)}
+.gp-orbit-foot{display:flex;justify-content:space-between;align-items:center;gap:9px;border-top:1px solid var(--gp-border);width:100%;padding-top:12px;text-align:left;color:#cec3d9;font-size:14px;font-weight:650}
+.gp-orbit-foot strong{font-size:clamp(26px,5.5vw,37px);font-weight:950;color:#fff}
+.gp-orbit-card #reason{margin-top:11px;color:#c8bdd5;font-size:12px;min-height:15px;position:relative;z-index:2}
+.gp-edge-frame::before{opacity:0}
+.gp-edge-base{stroke:var(--gp-border);stroke-opacity:.6}.gp-edge-comet{stroke-width:2;filter:drop-shadow(0 0 5px var(--gp-b))}.gp-edge-echo{stroke-width:1.5;filter:drop-shadow(0 0 4px var(--gp-d))}
+#gpEdgePaint stop:first-child{stop-color:var(--gp-a)}#gpEdgePaint stop:nth-child(2){stop-color:var(--gp-b)}#gpEdgePaint stop:nth-child(3){stop-color:var(--gp-c)}#gpEdgePaint stop:nth-child(4){stop-color:var(--gp-d)}
+#gpEdgePaintAlt stop:first-child{stop-color:var(--gp-c)}#gpEdgePaintAlt stop:last-child{stop-color:var(--gp-d)}
+@media(max-width:520px){main{border-radius:16px;margin:7px 0}.analysis-panel{margin:10px 9px;padding:10px}.target.gp-orbit-card{padding:14px 11px;border-radius:23px}.gp-orbit-core{gap:5px;inset:19% 14%}.target.gp-orbit-card .targetx{font-size:clamp(37px,11vw,60px);margin:4px 0 2px}.gp-orbit-chips{gap:6px;margin-bottom:8px}.gp-orbit-chips span{min-width:59px;padding:8px 6px;font-size:14px}.gp-orbit-foot{font-size:12px}.gp-orbit-foot strong{font-size:30px}.gp-orbit-card #reason{font-size:11px;margin-top:8px}.gp-orbit-timeline.progress{margin:10px 0 8px}}
+@media(prefers-reduced-motion:reduce){.gp-orbit-spin,.gp-orbit-sat,.gp-card-edge-run{animation:none!important}.gp-orbit-progress{transition:none}}
 </style>
 </head>
 <body>
@@ -260,7 +328,24 @@ header::after{content:"";pointer-events:none;position:absolute;bottom:-1px;left:
 <div class="audio-controls" aria-label="Настройки аудио"><button type="button" class="audio-btn" id="soundToggle" aria-pressed="false">🔇 Звук: ВЫКЛ</button><button type="button" class="audio-btn" id="musicToggle" aria-pressed="false">♫ Музыка: ВЫКЛ</button><button type="button" class="audio-btn radio-btn" id="radioToggle" aria-pressed="false">📻 Рэп-радио: ВЫКЛ</button><audio id="radioPlayer" preload="none" playsinline hidden></audio><small id="audioHint" role="status"></small></div><section class="analysis-panel" aria-label="Анализ исторических коэффициентов">
 <div class="panel-head"><h2>⚡ Miguel IA V2.2</h2><span class="small">ЭКСПЕРИМЕНТАЛЬНАЯ ОЦЕНКА</span></div>
 <div class="stats"><div class="stat"><b id="sample">—</b><small>Вся история</small></div><div class="stat"><b id="rate">—</b><small>Раундов / час</small></div><div class="stat"><b id="p10">—</b><small>Частота 10x+</small></div></div>
-<div class="target" id="target"><div><div class="subtext">GROSSE · расчётный порог</div><div class="targetx" id="targetX">—</div></div><div><div class="timewindow" id="window">Ожидание данных</div><div class="subtext" id="chance">Ожидание расчёта</div><div class="subtext" id="reason"></div></div></div><div class="progress"><i id="predProgress"></i></div><div id="migModes" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px"></div><p class="adv-caption">Аналоги и общая live-история сравниваются по одному порогу в одинаковых окнах по 60 с.</p>
+<div class="gp-orbit-tools"><label for="gpTheme">Оформление</label><select id="gpTheme" aria-label="Оформление"><option value="orbit">🔥 Orbit</option><option value="aurora">💜 Aurora</option><option value="gold">🟡 Gold</option></select></div>
+<div class="target gp-orbit-card" id="target">
+<svg class="gp-card-edge" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="996" height="996" rx="42" pathLength="100" class="gp-card-edge-base"/><rect x="2" y="2" width="996" height="996" rx="42" pathLength="100" class="gp-card-edge-run"/></svg>
+<div class="gp-orbit-chips" id="gpOrbitChips" aria-label="Последние три завершённых раунда"><span>—</span><span>—</span><span>—</span></div>
+<div class="gp-orbit-dial">
+<svg class="gp-orbit-svg" viewBox="0 0 360 360" aria-hidden="true">
+<defs><linearGradient id="gpOrbitWarm" x1="0%" y1="5%" x2="95%" y2="95%"><stop class="gp-orbit-stop-a" offset="0%"/><stop class="gp-orbit-stop-b" offset="42%"/><stop class="gp-orbit-stop-c" offset="76%"/><stop class="gp-orbit-stop-d" offset="100%"/></linearGradient></defs>
+<circle class="gp-orbit-ticks" cx="180" cy="180" r="171" pathLength="100"/>
+<circle class="gp-orbit-track" cx="180" cy="180" r="157" pathLength="100"/>
+<circle class="gp-orbit-progress" id="gpRingProgress" cx="180" cy="180" r="157" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 180 180)"/>
+<g class="gp-orbit-spin"><circle class="gp-orbit-halo" cx="180" cy="180" r="142"/><circle class="gp-orbit-light" cx="180" cy="180" r="142"/></g>
+<g class="gp-orbit-sat"><circle class="gp-orbit-dot" cx="180" cy="10" r="3.5"/><circle class="gp-orbit-dot2" cx="180" cy="350" r="3"/></g>
+</svg>
+<div class="gp-orbit-core"><div class="subtext gp-orbit-label">GROSSE · расчётный порог</div><div class="targetx" id="targetX">—</div><div class="timewindow" id="window">Ожидание данных</div><div class="subtext" id="chance">Ожидание расчёта</div></div>
+</div>
+<div class="progress gp-orbit-timeline" aria-label="Время расчётного окна"><i id="predProgress"></i></div>
+<div class="gp-orbit-foot"><span>Оценка окна по аналогам</span><strong id="gpOrbitPercent">—</strong></div><div class="subtext" id="reason"></div>
+</div><div id="migModes" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px"></div><p class="adv-caption">Аналоги и общая live-история сравниваются по одному порогу в одинаковых окнах по 60 с.</p>
 <dl id="migBasis" class="mig-basis" hidden></dl><div id="result" class="resultline">Ожидание истории.</div>
 <details class="adv-details"><summary>Журнал проверки Miguel</summary>
 <p id="migJournalSummary" class="adv-caption">Пока нет проверенных сигналов.</p>
@@ -774,6 +859,22 @@ function outcomeAlert(p,r,now){
  if(['hit','hit_late'].includes(r.status)&&Number.isFinite(r.target)&&Number.isFinite(r.actual)&&r.actual>=r.target)return r.status;
  return ['miss','unknown'].includes(r.status)?r.status:'';
 }
+
+/* Presentation only: derive ring and chips from the same existing model and history. */
+const gpThemeSelect=$('gpTheme'),gpThemeKey='gp.flight.live.theme.v30',gpThemes=['orbit','aurora','gold'];
+try{const savedTheme=localStorage.getItem(gpThemeKey);if(gpThemes.includes(savedTheme))gpThemeSelect.value=savedTheme;}catch{}
+function gpSetTheme(){const chosen=gpThemes.includes(gpThemeSelect.value)?gpThemeSelect.value:'orbit';document.body.dataset.gpTheme=chosen;try{localStorage.setItem(gpThemeKey,chosen)}catch{}}
+gpThemeSelect.addEventListener('change',gpSetTheme);gpSetTheme();
+let gpOrbitChipSig='',gpOrbitProgress=-1,gpOrbitPct='';
+function gpRenderOrbit(now){
+  const recent=rows.slice(0,3),sig=recent.map(r=>r.id).join('|');
+  if(sig&&sig!==gpOrbitChipSig){gpOrbitChipSig=sig;const chips=$('gpOrbitChips');chips.replaceChildren();for(const r of recent){const item=document.createElement('span');item.className=r.coefficient>=10?'high':r.coefficient>=2?'mid':'';item.textContent=num(r.coefficient)+'×';chips.append(item)}}
+  const p=pred,elapsed=p?Math.min(100,Math.max(0,100*(now-p.publishedAt)/(p.endAt-p.publishedAt))):0,rounded=Math.round(elapsed*5)/5;
+  if(rounded!==gpOrbitProgress){gpOrbitProgress=rounded;$('gpRingProgress').setAttribute('stroke-dasharray',rounded+' 100');}
+  const estimate=p?.modes?.[1]?.p,shown=Number.isFinite(estimate)?advFmt(estimate,1)+'%':'—';
+  if(shown!==gpOrbitPct){gpOrbitPct=shown;$('gpOrbitPercent').textContent=shown;}
+}
+
 function renderPrediction(now){
  const alert=$('predWindowAlert'),out=outcomeAlert(pred,prevResult,now),hitAlert=out==='hit',waitingAlert=Boolean(pred&&now>=pred.endAt),visible=Boolean(out||waitingAlert||showWindowAlert(pred,now,fresh(now)));
  if(alert.hidden===visible)alert.hidden=!visible;alert.classList.toggle('hit',hitAlert);alert.classList.toggle('miss',out==='miss');alert.classList.toggle('await-result',waitingAlert||out==='unknown'||out==='hit_late');
@@ -786,6 +887,7 @@ function renderPrediction(now){
  const signal = pred || migJournal[0]?.signal;
  renderModes(signal?.modes || model?.modes);
  renderMiguelBasis(signal,Boolean(pred));
+ gpRenderOrbit(now);
 }
 function normalized(raw){return raw.map(r=>({id:String(r.id),coefficient:Number(r.coefficient),t:time(r.round_timestamp),round_timestamp:r.round_timestamp,origin:'live'})).filter(r=>r.id&&r.id!=='undefined'&&Number.isFinite(r.coefficient)&&r.coefficient>=1&&Number.isFinite(r.t)&&r.t<=Date.now()+5000);}
 async function query({limit=1000,offset=0,since=null}={}){const u=new URL(CONFIG.url+'/rest/v1/'+CONFIG.table);u.searchParams.set('select','id,coefficient,round_timestamp');u.searchParams.set('origin','eq.live');u.searchParams.set('completed','eq.true');u.searchParams.set('estimated','eq.false');u.searchParams.set('round_timestamp',since?'gte.'+new Date(since).toISOString():'not.is.null');u.searchParams.set('order','round_timestamp.desc,id.desc');u.searchParams.set('limit',String(limit));if(offset)u.searchParams.set('offset',String(offset));const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),8000);try{const res=await fetch(u,{headers:{apikey:CONFIG.key,Accept:'application/json'},cache:'no-store',signal:ctl.signal});if(!res.ok)throw new Error('Supabase HTTP '+res.status);const j=await res.json();if(!Array.isArray(j))throw new Error('Неверный ответ базы');return normalized(j);}finally{clearTimeout(timeout)}}
