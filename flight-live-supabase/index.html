@@ -60,9 +60,40 @@ header{flex-wrap:wrap}.live-label{border-color:#315949;color:#7ce6b3}.live-label
 .mig-basis[hidden]{display:none}.mig-basis dt{color:var(--muted)}.mig-basis dd{margin:0;overflow-wrap:anywhere}
 .mig-journal td:first-child{text-align:left;overflow-wrap:anywhere;max-width:16rem}.mig-journal td:last-child{white-space:nowrap}
 .ia-select{display:flex;gap:8px;align-items:center;color:#ccc0e5;font-size:12px}.ia-select select{font:inherit;background:#171129;color:#fff;border:1px solid #60498d;border-radius:8px;padding:6px}.ia-card small{overflow-wrap:anywhere}.ia-card .ia-buttons{display:flex;gap:4px;margin-top:8px}.ia-card button{background:#2a2146;color:#e7d7ff;border:1px solid #60498d;border-radius:7px;font-size:11px;flex:1;padding:6px 2px}.ia-card button:active{background:#6552a0}.ia-card .ia-countdown{color:#d3bcff;font-weight:800;font-variant-numeric:tabular-nums}.ia-card .ia-risk{font-size:26px}.ia-valid{color:#7cf3be}.ia-pending{color:#f6d78b}.ia-invalid{color:#ffabbb}@media(max-width:440px){#iaModes,#iaModels{grid-template-columns:repeat(2,minmax(0,1fr))}#iaLoss{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-card small{font-size:10px}}
+
+/* V26 — Neon Edge. Decoration only; no change to data or calculation logic. */
+body{background:
+  radial-gradient(ellipse at 12% 12%,rgba(115,62,220,.15),transparent 38%),
+  radial-gradient(ellipse at 88% 75%,rgba(36,166,209,.08),transparent 46%),
+  #0d0a19;}
+main{border-color:#5c438e;box-shadow:0 0 0 1px #1c1335,0 14px 56px #080613b3,0 0 36px #5235ad25;}
+header{background:linear-gradient(120deg,#211638,#1b1531 58%,#152039)}
+.brand{color:#c3a1ff;text-shadow:0 0 16px #ab85ff66}
+.brand span{text-shadow:0 0 16px #d5c3ff44}
+.analysis-panel{background:linear-gradient(145deg,#261b45,#1c1734 68%,#1b1732);border-color:#584074;box-shadow:inset 0 1px 0 #b98af81a,0 5px 22px #0a061a30;animation:gpPanelEnter .48s cubic-bezier(.2,.7,.2,1) both}
+.analysis-panel:nth-of-type(2n){animation-delay:.07s}
+.analysis-panel:nth-of-type(3n){animation-delay:.13s}
+@keyframes gpPanelEnter{from{opacity:.15;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.stat,.adv-card{background:linear-gradient(145deg,#221836,#161125 80%);border-color:#47305f;box-shadow:inset 0 1px 0 #ffffff08}
+.target{box-shadow:0 0 18px #853aff13,inset 0 1px 0 #d4a4ff1a}
+.gp-edge-frame{position:fixed;z-index:950;pointer-events:none;inset:
+  max(4px,env(safe-area-inset-top)) 4px max(4px,env(safe-area-inset-bottom));
+  max-width:1060px;margin-inline:auto;display:block;overflow:visible;}
+.gp-edge-frame svg{width:100%;height:100%;display:block;overflow:visible;}
+.gp-edge-base{fill:none;stroke:#9874e6;stroke-opacity:.23;stroke-width:1;vector-effect:non-scaling-stroke}
+.gp-edge-comet{fill:none;stroke:url(#gpEdgePaint);stroke-width:1.9;stroke-linecap:round;stroke-dasharray:9 91;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #ab86ff) drop-shadow(0 0 8px #64e3ff66);animation:gpEdgeOrbit 8s linear infinite}
+.gp-edge-echo{fill:none;stroke:url(#gpEdgePaintAlt);stroke-opacity:.66;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:5 95;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #64ddff);animation:gpEdgeOrbit 8s linear -4s infinite}
+@keyframes gpEdgeOrbit{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@media(hover:hover) and (pointer:fine){.adv-card,.stat{transition:border-color .18s,box-shadow .18s}.adv-card:hover,.stat:hover{border-color:#a17ce9;box-shadow:0 0 12px #9e63ff26}}
+@media(max-width:520px){.gp-edge-frame{inset:max(3px,env(safe-area-inset-top)) 3px max(3px,env(safe-area-inset-bottom));}.gp-edge-comet{stroke-width:1.6;filter:drop-shadow(0 0 4px #a98bff)}.gp-edge-echo{stroke-width:1.1}}
+@media(prefers-reduced-motion:reduce){.gp-edge-comet,.gp-edge-echo,.analysis-panel{animation:none!important}.gp-edge-echo{stroke-dashoffset:-50}.gp-edge-frame{opacity:.7}}
 </style>
 </head>
 <body>
+<div class="gp-edge-frame" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+<defs><linearGradient id="gpEdgePaint" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e8d3ff"/><stop offset="44%" stop-color="#aa7bff"/><stop offset="77%" stop-color="#5adeff"/><stop offset="100%" stop-color="#c8a5ff"/></linearGradient><linearGradient id="gpEdgePaintAlt" x1="100%" y1="0%" x2="0%" y2="100%"><stop stop-color="#44d9fa"/><stop offset="100%" stop-color="#8b6aff"/></linearGradient></defs>
+<rect class="gp-edge-base" x="1" y="1" width="998" height="998" rx="18" pathLength="100"/><rect class="gp-edge-comet" x="1" y="1" width="998" height="998" rx="18" pathLength="100"/><rect class="gp-edge-echo" x="1" y="1" width="998" height="998" rx="18" pathLength="100"/>
+</svg></div>
 <main aria-label="Демонстрация анимации">
 <header><div class="brand">GOD <span>PREDITOR</span> / LIVE</div><div class="topright"><div class="clock" id="kyivClock">--:--:--</div><div class="label live-label stale" id="conn">ПОДКЛЮЧЕНИЕ</div></div></header>
 <div class="history" id="history" aria-label="История фактических коэффициентов"><button class="chip history-trigger" type="button" aria-haspopup="dialog">ИСТОРИЯ</button></div>
