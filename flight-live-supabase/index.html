@@ -87,6 +87,66 @@ header{background:linear-gradient(120deg,#211638,#1b1531 58%,#152039)}
 @media(hover:hover) and (pointer:fine){.adv-card,.stat{transition:border-color .18s,box-shadow .18s}.adv-card:hover,.stat:hover{border-color:#a17ce9;box-shadow:0 0 12px #9e63ff26}}
 @media(max-width:520px){.gp-edge-frame{inset:max(3px,env(safe-area-inset-top)) 3px max(3px,env(safe-area-inset-bottom));}.gp-edge-comet{stroke-width:1.6;filter:drop-shadow(0 0 4px #a98bff)}.gp-edge-echo{stroke-width:1.1}}
 @media(prefers-reduced-motion:reduce){.gp-edge-comet,.gp-edge-echo,.analysis-panel{animation:none!important}.gp-edge-echo{stroke-dashoffset:-50}.gp-edge-frame{opacity:.7}}
+
+/* V27 Solar Ember — self-contained CSS/SVG adaptation of animated border, aurora and meteor concepts. */
+:root{--solar-gold:#ffd187;--solar-orange:#ff8a42;--solar-coral:#ff5f59;--solar-violet:#ad79ff;--muted:#c0aec9}
+body{background:radial-gradient(ellipse at 10% 12%,#431c1e80,transparent 47%),radial-gradient(ellipse at 87% 83%,#3c1b6780,transparent 45%),#110c17;background-size:150% 150%,150% 170%,auto;background-attachment:fixed;animation:gpSolarBackdrop 17s ease-in-out infinite alternate}
+@keyframes gpSolarBackdrop{0%{background-position:0% 0%,100% 100%,0 0}100%{background-position:100% 70%,0% 15%,0 0}}
+main{background:#1b1424;border-color:#9f5940;box-shadow:0 0 0 1px #3c2034,0 16px 64px #08050be0,0 0 50px #f66c332c}
+header{position:relative;background:linear-gradient(105deg,#2d1836,#522a25,#41233e,#201a32);background-size:270% 100%;animation:gpSolarHeader 8s ease-in-out infinite alternate;border-color:#7e493c}
+@keyframes gpSolarHeader{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.brand{color:#ffd9a1;text-shadow:0 0 12px #ff922b80}
+@supports((background-clip:text) or (-webkit-background-clip:text)){
+.brand{background:linear-gradient(90deg,#ffde9b,#ffa153,#fff5d5,#f28aff,#ffde9b);background-size:240% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;animation:gpSolarTitle 5.5s linear infinite}
+.brand span{color:transparent;text-shadow:none;-webkit-text-fill-color:transparent}}
+@keyframes gpSolarTitle{to{background-position:-240% 0%}}
+.history{background:linear-gradient(100deg,#211528,#311b2a,#1c182c);border-color:#75432f}
+.history .history-trigger{background:linear-gradient(135deg,#9e3f21,#d2652c);border-color:#ffa46b;box-shadow:0 0 14px #ff792d44}
+.stage{background:#171220;border-top-color:#764231;border-bottom-color:#764231}
+.gp-solar-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;background:radial-gradient(ellipse at 70% 100%,#ff7a2432,transparent 58%),radial-gradient(ellipse at 14% 8%,#6f39ba1c,transparent 40%)}
+.gp-solar-sky::before,.gp-solar-sky::after{content:"";position:absolute;border-radius:50%;pointer-events:none;will-change:transform;opacity:.7}
+.gp-solar-sky::before{width:88%;height:88%;right:-31%;bottom:-37%;background:radial-gradient(ellipse,#ff8d3c4d 0%,#bb3a4724 38%,transparent 70%);animation:gpSolarAurora 12s ease-in-out infinite alternate}
+.gp-solar-sky::after{width:68%;height:85%;top:-48%;left:-22%;background:radial-gradient(ellipse,#d55ea633 0%,#723b9f20 45%,transparent 72%);animation:gpSolarAurora 15s ease-in-out infinite alternate-reverse}
+@keyframes gpSolarAurora{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(-14%,-7%,0) scale(1.25)}}
+.gp-ember{position:absolute;left:var(--x);top:var(--y);width:clamp(25px,6vw,68px);height:1.5px;border-radius:5px;background:linear-gradient(90deg,transparent 0%,#ff8a4855 36%,#ffd7a0 90%,#fff5d8);box-shadow:0 0 8px #ff8d3a80;transform:rotate(-32deg);opacity:0;animation:gpSolarMeteor var(--dur) linear var(--delay) infinite;will-change:transform,opacity}
+@keyframes gpSolarMeteor{0%{transform:translate3d(-25px,35px,0) rotate(-32deg);opacity:0}18%{opacity:.45}65%{opacity:.7}100%{transform:translate3d(140px,-95px,0) rotate(-32deg);opacity:0}}
+.grid{border-color:#76513b55;opacity:.46}
+#curveLine stop:nth-child(1){stop-color:#ffcf89;animation:gpSolarCurve 7s ease-in-out infinite alternate}
+#curveLine stop:nth-child(2){stop-color:#ff8a42}
+#curveLine stop:nth-child(3){stop-color:#b653ae;animation:gpSolarCurveTail 8s ease-in-out infinite alternate}
+#curveFill stop{stop-color:#f6924a}
+@keyframes gpSolarCurve{0%{stop-color:#ffd790}100%{stop-color:#ff9960}}
+@keyframes gpSolarCurveTail{0%{stop-color:#b653ae}100%{stop-color:#f36e41}}
+#curve{filter:drop-shadow(0 0 5px #ff913d8f)}
+.wait-bar{background:#5a3334}
+.wait-bar i{background:linear-gradient(90deg,#d55234,#ff9d42,#ffe1a7);box-shadow:0 0 13px #ff9f5f77}
+.controls,.audio-controls{background:linear-gradient(105deg,#22162e,#2a1b2a);border-color:#57333c}
+.audio-btn,.btn{background:linear-gradient(140deg,#3c2436,#282237);border-color:#815541;color:#fff0db}
+.audio-btn[aria-pressed=true],.btn.primary{background:linear-gradient(120deg,#914b32,#75364e);border-color:#ffb47b;color:#fff;box-shadow:0 0 13px #ff984744}
+.audio-btn:focus-visible,.btn:focus-visible,.history .history-trigger:focus-visible{outline-color:#ffd6a6}
+.analysis-panel{background:linear-gradient(150deg,#302037,#20172d 55%,#251a31);border-color:#794d49;box-shadow:inset 0 1px 0 #ffb56a24,0 5px 24px #140a1a55}
+.analysis-panel h2{color:#fff0cf}
+.panel-head .small{color:#dab9aa}
+.stat,.adv-card{background:linear-gradient(135deg,#38233b,#21182b 80%);border-color:#70463e;box-shadow:inset 0 1px 0 #ffbc7920}
+.stat small,.adv-card small{color:#d5c0ca}
+.adv-card b{color:#ffce9b}
+.target{position:relative;background:linear-gradient(135deg,#4a2936,#31203a 65%,#432b3b);border-color:#b46c49;box-shadow:0 0 20px #f58a3820,inset 0 1px 0 #ffe0ad2b}
+.vtx{background:radial-gradient(ellipse at 52% 48%,#4f243c,#23172f 75%);border-color:#9c634a}
+.vtx-orbit{opacity:.45}
+.gp-edge-frame{max-width:1064px}
+.gp-edge-base{stroke:#ff9148;stroke-width:1.4;stroke-opacity:.45}
+.gp-edge-comet{stroke-width:3.2;stroke-dasharray:17 83;filter:drop-shadow(0 0 5px #ffad59) drop-shadow(0 0 10px #ff712ba0);animation:gpEdgeOrbit 6s linear infinite}
+.gp-edge-echo{stroke-width:2.2;stroke-dasharray:10 90;stroke-opacity:.87;filter:drop-shadow(0 0 5px #ed7bff9c);animation:gpEdgeOrbit 8s linear -3s infinite reverse}
+#gpEdgePaint stop:nth-child(1){stop-color:#fff6cf}
+#gpEdgePaint stop:nth-child(2){stop-color:#ffbf6b;animation:gpSolarEdgeTint 7s ease-in-out infinite alternate}
+#gpEdgePaint stop:nth-child(3){stop-color:#ff7f39}
+#gpEdgePaint stop:nth-child(4){stop-color:#ff556d}
+#gpEdgePaintAlt stop:first-child{stop-color:#ffb459}
+#gpEdgePaintAlt stop:last-child{stop-color:#d57dff}
+@keyframes gpSolarEdgeTint{0%{stop-color:#ffbf6b}100%{stop-color:#ff795d}}
+@media(hover:hover) and (pointer:fine){.stat:hover,.adv-card:hover{border-color:#ffad64;box-shadow:0 0 15px #ff91462d}.audio-btn:hover,.btn:hover{border-color:#ffb579}}
+@media(max-width:520px){.gp-edge-comet{stroke-width:2.6;filter:drop-shadow(0 0 4px #ff944e)}.gp-edge-echo{stroke-width:1.7;filter:drop-shadow(0 0 3px #d67af9)}.gp-ember:nth-child(n+6){display:none}}
+@media(prefers-reduced-motion:reduce){body,header,.brand,.gp-solar-sky::before,.gp-solar-sky::after,.gp-ember,#curveLine stop,#gpEdgePaint stop,.gp-edge-comet,.gp-edge-echo{animation:none!important}.gp-ember{display:none}}
 </style>
 </head>
 <body>
@@ -98,6 +158,7 @@ header{background:linear-gradient(120deg,#211638,#1b1531 58%,#152039)}
 <header><div class="brand">GOD <span>PREDITOR</span> / LIVE</div><div class="topright"><div class="clock" id="kyivClock">--:--:--</div><div class="label live-label stale" id="conn">ПОДКЛЮЧЕНИЕ</div></div></header>
 <div class="history" id="history" aria-label="История фактических коэффициентов"><button class="chip history-trigger" type="button" aria-haspopup="dialog">ИСТОРИЯ</button></div>
 <section class="stage waiting" id="stage" aria-label="Демонстрационный полёт">
+<div class="gp-solar-sky" aria-hidden="true"><i class="gp-ember" style="--x:4%;--y:15%;--dur:7s;--delay:-2s"></i><i class="gp-ember" style="--x:17%;--y:72%;--dur:8s;--delay:-3s"></i><i class="gp-ember" style="--x:77%;--y:15%;--dur:6s;--delay:-2s"></i><i class="gp-ember" style="--x:72%;--y:82%;--dur:9s;--delay:-5s"></i><i class="gp-ember" style="--x:7%;--y:41%;--dur:11s;--delay:-1s"></i><i class="gp-ember" style="--x:86%;--y:40%;--dur:9s;--delay:-2s"></i><i class="gp-ember" style="--x:35%;--y:7%;--dur:12s;--delay:-4s"></i><i class="gp-ember" style="--x:48%;--y:87%;--dur:10s;--delay:-7s"></i><i class="gp-ember" style="--x:1%;--y:87%;--dur:8s;--delay:-6s"></i></div>
 <div class="stars" aria-hidden="true"><div class="star-set"></div><div class="star-set"></div></div>
 <div class="clouds" aria-hidden="true"><div class="cloud-set"></div><div class="cloud-set"></div></div>
 <div class="grid" aria-hidden="true"></div>
