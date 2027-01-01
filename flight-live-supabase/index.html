@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* V32 desktop preference before first paint. */(()=>{try{if(localStorage.getItem('gp.flight.pc.v32')==='on'){document.documentElement.dataset.gpLayout='pc';document.querySelector('meta[name="viewport"]').content='width=1200,viewport-fit=cover'}}catch{}})();</script>
 <meta name="theme-color" content="#151028">
 <title>GOD PREDITOR | Lucky Jet LIVE</title>
 <style>
@@ -924,6 +924,31 @@ body[data-gp-ring="eclipse"] .gp-orbit-halo{opacity:.23;stroke-width:6}
 body[data-gp-ring="eclipse"] .gp-ring-double{display:block;stroke:#9c7135;stroke-width:1}
 @media(max-width:520px){body[data-gp-mascot]:not([data-gp-mascot="original"]) .pilot{width:94px}.gp-appearance-grid{gap:7px;padding-inline:9px}.gp-appearance-grid select{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.gp-ring-extra{animation:none!important}}
+
+/* V32: optional desktop workspace; changes presentation only. */
+.gp-pc-top,.gp-flight-column,.gp-pc-panels{display:contents}
+#gpPCQuick{display:none}
+.gp-pc-row{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:8px;min-height:35px}
+.gp-pc-row input{width:21px;height:21px;accent-color:var(--gp-b)}
+html[data-gp-layout="pc"] body{min-width:1140px;padding-inline:12px}
+html[data-gp-layout="pc"] main{width:min(100%,1540px);margin:12px auto}
+html[data-gp-layout="pc"] .gp-edge-frame{max-width:1560px}
+html[data-gp-layout="pc"] #gpPCQuick{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;border-radius:9px;background:var(--gp-panel);border:1px solid var(--gp-border);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
+html[data-gp-layout="pc"] .gp-pc-top{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:12px;padding:12px;align-items:start}
+html[data-gp-layout="pc"] .gp-flight-column{display:block;min-width:0;border:1px solid var(--gp-border);border-radius:16px;overflow:hidden;background:var(--gp-deep)}
+html[data-gp-layout="pc"] .gp-flight-column .stage{height:clamp(370px,35vw,515px);border-radius:0}
+html[data-gp-layout="pc"] .gp-flight-column .controls{padding:12px}
+html[data-gp-layout="pc"] .gp-flight-column .audio-controls{padding:10px}
+html[data-gp-layout="pc"] .gp-pc-top>.analysis-panel{margin:0;min-width:0;padding:13px}
+html[data-gp-layout="pc"] .target.gp-orbit-card{padding:13px 10px;max-width:100%}
+html[data-gp-layout="pc"] .gp-orbit-dial{width:min(100%,360px)}
+html[data-gp-layout="pc"] .target.gp-orbit-card .targetx{font-size:clamp(42px,4.4vw,64px)}
+html[data-gp-layout="pc"] .gp-orbit-core .timewindow{font-size:clamp(13px,1.25vw,17px)}
+html[data-gp-layout="pc"] .gp-orbit-core .gp-orbit-label{font-size:12px;letter-spacing:.06em}
+html[data-gp-layout="pc"] .gp-orbit-core #chance{font-size:12px}
+html[data-gp-layout="pc"] .gp-pc-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px 12px;align-items:start}
+html[data-gp-layout="pc"] .gp-pc-panels>.analysis-panel{margin:0;min-width:0}
+html[data-gp-layout="pc"] .gp-pc-panels>.analysis-panel:last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -932,9 +957,9 @@ body[data-gp-ring="eclipse"] .gp-ring-double{display:block;stroke:#9c7135;stroke
 <rect class="gp-edge-base" x="1" y="1" width="998" height="998" rx="18" pathLength="100"/><rect class="gp-edge-comet" x="1" y="1" width="998" height="998" rx="18" pathLength="100"/><rect class="gp-edge-echo" x="1" y="1" width="998" height="998" rx="18" pathLength="100"/>
 </svg></div>
 <main aria-label="Демонстрация анимации">
-<header><div class="brand">GOD <span>PREDITOR</span> / LIVE</div><div class="topright"><div class="clock" id="kyivClock">--:--:--</div><div class="label live-label stale" id="conn">ПОДКЛЮЧЕНИЕ</div></div></header>
+<header><div class="brand">GOD <span>PREDITOR</span> / LIVE</div><div class="topright"><button type="button" id="gpPCQuick" aria-label="Вернуть мобильную версию">📱 Мобильная версия</button><div class="clock" id="kyivClock">--:--:--</div><div class="label live-label stale" id="conn">ПОДКЛЮЧЕНИЕ</div></div></header>
 <div class="history" id="history" aria-label="История фактических коэффициентов"><button class="chip history-trigger" type="button" aria-haspopup="dialog">ИСТОРИЯ</button></div>
-<section class="stage waiting" id="stage" aria-label="Демонстрационный полёт">
+<div class="gp-pc-top"><div class="gp-flight-column"><section class="stage waiting" id="stage" aria-label="Демонстрационный полёт">
 <div class="gp-solar-sky" aria-hidden="true"><i class="gp-ember" style="--x:4%;--y:15%;--dur:7s;--delay:-2s"></i><i class="gp-ember" style="--x:17%;--y:72%;--dur:8s;--delay:-3s"></i><i class="gp-ember" style="--x:77%;--y:15%;--dur:6s;--delay:-2s"></i><i class="gp-ember" style="--x:72%;--y:82%;--dur:9s;--delay:-5s"></i><i class="gp-ember" style="--x:7%;--y:41%;--dur:11s;--delay:-1s"></i><i class="gp-ember" style="--x:86%;--y:40%;--dur:9s;--delay:-2s"></i><i class="gp-ember" style="--x:35%;--y:7%;--dur:12s;--delay:-4s"></i><i class="gp-ember" style="--x:48%;--y:87%;--dur:10s;--delay:-7s"></i><i class="gp-ember" style="--x:1%;--y:87%;--dur:8s;--delay:-6s"></i></div>
 <div class="stars" aria-hidden="true"><div class="star-set"></div><div class="star-set"></div></div>
 <div class="clouds" aria-hidden="true"><div class="cloud-set"></div><div class="cloud-set"></div></div>
@@ -951,7 +976,7 @@ body[data-gp-ring="eclipse"] .gp-ring-double{display:block;stroke:#9c7135;stroke
 <div class="pred-window-alert" id="predWindowAlert" role="status" hidden><strong>⚡ ОКНО НАБЛЮДЕНИЯ</strong><small>Расчётное окно открыто</small></div><div class="caption" id="caption">ПОДКЛЮЧЕНИЕ К БАЗЕ</div><div class="wait-bar"><i id="waitProgress"></i></div>
 </section>
 <div class="controls"><div class="state offline" id="state"><span class="dot"></span><span id="status">Подключение к Supabase</span></div><div class="live-facts">Последний результат: <b id="lastFact">—</b><span id="lastAt">—</span></div><button class="btn" id="refresh">Обновить</button></div>
-<div class="audio-controls" aria-label="Настройки аудио"><button type="button" class="audio-btn" id="soundToggle" aria-pressed="false">🔇 Звук: ВЫКЛ</button><button type="button" class="audio-btn" id="musicToggle" aria-pressed="false">♫ Музыка: ВЫКЛ</button><button type="button" class="audio-btn radio-btn" id="radioToggle" aria-pressed="false">📻 Рэп-радио: ВЫКЛ</button><audio id="radioPlayer" preload="none" playsinline hidden></audio><small id="audioHint" role="status"></small></div><section class="analysis-panel" aria-label="Анализ исторических коэффициентов">
+<div class="audio-controls" aria-label="Настройки аудио"><button type="button" class="audio-btn" id="soundToggle" aria-pressed="false">🔇 Звук: ВЫКЛ</button><button type="button" class="audio-btn" id="musicToggle" aria-pressed="false">♫ Музыка: ВЫКЛ</button><button type="button" class="audio-btn radio-btn" id="radioToggle" aria-pressed="false">📻 Рэп-радио: ВЫКЛ</button><audio id="radioPlayer" preload="none" playsinline hidden></audio><small id="audioHint" role="status"></small></div></div><section class="analysis-panel" aria-label="Анализ исторических коэффициентов">
 <div class="panel-head"><h2>⚡ Miguel IA V2.2</h2><span class="small">ЭКСПЕРИМЕНТАЛЬНАЯ ОЦЕНКА</span></div>
 <div class="stats"><div class="stat"><b id="sample">—</b><small>Вся история</small></div><div class="stat"><b id="rate">—</b><small>Раундов / час</small></div><div class="stat"><b id="p10">—</b><small>Частота 10x+</small></div></div>
 <details class="gp-appearance" id="gpAppearance"><summary>⚙ Настройки оформления</summary><div class="gp-appearance-grid">
@@ -960,7 +985,7 @@ body[data-gp-ring="eclipse"] .gp-ring-double{display:block;stroke:#9c7135;stroke
 <label>Персонаж<select id="gpMascot"><option value="original">Оригинальный</option><option value="m1">1 · Lucky Classic</option><option value="m2">2 · Cyber Pilot</option><option value="m3">3 · Street Racer</option><option value="m4">4 · Gold Astronaut</option></select></label>
 <label>Цветовая тема<select id="gpTheme" aria-label="Оформление"><option value="orbit">🔥 Orbit</option><option value="aurora">💜 Aurora</option><option value="gold">🟡 Gold</option></select></label>
 <label class="gp-vivid-row"><span>AMOLED Vivid · яркие цвета</span><input type="checkbox" id="gpVivid"></label>
-<button class="gp-settings-reset" type="button" id="gpResetAppearance">Сбросить оформление</button><small>Vivid меняет насыщенность и яркость графики сайта, не настройки телефона.</small>
+<label class="gp-pc-row"><span>🖥 Версия для ПК</span><input type="checkbox" id="gpPCMode"></label><button class="gp-settings-reset" type="button" id="gpResetAppearance">Сбросить оформление</button><small>Vivid меняет насыщенность и яркость графики сайта, не настройки телефона.</small>
 </div></details>
 <div class="target gp-orbit-card" id="target">
 <svg class="gp-card-edge" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="996" height="996" rx="42" pathLength="100" class="gp-card-edge-base"/><rect x="2" y="2" width="996" height="996" rx="42" pathLength="100" class="gp-card-edge-run"/></svg>
@@ -989,7 +1014,7 @@ body[data-gp-ring="eclipse"] .gp-ring-double{display:block;stroke:#9c7135;stroke
 </details></section>
 
 
-<section class="analysis-panel advanced-panel" aria-label="Автоматические окна по наблюдениям">
+</div><div class="gp-pc-panels"><section class="analysis-panel advanced-panel" aria-label="Автоматические окна по наблюдениям">
 <div class="panel-head"><h2>🤖 Автоматические окна</h2><span class="small">РАСЧЁТНАЯ МОДЕЛЬ 69%</span></div>
 <p class="adv-caption">5x+, 10x+, 100x+. Окно рассчитывается по исторической частоте при допущении независимых раундов. Это не подтверждённый прогноз будущей игры.</p>
 <div id="autoWindows" class="adv-grid"><div class="adv-card"><b>5x+</b><small>Ожидание архива…</small></div><div class="adv-card"><b>10x+</b><small>Ожидание архива…</small></div><div class="adv-card"><b>100x+</b><small>Ожидание архива…</small></div></div>
@@ -1034,7 +1059,7 @@ body[data-gp-ring="eclipse"] .gp-ring-double{display:block;stroke:#9c7135;stroke
 <details class="adv-details"><summary>Минуты часа (10x+)</summary><div id="advMinute" class="adv-list"></div></details>
 <details class="adv-details"><summary>Коэффициенты от 10 000x <span id="advHugeCount"></span></summary><div id="advHuge" class="adv-chips"></div></details>
 </section>
-<dialog id="archiveDialog" class="history-modal" aria-labelledby="archiveTitle"><div class="history-head"><div><h2 id="archiveTitle">История Lucky Jet <span id="archiveCount" style="font-size:11px;color:#ad9ccc;font-weight:650"></span></h2><div class="history-sub stale" id="archiveStatus"><i></i><span id="archiveStatusText">Подключение…</span></div></div><button type="button" class="history-close" id="archiveClose" aria-label="Закрыть историю">×</button></div><div class="archive-list" id="archiveScroll"><div class="archive-grid" id="archiveGrid"></div><div class="archive-empty" id="archiveEmpty">Загрузка истории…</div></div></dialog>
+</div><dialog id="archiveDialog" class="history-modal" aria-labelledby="archiveTitle"><div class="history-head"><div><h2 id="archiveTitle">История Lucky Jet <span id="archiveCount" style="font-size:11px;color:#ad9ccc;font-weight:650"></span></h2><div class="history-sub stale" id="archiveStatus"><i></i><span id="archiveStatusText">Подключение…</span></div></div><button type="button" class="history-close" id="archiveClose" aria-label="Закрыть историю">×</button></div><div class="archive-list" id="archiveScroll"><div class="archive-grid" id="archiveGrid"></div><div class="archive-empty" id="archiveEmpty">Загрузка истории…</div></div></dialog>
 </main>
 <script>
 (function(){
@@ -1567,4 +1592,21 @@ $('refresh').addEventListener('click',()=>poll(true));document.addEventListener(
  apply();
 })();
 </script>
-</body></html>
+<script>/* V32 desktop display preference, independent of models. */
+(()=>{
+ const key='gp.flight.pc.v32',checkbox=document.getElementById('gpPCMode'),quick=document.getElementById('gpPCQuick'),viewport=document.querySelector('meta[name="viewport"]');
+ function apply(on){
+   const current=document.documentElement.dataset.gpLayout==='pc';
+   checkbox.checked=on;
+   document.documentElement.dataset.gpLayout=on?'pc':'mobile';
+   const content=on?'width=1200,viewport-fit=cover':'width=device-width,initial-scale=1,viewport-fit=cover';
+   if(viewport.content!==content)viewport.content=content;
+   try{localStorage.setItem(key,on?'on':'off')}catch{}
+   if(current!==on)requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+ }
+ checkbox.addEventListener('change',()=>apply(checkbox.checked));
+ quick.addEventListener('click',()=>{apply(false);window.scrollTo(0,0)});
+ document.getElementById('gpResetAppearance').addEventListener('click',()=>apply(false));
+ apply(document.documentElement.dataset.gpLayout==='pc');
+})();
+</script></body></html>
