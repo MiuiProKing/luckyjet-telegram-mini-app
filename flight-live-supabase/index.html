@@ -147,6 +147,15 @@ header{position:relative;background:linear-gradient(105deg,#2d1836,#522a25,#4123
 @media(hover:hover) and (pointer:fine){.stat:hover,.adv-card:hover{border-color:#ffad64;box-shadow:0 0 15px #ff91462d}.audio-btn:hover,.btn:hover{border-color:#ffb579}}
 @media(max-width:520px){.gp-edge-comet{stroke-width:2.6;filter:drop-shadow(0 0 4px #ff944e)}.gp-edge-echo{stroke-width:1.7;filter:drop-shadow(0 0 3px #d67af9)}.gp-ember:nth-child(n+6){display:none}}
 @media(prefers-reduced-motion:reduce){body,header,.brand,.gp-solar-sky::before,.gp-solar-sky::after,.gp-ember,#curveLine stop,#gpEdgePaint stop,.gp-edge-comet,.gp-edge-echo{animation:none!important}.gp-ember{display:none}}
+
+/* Compact Miguel result journal: wraps naturally inside the iPhone WebView. */
+#migJournal{overflow-x:hidden;max-height:360px;padding-right:2px;white-space:normal}
+#migJournal .mig-result-item{font-size:13px;line-height:1.6;white-space:normal;overflow-wrap:anywhere;margin:0;padding:9px 2px;border-bottom:1px solid #ad80562b;color:#f7edf3}
+#migJournal .mig-result-item:last-child{border-bottom:none}
+#migJournal .late,.resultline.late{color:#ffd391}
+#migJournal .unknown{color:#bfb0c2}
+#result{overflow-wrap:anywhere;white-space:normal;line-height:1.55}
+@media(max-width:520px){#migJournal .mig-result-item{font-size:13px;line-height:1.55}}
 </style>
 </head>
 <body>
@@ -181,8 +190,8 @@ header{position:relative;background:linear-gradient(105deg,#2d1836,#522a25,#4123
 <dl id="migBasis" class="mig-basis" hidden></dl><div id="result" class="resultline">Ожидание истории.</div>
 <details class="adv-details"><summary>Журнал проверки Miguel</summary>
 <p id="migJournalSummary" class="adv-caption">Пока нет проверенных сигналов.</p>
-<div id="migJournal" class="adv-scroll"></div>
-<p class="adv-caption">До 120 последних проверок в этом браузере. Первый завершённый раунд после окна учитывается отдельно; неполные данные исключаются из доли попаданий.</p>
+<div id="migJournal" class="adv-list adv-history mig-result-list"></div>
+<p class="adv-caption">До 120 проверок в этом браузере. Результаты после окна отмечаются отдельно. Число раундов не показывается при неполной истории.</p>
 </details></section>
 
 
@@ -535,6 +544,45 @@ function selectOutcome(p,data,now,isFresh) {
   if(!inside.length)return {status:'unknown',row:peakRow,peak};
   return {status:'miss',row:peakRow,peak};
 }
+
+function measureMiguelWindow(signal,result,records){
+  if(!signal||!result||!['hit','hit_late','miss'].includes(result.status))return null;
+  const start=signal.startAt,end=signal.endAt,cutoff=result.status==='miss'?end:result.eventAt;
+  if(!Number.isFinite(start)||!Number.isFinite(end)||!Number.isFinite(cutoff)||cutoff<start)return null;
+  const uniq=new Map();
+  for(const r of records||[]){if(r?.id!=null&&Number.isFinite(r.t)&&Number.isFinite(r.coefficient)&&r.coefficient>=1)uniq.set(String(r.id),r);}
+  const sorted=[...uniq.values()].sort((a,b)=>a.t-b.t||String(a.id).localeCompare(String(b.id)));
+  const before=sorted.filter(r=>r.t<=start).at(-1);
+  if(!before||start-before.t>signal.maxGapMs)return null;
+  let eligible=sorted.filter(r=>r.t>=start&&r.t<=cutoff);
+  if(!eligible.length)return null;
+  if(result.status!=='miss'){
+    const hitIndex=eligible.findIndex(r=>r.t===cutoff&&Number.isFinite(result.actual)&&Math.abs(r.coefficient-result.actual)<1e-6);
+    if(hitIndex<0)return null;
+    eligible=eligible.slice(0,hitIndex+1);
+  }
+  let prev=before.t;
+  for(const r of eligible){
+    const allowed=result.status==='hit_late'&&r.t>end?180000:signal.maxGapMs;
+    if(r.t-prev>allowed)return null;
+    prev=r.t;
+  }
+  if(result.status==='miss'){
+    const after=sorted.find(r=>r.t>end);
+    if(!after||after.t-prev>180000)return null;
+  }
+  return {observed:eligible.length,checkEnd:cutoff};
+}
+function migRoundsWord(n){const mod=n%100;return mod>=11&&mod<=14?'раундов':n%10===1?'раунд':n%10>=2&&n%10<=4?'раунда':'раундов';}
+function formatMiguelResult(signal,result){
+  const status={hit:'✅ Достигнут',miss:'❌ Не достигнут',hit_late:'🕒 После окна',unknown:'⚠️ Нет данных'}[result.status]||'⚠️ Нет данных';
+  const end=result.status==='hit'||result.status==='hit_late'?result.eventAt:signal.endAt;
+  const count=Number.isSafeInteger(result.observed)&&result.observed>=0?(' · '+result.observed+' '+migRoundsWord(result.observed)):'';
+  const coef=result.status==='miss'?result.peak:result.actual;
+  const fact=result.status!=='unknown'&&Number.isFinite(coef)?' · '+(result.status==='miss'?'макс. ':'')+num(coef)+'x':'';
+  return status+' · GROSSE · '+num(signal.level)+'x+ · '+fmt(signal.startAt)+' → '+fmt(end)+count+fact;
+}
+
 let migVerifying=false,migCheckAnchor='';
 async function evaluatePred(now = Date.now()) {
   const signal=pred,anchor=latest;
@@ -553,6 +601,8 @@ async function evaluatePred(now = Date.now()) {
       :st==='miss'?'GROSSE · цель '+num(target)+'× не достигнута, максимум '+num(peak)+'×'
       :'GROSSE · недостаточно данных для проверки окна';
     prevResult={status:st,resolvedAt:Date.now(),anchor:signal.anchor,target,actual:row?.coefficient??null,peak,eventAt:row?.t??null,text:message};
+    const measured=measureMiguelWindow(signal,prevResult,records);if(measured)Object.assign(prevResult,measured);
+    prevResult.text=formatMiguelResult(signal,prevResult);
     migJournal=[{signal,result:prevResult},...migJournal].slice(0,MIG_JOURNAL_LIMIT);
     pred=null;cooldown=Date.now()+40000;save();renderMiguelJournal();
   }catch(e){ /* retries on next poll, never label a failed query as a miss */ }
@@ -630,29 +680,19 @@ function renderMiguelJournal() {
   const container = $('migJournal');
   container.replaceChildren();
   if (!migJournal.length) return;
-  const table = document.createElement('table');
-  table.className = 'adv-table mig-journal';
-  const heading = table.createTHead().insertRow();
-  for (const label of ['Раунд / время','Окно (Киев)','Цель','Аналоги / история','Итог']) {
-    const th = document.createElement('th');
-    th.scope = 'col';
-    th.textContent = label;
-    heading.append(th);
-  }
-  const body = table.createTBody();
+  let persisted=false;
   for (const {signal,result} of migJournal) {
-    const rate = value => Number.isFinite(value) ? `${advFmt(value,1)}%` : '—';
-    const coefficient = result.status === 'miss' ? result.peak : result.actual;
-    const actual = result.status !== 'unknown' && coefficient !== null ? ` · ${num(coefficient)}×` : '';
-    const record = body.insertRow();
-    for (const value of [
-      `${signal.anchor} · ${migDate.format(signal.publishedAt)} ${fmt(signal.publishedAt)}`,
-      `${fmt(signal.startAt)}–${fmt(signal.endAt)}`, `${num(signal.level)}×`,
-      `${rate(signal.modes[1].p)} / ${rate(signal.modes[1].baseline)}`,
-      MIG_STATUS[result.status] + actual + (actual && result.eventAt !== null ? ` · ${fmt(result.eventAt)}` : ''),
-    ]) record.insertCell().textContent = value;
+    if(!Number.isSafeInteger(result.observed)){
+      const measured=measureMiguelWindow(signal,result,rows);
+      if(measured){Object.assign(result,measured);persisted=true;}
+    }
+    const record=document.createElement('p');
+    record.className='mig-result-item '+({hit:'ok',miss:'miss',hit_late:'late',unknown:'unknown'}[result.status]||'unknown');
+    record.textContent=formatMiguelResult(signal,result);
+    record.title=migDate.format(signal.publishedAt);
+    container.append(record);
   }
-  container.append(table);
+  if(persisted)save();
 }
 function showWindowAlert(p,now,isFresh){return Boolean(isFresh&&p&&now>=p.startAt&&now<p.endAt)}
 function outcomeAlert(p,r,now){
@@ -661,12 +701,12 @@ function outcomeAlert(p,r,now){
  return ['miss','unknown'].includes(r.status)?r.status:'';
 }
 function renderPrediction(now){
- const alert=$('predWindowAlert'),out=outcomeAlert(pred,prevResult,now),hitAlert=out==='hit'||out==='hit_late',waitingAlert=Boolean(pred&&now>=pred.endAt),visible=Boolean(out||waitingAlert||showWindowAlert(pred,now,fresh(now)));
- if(alert.hidden===visible)alert.hidden=!visible;alert.classList.toggle('hit',hitAlert);alert.classList.toggle('miss',out==='miss');alert.classList.toggle('await-result',waitingAlert||out==='unknown');
- const label=out==='hit'?'✅ В ОКНЕ':out==='hit_late'?'✅ ЦЕЛЬ ДОСТИГНУТА':out==='miss'?'❌ НЕ ДОСТИГНУТА':out==='unknown'?'⚠️ НЕТ ПОДТВЕРЖДЕНИЯ':waitingAlert?'⏳ ЖДЁМ РЕЗУЛЬТАТ':'⚡ ОКНО НАБЛЮДЕНИЯ';
+ const alert=$('predWindowAlert'),out=outcomeAlert(pred,prevResult,now),hitAlert=out==='hit',waitingAlert=Boolean(pred&&now>=pred.endAt),visible=Boolean(out||waitingAlert||showWindowAlert(pred,now,fresh(now)));
+ if(alert.hidden===visible)alert.hidden=!visible;alert.classList.toggle('hit',hitAlert);alert.classList.toggle('miss',out==='miss');alert.classList.toggle('await-result',waitingAlert||out==='unknown'||out==='hit_late');
+ const label=out==='hit'?'✅ В ОКНЕ':out==='hit_late'?'🕒 ПОСЛЕ ОКНА':out==='miss'?'❌ НЕ ДОСТИГНУТА':out==='unknown'?'⚠️ НЕТ ПОДТВЕРЖДЕНИЯ':waitingAlert?'⏳ ЖДЁМ РЕЗУЛЬТАТ':'⚡ ОКНО НАБЛЮДЕНИЯ';
  const detail=hitAlert||out==='hit_late'?'Цель '+num(prevResult.target)+'x · результат '+num(prevResult.actual)+'x'+(out==='hit_late'?' · первый результат после окна':''):out==='miss'?'Цель '+num(prevResult.target)+'x · максимум '+num(prevResult.peak??prevResult.actual)+'x':out==='unknown'?'Недостаточно данных для проверки':waitingAlert?'Ожидание завершённого раунда':'Расчётное окно открыто';
  if(alert.firstElementChild.textContent!==label)alert.firstElementChild.textContent=label;if(alert.lastElementChild.textContent!==detail)alert.lastElementChild.textContent=detail;
- const result=$('result');result.className='resultline'+(!pred&&['hit','hit_late'].includes(prevResult?.status)?' hit':!pred&&prevResult?.status==='miss'?' miss':'');result.textContent=pred?'Автопроверка активна · ждём фактические раунды.':prevResult?.text||'Автопроверка GROSSE по завершённым раундам.';
+ const result=$('result');result.className='resultline'+(!pred&&prevResult?.status==='hit'?' hit':!pred&&prevResult?.status==='miss'?' miss':!pred&&prevResult?.status==='hit_late'?' late':'');result.textContent=pred?'Автопроверка активна · ждём фактические раунды.':migJournal[0]?formatMiguelResult(migJournal[0].signal,migJournal[0].result):'Автопроверка GROSSE по завершённым раундам.';
  if(pred){const left=Math.max(0,Math.ceil((pred.endAt-now)/1000));$('targetX').textContent=num(pred.level)+'x';$('window').textContent=fmt(pred.startAt)+' → '+fmt(pred.endAt);$('chance').textContent=left===0?'Ожидаем фактический результат':'Окно наблюдения · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('reason').textContent=!fresh(now)?'Ожидание свежих данных':left===0?'Окно закончилось · ждём первый результат':'Не подтверждён · '+pred.ordinary+' обычных / '+pred.contexts+' контекстов';$('predProgress').style.width=Math.min(100,Math.max(0,100*(now-pred.publishedAt)/(pred.endAt-pred.publishedAt)))+'%';}
  else{$('targetX').textContent='—';$('window').textContent=model?'Анализ нового окна':fullArchiveState==='loading'?'Загрузка всей истории':fullArchiveState==='error'?'Архив не загружен':'Недостаточно истории';$('chance').textContent=model?'Ожидание нового завершённого раунда':fullArchiveState==='loading'?'Загружено '+fullArchiveCount.toLocaleString('ru-RU')+' раундов…':fullArchiveState==='error'?'Повтор при обновлении данных':'Нужно больше истории';$('reason').textContent=now<cooldown?'Следующий расчёт через '+Math.ceil((cooldown-now)/1000)+' с':'';$('predProgress').style.width='0%';}
  const signal = pred || migJournal[0]?.signal;
@@ -675,7 +715,7 @@ function renderPrediction(now){
 }
 function normalized(raw){return raw.map(r=>({id:String(r.id),coefficient:Number(r.coefficient),t:time(r.round_timestamp),round_timestamp:r.round_timestamp,origin:'live'})).filter(r=>r.id&&r.id!=='undefined'&&Number.isFinite(r.coefficient)&&r.coefficient>=1&&Number.isFinite(r.t)&&r.t<=Date.now()+5000);}
 async function query({limit=1000,offset=0,since=null}={}){const u=new URL(CONFIG.url+'/rest/v1/'+CONFIG.table);u.searchParams.set('select','id,coefficient,round_timestamp');u.searchParams.set('origin','eq.live');u.searchParams.set('completed','eq.true');u.searchParams.set('estimated','eq.false');u.searchParams.set('round_timestamp',since?'gte.'+new Date(since).toISOString():'not.is.null');u.searchParams.set('order','round_timestamp.desc,id.desc');u.searchParams.set('limit',String(limit));if(offset)u.searchParams.set('offset',String(offset));const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),8000);try{const res=await fetch(u,{headers:{apikey:CONFIG.key,Accept:'application/json'},cache:'no-store',signal:ctl.signal});if(!res.ok)throw new Error('Supabase HTTP '+res.status);const j=await res.json();if(!Array.isArray(j))throw new Error('Неверный ответ базы');return normalized(j);}finally{clearTimeout(timeout)}}
-function merge(incoming,initial=false){const old=latest;const map=new Map(rows.map(r=>[r.id,r]));for(const r of incoming)map.set(r.id,r);rows=[...map.values()].sort((a,b)=>b.t-a.t||b.id.localeCompare(a.id)).slice(0,3000);latest=rows[0]||null;if(!latest)return;const updated=!old||latest.id!==old.id&&latest.t>=old.t;if(initial||!old){launch=latest.t+CONFIG.wait;setPhase(Date.now()<launch?'waiting':'flight');renderHistory();updateModel();maybePredict();}else if(updated){official(latest);renderHistory();updateModel();evaluatePred();maybePredict();}else if(pred)evaluatePred();}
+function merge(incoming,initial=false){const old=latest;const map=new Map(rows.map(r=>[r.id,r]));for(const r of incoming)map.set(r.id,r);rows=[...map.values()].sort((a,b)=>b.t-a.t||b.id.localeCompare(a.id)).slice(0,3000);latest=rows[0]||null;if(!latest)return;const updated=!old||latest.id!==old.id&&latest.t>=old.t;if(initial||!old){launch=latest.t+CONFIG.wait;setPhase(Date.now()<launch?'waiting':'flight');renderHistory();renderMiguelJournal();updateModel();maybePredict();}else if(updated){official(latest);renderHistory();updateModel();evaluatePred();maybePredict();}else if(pred)evaluatePred();}
 async function poll(force=false){if(inflight)return;if(document.hidden&&!force){schedule();return;}inflight=true;try{let incoming;if(!rows.length){const a=await query({limit:1000}),b=a.length===1000?await query({limit:1000,offset:1000}):[];incoming=[...a,...b];}else incoming=await query({limit:300,since:latest.t-1});connected=true;lastSuccess=Date.now();err='';merge(incoming,!rows.length);if(!latest){connected=false;err='Нет завершённых раундов'};if(pred)evaluatePred();if(!pred)maybePredict();}catch(e){connected=false;err=e.name==='AbortError'?'Тайм-аут соединения':String(e.message||'Ошибка подключения').slice(0,80);}finally{inflight=false;schedule();}}
 function schedule(){clearTimeout(pollTimer);pollTimer=setTimeout(poll,connected?CONFIG.refresh:10000);}
 
