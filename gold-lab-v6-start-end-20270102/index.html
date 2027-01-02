@@ -75,4 +75,5 @@ $("historySummary").textContent="История результатов · "+b.do
 $("storageNotice").textContent=storageError?"Хранилище браузера недоступно или заполнено; новые результаты могут не сохраниться.":"Результаты сохраняются на этом устройстве. При очистке данных браузера они удаляются.";
 }
 if(typeof document!=="undefined"){document.querySelectorAll(".selector button").forEach(el=>el.addEventListener("click",()=>{mode=+el.dataset.n;persist();render()}));render();load();setInterval(()=>{if(!document.hidden)load()},30000);setInterval(()=>{if(!document.hidden)render()},1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();load()}})}
-</script></body></html>
+</script><script src="live-coefficients.js?v=20261014-supabase-1"></script>
+</body></html>
