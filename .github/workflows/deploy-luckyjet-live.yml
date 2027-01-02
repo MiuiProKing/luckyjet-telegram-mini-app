@@ -9,6 +9,7 @@ on:
       - 'pro-luckyjet-app.js'
       - 'pro-luckyjet-engine.js'
       - 'luckyjet-live/**'
+      - 'gold-lab-v6-start-end-20270102/**'
       - '.github/workflows/deploy-luckyjet-live.yml'
 
 permissions:
