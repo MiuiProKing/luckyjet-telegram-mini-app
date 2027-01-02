@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const key="god-v3-window-journal-"+(document.body.dataset.mode||"science");
-const api="https://stzrirukuxcyalrsstxx.supabase.co/rest/v1/luckyjet_rounds?select=id,coefficient,round_timestamp&order=round_timestamp.desc&limit=80";
+const api="https://stzrirukuxcyalrsstxx.supabase.co/rest/v1/luckyjet_round_timing_v1?select=id,coefficient,round_timestamp,start_server_event_at,round_end_at&order=round_timestamp.desc&limit=80";
 const token="sb_publishable_ZhoUzbPBM33K3qoL-HY20Q_oVU4ebc7";
 let rounds=[],tab="checks",loading=false;
 const css=document.createElement("style");css.textContent=`
@@ -32,7 +32,7 @@ $("v3AuditChecks").classList.toggle("active",tab==="checks");$("v3AuditRounds").
 const j=journal();
 $("v3AuditCount").textContent=tab==="checks"?"Сохранённых прогнозных окон: "+j.length:"Последние фактические раунды из Supabase: "+rounds.length;
 if(tab==="checks"){$("v3AuditContent").innerHTML=checks()||'<div class="entry">Пока нет сохранённых прогнозных окон. Для результата «ЗАШЛО / НЕ ЗАШЛО» сигнал должен быть записан до начала проверки. Открой «Коэффициенты», чтобы увидеть реальные выпавшие X.</div>';return}
-$("v3AuditContent").innerHTML=rounds.length?rounds.map(r=>'<div class="entry"><div class="row"><b>ВЫПАЛО</b><b class="x">'+fmt(r.coefficient)+'</b></div><small>'+when(r.round_timestamp)+'</small></div>').join(""):'<div class="entry">'+(loading?"Загружаем реальные коэффициенты…":"Нет данных. Проверь подключение к Supabase.")+'</div>'
+$("v3AuditContent").innerHTML=rounds.length?rounds.map(r=>'<div class="entry"><div class="row"><b>ВЫПАЛО</b><b class="x">'+fmt(r.coefficient)+'</b></div><small>'+(r.start_server_event_at?'Старт '+when(r.start_server_event_at)+' · ':'Старт — · ')+'Конец '+when(r.round_timestamp)+'</small></div>').join(""):'<div class="entry">'+(loading?"Загружаем реальные коэффициенты…":"Нет данных. Проверь подключение к Supabase.")+'</div>'
 }
 async function fetchRounds(){if(loading)return;loading=true;render();try{const r=await fetch(api,{headers:{apikey:token,Accept:"application/json"},cache:"no-store"});if(!r.ok)throw Error("Supabase HTTP "+r.status);const d=await r.json();rounds=Array.isArray(d)?d:[];rounds.sort((a,b)=>Date.parse(b.round_timestamp)-Date.parse(a.round_timestamp));}catch(e){$("v3AuditCount").textContent="Ошибка загрузки: "+e.message}finally{loading=false;render()}}
 function open(){el.classList.add("open");document.body.style.overflow="hidden";tab="checks";render();fetchRounds()}

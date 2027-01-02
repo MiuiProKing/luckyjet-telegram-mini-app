@@ -15,9 +15,11 @@
   }
   function row(value) {
     const coefficient = Number(value.coefficient), timestamp = Date.parse(value.round_timestamp);
+    const start = Date.parse(value.start_server_event_at), startedAt = Number.isFinite(start) && start <= timestamp && value.estimated !== true ? value.start_server_event_at : null;
     if (!value.id || !Number.isFinite(coefficient) || coefficient < 1 || !Number.isFinite(timestamp)) return null;
     return {...value, id: String(value.id), coefficient, topCoefficient: coefficient, coef: coefficient,
       timestamp, ts: timestamp, time: value.round_timestamp, createdAt: value.round_timestamp,
+      start_server_event_at: startedAt, round_end_at: value.round_end_at ?? value.round_timestamp, startedAt, endedAt: value.round_timestamp,
       finalValues: [coefficient], estimated: value.estimated === true};
   }
   function paint() {
@@ -30,7 +32,7 @@
     }
     const live = status?.source_connected === true && status?.fresh === true;
     el.dataset.connected = String(live); el.dataset.roundId = newest?.id || '';
-    el.textContent = live ? 'Supabase LIVE · без ПК' + (newest ? ' · ' + newest.coefficient.toFixed(2) + '× · ' + new Intl.DateTimeFormat('ru-RU', {timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new NativeDate(newest.timestamp)) + ' Киев' : '') : 'Supabase · источник сейчас недоступен';
+    el.textContent = live ? 'Supabase LIVE · без ПК' + (newest ? ' · ' + newest.coefficient.toFixed(2) + '× · ' + new Intl.DateTimeFormat('ru-RU', {timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new NativeDate(newest.timestamp)) + ' Киев' + (newest.startedAt ? ' · старт ' + new Intl.DateTimeFormat('ru-RU', {timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new NativeDate(newest.startedAt)) : ' · старт —') : '') : 'Supabase · источник сейчас недоступен';
     el.style.color = live ? '#a7f3d0' : '#fbbf24';
   }
   async function request(path, extra = {}) {
@@ -64,7 +66,7 @@
     if (saved && NativeDate.now() - saved.at < ttl) return {...saved.value, cloudStatus};
     if (flights.has(key)) return flights.get(key);
     const flight = (async () => {
-      const response = await request('luckyjet_classic_history?select=id,coefficient,round_timestamp,estimated,source_seq,feed_order,origin&order=feed_order.desc&limit=' + count + '&offset=' + start, {Prefer:'count=exact'});
+      const response = await request('luckyjet_classic_history?select=id,coefficient,round_timestamp,estimated,source_seq,feed_order,origin,start_server_event_at,round_end_at&order=feed_order.desc&limit=' + count + '&offset=' + start, {Prefer:'count=exact'});
       const raw = await response.json(); if (!Array.isArray(raw)) throw Error('SUPABASE_INVALID_HISTORY');
       const rows = raw.map(row).filter(Boolean), total = Number((response.headers.get('content-range') || '').split('/')[1]);
       const value = {ok:true, rows, history:rows, rounds:rows, total:Number.isFinite(total) ? total : rows.length, cloudStatus, sourceConnected:!!cloudStatus.source_connected, source:'Supabase cloud collector'};
@@ -104,6 +106,28 @@
       promise.then(resolve,reject).finally(() => signal.removeEventListener('abort',aborted));
     });
   }
+  const timingPending = new Map();
+  function enrichTiming(added) {
+    if (added.startedAt || timingPending.has(added.id)) return;
+    const params = new URLSearchParams({select:'id,start_server_event_at,round_end_at',id:'eq.'+added.id,limit:'1'});
+    const task = (async () => {
+      try {
+        const response = await nativeFetch(config.url+'/rest/v1/luckyjet_round_timing_v1?'+params,{headers,cache:'no-store',signal:AbortSignal.timeout(1800)});
+        if (!response.ok) return;
+        const [timing] = await response.json();
+        if (!timing || timing.id !== added.id) return;
+        const enriched = row({...added,...timing});
+        if (!enriched?.startedAt) return;
+        for (const entry of cache.values()) {
+          const rows=entry.value.rows.map(r=>r.id===enriched.id?enriched:r);
+          entry.value={...entry.value,rows,history:rows,rounds:rows};
+        }
+        if (newest?.id===enriched.id) {newest=enriched;paint();}
+        window.dispatchEvent(new CustomEvent('luckyjetSupabaseTiming',{detail:enriched}));
+      } catch {} finally {timingPending.delete(added.id);}
+    })();
+    timingPending.set(added.id,task);
+  }
   function connect() {
     if (typeof WebSocket === 'undefined' || socket && socket.readyState < 2) return;
     socket = new WebSocket(config.url.replace('https:','wss:') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(config.anonKey) + '&vsn=1.0.0');
@@ -118,6 +142,8 @@
       const record = frame.payload?.data?.record;
       if (frame.event === 'postgres_changes' && record?.origin === 'live' && record?.collection_backend === 'cloud') {
         const added = row(record); if (!added) return;
+        // Realtime physical rows lack sidecar timing; hydrate independently without blocking coefficients.
+        enrichTiming(added);
         for (const [key,entry] of cache) {
           if (entry.offset) { cache.delete(key); continue; }
           if (entry.value.rows.some(r => r.id === added.id)) continue;

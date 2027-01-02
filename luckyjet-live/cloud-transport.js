@@ -5,7 +5,7 @@ window.ClassicCloud=(()=>{
  const headers={apikey:key,Authorization:'Bearer '+key,Accept:'application/json'};
  let latestStatus=null,statusAt=0,joined=false,socket=null,callback=null,onReady=null,retry=1000,retryTimer=null,heartbeat=null,ref=0;
  // Realtime emits the physical table row, without the view's feed_order column.
- const convert=row=>({id:row.id,coefficient:Number(row.coefficient),topCoefficient:Number(row.coefficient),timestamp:row.round_timestamp?Date.parse(row.round_timestamp):null,round_timestamp:row.round_timestamp,estimated:row.estimated,source_seq:Number(row.source_seq),feed_order:Number(row.feed_order??(1e12+Number(row.source_seq))),origin:row.origin});
+ const convert=row=>({id:row.id,coefficient:Number(row.coefficient),topCoefficient:Number(row.coefficient),timestamp:row.round_timestamp?Date.parse(row.round_timestamp):null,round_timestamp:row.round_timestamp,start_server_event_at:row.start_server_event_at??null,round_end_at:row.round_end_at??row.round_timestamp,estimated:row.estimated,source_seq:Number(row.source_seq),feed_order:Number(row.feed_order??(1e12+Number(row.source_seq))),origin:row.origin});
  async function getStatus(force=false){
   if(!force&&latestStatus&&Date.now()-statusAt<10000)return latestStatus;
   const response=await fetch(base+'/rest/v1/rpc/luckyjet_cloud_status',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(10000)});
@@ -17,7 +17,7 @@ window.ClassicCloud=(()=>{
  async function page(limit,offset=0){
   // Archive remains available during a source outage; a failed source must not count as LIVE.
   const status=await getStatus();
-  const response=await fetch(base+'/rest/v1/luckyjet_classic_history?select=id,coefficient,round_timestamp,estimated,source_seq,origin,feed_order&order=feed_order.desc&limit='+Math.min(1000,limit)+'&offset='+offset,{headers:{...headers,Prefer:'count=exact'},cache:'no-store',signal:AbortSignal.timeout(10000)});
+  const response=await fetch(base+'/rest/v1/luckyjet_classic_history?select=id,coefficient,round_timestamp,estimated,source_seq,origin,feed_order,start_server_event_at,round_end_at&order=feed_order.desc&limit='+Math.min(1000,limit)+'&offset='+offset,{headers:{...headers,Prefer:'count=exact'},cache:'no-store',signal:AbortSignal.timeout(10000)});
   if(!response.ok){const error=Error('SUPABASE_HTTP_'+response.status);error.status=response.status;throw error;}
   const rows=await response.json(),range=response.headers.get('content-range')||'';
   return {rows:rows.map(convert),total:Number(range.split('/')[1])||rows.length,sourceConnected:!!status.source_connected,cloudStatus:status};
@@ -35,7 +35,7 @@ window.ClassicCloud=(()=>{
     joined=frame.payload?.status==='ok';if(joined){retry=1000;getStatus(true).catch(()=>{});onReady?.();}else socket.close();
    }
    if(frame.event==='postgres_changes'){
-    const data=frame.payload?.data;if(data?.type==='INSERT'&&data.record?.origin==='live'&&data.record?.collection_backend==='cloud'){statusAt=0;callback?.(convert(data.record));}
+    const data=frame.payload?.data;if(data?.type==='INSERT'&&data.record?.origin==='live'&&data.record?.collection_backend==='cloud'){statusAt=0;const round=convert(data.record);callback?.(round);fetch(base+'/rest/v1/luckyjet_round_timing_v1?select=id,start_server_event_at,round_end_at&id=eq.'+encodeURIComponent(round.id)+'&limit=1',{headers,cache:'no-store',signal:AbortSignal.timeout(1800)}).then(r=>r.ok?r.json():[]).then(([timing])=>{if(timing?.id===round.id&&timing.start_server_event_at){Object.assign(round,timing);window.dispatchEvent?.(new CustomEvent('luckyjetSupabaseTiming',{detail:round}));}}).catch(()=>{});}
    }
    if(frame.event==='system'&&frame.payload?.status==='error')socket.close();
   };

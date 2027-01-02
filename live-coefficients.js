@@ -129,16 +129,20 @@
       const last = h[h.length - 1];
 
       if (!last || (key && last.key !== key) || (!key && Number(last.coef) !== Number(coef))) {
-        h.push({ key, coef: Number(coef), ts: cloud ? Date.parse(keyRow.round_timestamp) : Date.now(), game: rocket ? 'rocket-queen' : 'lucky-jet' });
+        h.push({ key, coef: Number(coef), ts: cloud ? Date.parse(keyRow.round_timestamp) : Date.now(), ...(cloud ? {start_server_event_at:keyRow.start_server_event_at??null,round_end_at:keyRow.round_end_at??keyRow.round_timestamp} : {}), game: rocket ? 'rocket-queen' : 'lucky-jet' });
         historyWrite(h);
       }
 
+      if (cloud && last?.key===key && keyRow.start_server_event_at && !last.start_server_event_at) {
+        last.start_server_event_at=keyRow.start_server_event_at;last.round_end_at=keyRow.round_end_at??keyRow.round_timestamp;historyWrite(h);
+      }
       updateUI(coef);
       window.dispatchEvent(new CustomEvent('liveCoefficient', {
         detail: {
           game: rocket ? 'rocket-queen' : 'lucky-jet',
           coef: Number(coef),
           payload,
+          ...(cloud ? {start_server_event_at:keyRow.start_server_event_at??null,round_end_at:keyRow.round_end_at??keyRow.round_timestamp} : {}),
           ...(rocket ? {sessionId: session} : {}),
           source: cloud ? cloud.config.url + '/rest/v1/luckyjet_classic_history' : url
         }

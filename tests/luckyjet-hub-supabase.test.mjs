@@ -7,7 +7,7 @@ const source=fs.readFileSync(new URL('luckyjet-supabase.js',root),'utf8');
 const manifest=JSON.parse(fs.readFileSync(new URL('luckyjet-supabase-pages.json',root),'utf8'));
 const game='https://crash-gateway-grm-cr.100hp.app/history';
 const iso='2026-10-15T12:00:00Z';
-const sample=[{id:'round-3',coefficient:1,round_timestamp:iso,estimated:false,feed_order:3},
+const sample=[{id:'round-3',coefficient:1,round_timestamp:iso,estimated:false,feed_order:3,start_server_event_at:'2026-10-15T11:59:54Z',round_end_at:iso},
  {id:'round-2',coefficient:20,round_timestamp:'2026-10-15T11:59:45Z',estimated:false,feed_order:2},
  {id:'round-1',coefficient:20,round_timestamp:'2026-10-15T11:59:20Z',estimated:false,feed_order:1}];
 function harness(path='/index.html'){
@@ -22,9 +22,10 @@ function harness(path='/index.html'){
   if(String(url).endsWith('/rpc/luckyjet_cloud_status'))return new Response(JSON.stringify({source_connected:connected,fresh:connected,checked_at:iso,error:connected?'':'offline'}));
   if(String(url).includes('/luckyjet_classic_history?')){const u=new URL(url),offset=Number(u.searchParams.get('offset')),limit=Number(u.searchParams.get('limit'));
    return new Response(JSON.stringify(sample.slice(offset,offset+limit)),{headers:{'content-range':'0-2/3'}})}
+  if(String(url).includes('/luckyjet_round_timing_v1?'))return new Response(JSON.stringify([{id:'round-4',start_server_event_at:'2026-10-15T12:00:02Z',round_end_at:'2026-10-15T12:00:15Z'}]));
   return new Response('passthrough');
  };
- const c=vm.createContext({fetch:native,Date,Intl,URL,Response,AbortSignal,DOMException,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail}},
+ const c=vm.createContext({fetch:native,Date,Intl,URL,URLSearchParams,Response,AbortSignal,DOMException,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail}},
   document,location:{pathname:path,href:'https://example.test'+path},WebSocket:Socket,setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},dispatchEvent(){}});
  c.window=c;vm.runInContext(source,c);
  return {c,calls,elements,sockets,setConnected:v=>connected=v};
@@ -40,7 +41,7 @@ test('All maintained pages load the shared source before their game engines; rel
 test('Legacy game requests use Supabase, preserve exact 1.00 and equal coefficients with different IDs',async()=>{
  const h=harness(),r=await h.c.fetch(game,{headers:{'session-id':'do-not-forward'}}),rows=await r.json();
  assert.equal(rows.length,3);assert.equal(rows[0].coefficient,1);assert.equal(rows[1].coefficient,rows[2].coefficient);assert.notEqual(rows[1].id,rows[2].id);
- assert.equal(rows[0].round_timestamp,iso);assert.equal(rows[0].timestamp,Date.parse(iso));assert.equal(rows[0].estimated,false);
+ assert.equal(rows[0].start_server_event_at,'2026-10-15T11:59:54Z');assert.equal(rows[0].round_end_at,iso);assert.equal(rows[1].start_server_event_at,null);assert.equal(rows[0].round_timestamp,iso);assert.equal(rows[0].timestamp,Date.parse(iso));assert.equal(rows[0].estimated,false);
  assert(h.calls.every(c=>c.url.startsWith('https://stzrirukuxcyalrsstxx.supabase.co/')));
  assert(h.calls.every(c=>!('session-id' in c.options.headers)));
  assert.equal(h.elements.get('luckyjetSupabaseStatus').dataset.connected,'true');
@@ -80,4 +81,5 @@ test('Realtime new round updates cached history once and carries its real time',
  const record={id:'round-4',coefficient:250,round_timestamp:'2026-10-15T12:00:15Z',origin:'live',collection_backend:'cloud'};
  const event={data:JSON.stringify({event:'postgres_changes',payload:{data:{record}}})};socket.onmessage(event);socket.onmessage(event);
  const data=await h.c.LuckyJetSupabase.history(20);assert.equal(data.rows[0].id,'round-4');assert.equal(data.rows.filter(r=>r.id==='round-4').length,1);assert.equal(data.total,4);
+ await new Promise(resolve=>setImmediate(resolve)); const enriched=await h.c.LuckyJetSupabase.history(20);assert.equal(enriched.rows[0].start_server_event_at,'2026-10-15T12:00:02Z');
 });
